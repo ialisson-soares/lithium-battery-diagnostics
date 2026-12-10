@@ -178,3 +178,17 @@ Assim, a redução marginal do erro de tensão não se traduziu em melhor estima
 - `10_results/soc/investigacao_histerese_estimacao_soc.csv`
 
 A investigação não alterou o notebook principal `modelagem_bateria_calce_v2.ipynb`, os JSONs de parâmetros do estimador nem os dados originais CALCE.
+
+---
+
+## 9. Consolidação do 1RC e validação independente de SoC
+
+A decisão após a investigação de histerese é manter o **Thevenin 1RC sem histerese como candidato de referência**, sem promover ainda um conjunto único de parâmetros para uso operacional. O modelo com histerese melhorou o RMSE médio de tensão em apenas 0,41 mV (0,85%) frente ao 1RC sem histerese e apresentou desempenho pior na comparação de SoC com a referência operacional disponível. A histerese permanece documentada como limitação física da curva OCV média, não como efeito resolvido pelo modelo atual.
+
+A escolha do 1RC é estrutural e provisória: os valores de tau continuam pouco identificáveis, e os resultados disponíveis cobrem duas células A123 a 25 °C. Rint e CC permanecem como baselines. Não se alteram o EKF principal nem os JSONs de parâmetros nesta etapa.
+
+**A principal lacuna é a ausência de referência independente de SoC.** A referência CALCE usada até aqui é integrada por CC com a mesma corrente e capacidade de referência; por isso, o erro nominal de CC é zero por construção e não se pode afirmar acurácia absoluta nem superioridade geral do EKF. Os arquivos CALCE auditados não contêm uma série independente de SoC instantâneo. As curvas OCV em repouso podem oferecer âncoras exploratórias, mas a histerese e o platô LiFePO4 limitam seu uso como verdade-terreno dinâmica. O conjunto NASA de SoH tampouco deve ser tratado como referência independente de SoC.
+
+O próximo passo experimental é obter uma referência metrológica por cadeia independente: ciclador ou instrumento de referência com corrente calibrada, capacidade utilizável caracterizada separadamente, sincronização e incertezas documentadas. A trajetória de referência ainda será calculada por integração de corrente; portanto, deve ser descrita como referência metrológica por CC, não como medição direta de SoC. Se esse instrumento não estiver disponível, a validação deve permanecer explicitamente relativa à referência operacional atual.
+
+O protocolo, métricas, regras contra vazamento de informação e ações estão detalhados em [05_plano_validacao_independente_soc.md](05_plano_validacao_independente_soc.md). Nenhuma nova execução experimental foi realizada nesta etapa.
