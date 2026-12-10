@@ -11,11 +11,11 @@ Este documento reúne as evidências das frentes de SoC e SoH e avalia o que ela
 
 A cadeia técnica considerada é:
 
-[
+\\[
 (V,I,T,t) \rightarrow \text{modelo elétrico} \rightarrow \text{estimação de SoC}
 \qquad\text{e}\qquad
 \text{descargas de referência} \rightarrow Q \rightarrow SoH_Q.
-]
+\\]
 
 As evidências são separadas em três níveis:
 
@@ -100,9 +100,9 @@ O EKF com histerese apresentou RMSE médio aproximadamente 99% maior que o EKF 1
 
 O indicador principal é baseado em capacidade, por célula:
 
-[
+\\[
 SoH_Q(k)=\frac{Q(k)}{Q_{ref}}\times100\%.
-]
+\\]
 
 A referência operacional principal é a primeira capacidade válida medida da própria célula (Q₀). A capacidade nominal de 2 Ah é mantida separadamente para comparações com o limiar absoluto de 1,4 Ah. Não se misturam essas duas normalizações.
 
@@ -139,13 +139,13 @@ Na sensibilidade numérica à redução da amostragem, fator 2 apresentou MAE m�
 
 A arquitetura funcional decorrente dos resultados é:
 
-[
+\\[
 \boxed{\text{Célula}}\rightarrow
 \boxed{\text{Aquisição de }V,I,T}\rightarrow
 \boxed{\text{Pré-processamento}}\rightarrow
 \boxed{\text{CC + EKF/1RC candidato}}\rightarrow
 \boxed{\text{Registro e apresentação}}
-]
+\\]
 
 Em paralelo, uma rotina de ensaio de capacidade fornece (Q(k)), que atualiza o indicador offline (SoH_Q). A especificação detalhada de hardware, interfaces, segurança e protocolo está em [Especificação da PoC](especificacao_poc/01_especificacao_poc_pf1.md).
 
