@@ -1,0 +1,43 @@
+{
+  "notebook": "investigacoes-soh.ipynb",
+  "python": "3.15.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "scipy": "1.18.1",
+  "celulas": [
+    "B0005",
+    "B0006",
+    "B0007",
+    "B0018"
+  ],
+  "n_descargas": 636,
+  "n_medicoes_EIS": 887,
+  "Qref": "Q1; medias Q3/Q5 apenas como sensibilidade",
+  "EOL_v2": "registra primeiro cruzamento, primeira sequencia de 3 descargas e inicio do ultimo trecho abaixo que persiste ate o fim",
+  "amostragem_v2": "compara integral original e reduzida no mesmo instante de corte de 2,7 V, interpolado nos dados originais; testa todas as fases da grade",
+  "integracao_amostragem": "integral trapezoidal de |I| ate instante comum; corrente interpolada no instante final",
+  "arquivos_gerados": [
+    "Rct_ohm_vs_capacidade.png",
+    "Re_ohm_vs_capacidade.png",
+    "capacidade_vs_temperatura.png",
+    "correlacao_exploratoria_eis_capacidade.csv",
+    "cruzamentos_eol_transitorio_sustentado.csv",
+    "cruzamentos_eol_v2.csv",
+    "eis_alinhado_capacidade.csv",
+    "eol_limiares_comparacao.png",
+    "eol_limiares_comparacao_v2.png",
+    "estabilidade_qref_primeiras5.csv",
+    "intervalo_entre_descargas_e_delta_capacidade.csv",
+    "intervalo_vs_variacao_capacidade.png",
+    "manifesto_execucao.json",
+    "qref_primeiras_dez_descargas.png",
+    "resumo_associacao_intervalo_deltaQ.csv",
+    "resumo_sensibilidade_amostragem.csv",
+    "resumo_sensibilidade_amostragem_v2.csv",
+    "sensibilidade_amostragem_por_descarga.csv",
+    "sensibilidade_amostragem_por_descarga_v2.csv",
+    "sensibilidade_qref_investigacao.csv",
+    "temperatura_medida_por_descarga.csv"
+  ]
+}
