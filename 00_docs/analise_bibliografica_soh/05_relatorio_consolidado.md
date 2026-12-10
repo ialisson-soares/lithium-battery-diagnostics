@@ -190,7 +190,7 @@ A diferença entre Q₀ e 2 Ah é material. A normalização por Q₀ responde �
 | B0007 | 1,8911 | 1,8841 | 1,8825 | 75,75% | 76,03% | 76,09% |
 | B0018 | 1,8550 | 1,8459 | 1,8402 | 72,29% | 72,65% | 72,87% |
 
-As médias iniciais reduzem ligeiramente o SoH final calculado? Não: como as médias Q₃/Q₅ são menores que Q₁, o SoH final fica ligeiramente maior. A variação máxima observada entre Q₁ e Q₅ é inferior a 0,6 ponto percentual. Contudo, as primeiras cinco descargas já apresentam tendência de queda de aproximadamente 0,61% a 1,71% entre Q₁ e a média Q₅. Assim, a média inicial pode incorporar degradação precoce; Q₁ permanece a referência operacional principal, com a sensibilidade reportada.
+Como as médias Q₃/Q₅ são menores que Q₁, a normalização por essas referências produz um SoH final ligeiramente maior. A variação máxima observada entre Q₁ e Q₅ é inferior a 0,6 ponto percentual. Contudo, as primeiras cinco descargas já apresentam tendência de queda de aproximadamente 0,61% a 1,71% entre Q₁ e a média Q₅. Assim, a média inicial pode incorporar degradação precoce; Q₁ permanece a referência operacional principal, com a sensibilidade reportada.
 
 ### 3.6. Oscilações de capacidade
 
