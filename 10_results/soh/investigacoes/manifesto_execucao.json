@@ -1,0 +1,37 @@
+{
+  "notebook": "investigacoes-soh.ipynb",
+  "python": "3.15.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "matplotlib": "3.11.2",
+  "scipy": "1.18.1",
+  "celulas": [
+    "B0005",
+    "B0006",
+    "B0007",
+    "B0018"
+  ],
+  "n_descargas": 636,
+  "n_medicoes_EIS": 887,
+  "Qref": "Q1; medias Q3/Q5 apenas como sensibilidade",
+  "regra_sustentada": "3 descargas consecutivas (regra exploratoria, nao NASA)",
+  "integracao": "trapezoid(|Current_measured|,Time) ate primeira amostra V<=2.7 V, inclusive",
+  "arquivos_gerados": [
+    "Rct_ohm_vs_capacidade.png",
+    "Re_ohm_vs_capacidade.png",
+    "capacidade_vs_temperatura.png",
+    "correlacao_exploratoria_eis_capacidade.csv",
+    "cruzamentos_eol_transitorio_sustentado.csv",
+    "eis_alinhado_capacidade.csv",
+    "eol_limiares_comparacao.png",
+    "estabilidade_qref_primeiras5.csv",
+    "intervalo_entre_descargas_e_delta_capacidade.csv",
+    "intervalo_vs_variacao_capacidade.png",
+    "qref_primeiras_dez_descargas.png",
+    "resumo_associacao_intervalo_deltaQ.csv",
+    "resumo_sensibilidade_amostragem.csv",
+    "sensibilidade_amostragem_por_descarga.csv",
+    "sensibilidade_qref_investigacao.csv",
+    "temperatura_medida_por_descarga.csv"
+  ]
+}
