@@ -54,7 +54,7 @@ Para este projeto, as referências mais diretamente pertinentes são a série de
 **Periódico:** Journal of Power Sources, 198, 359–367.  
 **DOI:** [10.1016/j.jpowsour.2011.10.013](https://doi.org/10.1016/j.jpowsour.2011.10.013).
 
-Compara famílias de modelos de circuito equivalente e suas capacidades de representar a resposta elétrica da bateria. É pertinente para justificar a seleção de um modelo de baixa ordem, mas a decisão entre Rint, 1RC e estruturas mais complexas precisa considerar o protocolo, a química, a faixa de SoC e a finalidade da aplicação.
+Compara doze modelos equivalentes, com parâmetros identificados em dados de duas químicas e três temperaturas, e avalia complexidade, precisão e robustez, inclusive em dados de outras células da mesma química. O artigo é especialmente relevante porque avalia generalização entre células e perfis dinâmicos, não apenas erro de ajuste. Isso reforça a necessidade de validação DST → US06/FUDS sem reajuste no nosso notebook. A decisão entre Rint, 1RC e estruturas mais complexas deve considerar química, temperatura, faixa de SoC e protocolo.
 
 **Uso no projeto:** fundamentar a comparação entre modelo puramente ôhmico e modelo de Thévenin com um ramo RC.
 
@@ -66,7 +66,7 @@ Compara famílias de modelos de circuito equivalente e suas capacidades de repre
 **Periódico:** Applied Energy, 113, 106–115.  
 **DOI:** [10.1016/j.apenergy.2013.07.008](https://doi.org/10.1016/j.apenergy.2013.07.008).
 
-A referência trata da relação entre tensão de circuito aberto e SoC em diferentes temperaturas. É importante para caracterizar a curva OCV–SoC e para reconhecer que a tensão de repouso só pode ser interpretada em condições compatíveis com a construção da curva.
+A referência estabelece uma tabela OCV–SoC–temperatura e propõe um modelo dependente da temperatura; o estudo usa UKF para ajustar parâmetros diante de incertezas e avalia a abordagem sob cargas dinâmicas e diferentes SoC iniciais. É particularmente útil para demonstrar que a curva OCV não deve ser tratada como independente da temperatura. Importante: o artigo usa UKF, não EKF, portanto não é a referência principal para a implementação do EKF do projeto.
 
 **Uso no projeto:** fundamentar a caracterização OCV–SoC e a dependência térmica; justificar que tensão terminal sob carga não é equivalente a OCV.
 
