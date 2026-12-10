@@ -1,188 +1,188 @@
-# Plano de desenvolvimento e acompanhamento do projeto
+# Plano de desenvolvimento — PF1 (PSI3591)
 
-> **Documento vivo:** atualizar este checklist conforme as atividades forem executadas e verificadas.  
+> **Escopo deste documento:** exclusivamente as atividades e entregas do PF1, desde **Fundamentos e revisão inicial** até **Especificação da PoC**.  
 > **Última atualização:** 10/12/2026  
 > **Projeto:** Monitoramento, Estimação de Estado e Diagnóstico de Baterias Li-ion em Sistemas Embarcados Conectados.
 
-Este arquivo é o ponto central de acompanhamento do projeto. Ele registra o que foi concluído, o que está em andamento, o que ainda precisa ser feito e onde estão as evidências no repositório.
+Este checklist acompanha a conclusão do PF1. O foco é consolidar a fundamentação, as auditorias dos dados, as modelagens e avaliações de SoC/SoH e a especificação técnica da prova de conceito (PoC).
 
-## Como atualizar este checklist
+**Fora do escopo deste plano:** fabricação/montagem da PoC, aquisição física de dados, implementação final de firmware, calibração experimental dos sensores e validação física. Essas atividades pertencem à etapa seguinte do projeto (PF2). No PF1, devem ser produzidos os requisitos, a arquitetura proposta e o planejamento dos ensaios necessários à PoC.
 
-- `[ ]` **Pendente:** atividade ainda não iniciada ou sem evidência suficiente.
-- `[ ] **EM ANDAMENTO**` **Em andamento:** atividade iniciada, mas ainda não concluída.
-- `[x]` **Concluído:** atividade executada e verificada; deve haver evidência, resultado ou documento associado sempre que aplicável.
-- `[ ] **BLOQUEADO**` **Bloqueado:** depende de recurso, decisão ou informação ainda indisponível.
+## Como atualizar o checklist
 
-**Regra de acompanhamento:** não marcar uma atividade como concluída apenas porque foi planejada, discutida ou implementada parcialmente. Ao concluir uma tarefa, atualizar a caixa, acrescentar a evidência (arquivo, commit, resultado ou ensaio) e revisar as tarefas dependentes. Se uma conclusão for revista, reabrir a caixa e registrar o motivo.
+- [ ] **Pendente:** atividade ainda não iniciada ou sem evidência suficiente.
+- [ ] **EM ANDAMENTO:** atividade iniciada, mas ainda não concluída.
+- [x] **Concluído:** atividade executada e verificada, com evidência associada sempre que aplicável.
+- [ ] **BLOQUEADO:** depende de recurso, decisão ou informação ainda indisponível.
 
-O status deve representar o estado real do trabalho, não uma estimativa otimista de progresso. As caixas deste documento não são calculadas automaticamente.
+Não marcar uma atividade como concluída apenas porque foi planejada ou parcialmente implementada. Ao concluí-la, atualizar a caixa e manter o link para o documento, notebook, resultado ou decisão que comprova a conclusão. Se uma conclusão for revista, reabrir a tarefa e registrar o motivo.
 
 ---
 
-## 1. Definição e organização do projeto
+## D1 — Fundamentos e revisão inicial
 
-- [x] Definir o tema e o objetivo geral do projeto de formatura.
-- [x] Delimitar o escopo como plataforma experimental embarcada de baixo custo, sem alegação de BMS automotivo comercial ou homologado.
-- [x] Definir aquisição de tensão, corrente e temperatura como base do monitoramento.
+### Delimitação do projeto
+- [x] Definir o tema, o problema e o objetivo geral do projeto.
+- [x] Delimitar o escopo como plataforma experimental embarcada de baixo custo para monitoramento e estimação de estados de baterias Li-ion.
+- [x] Definir SoC como foco principal da estimação e SoH como indicador complementar.
 - [x] Separar as frentes de trabalho de SoC e SoH entre os integrantes.
-- [x] Definir o uso combinado de fundamentação teórica, dados sintéticos, datasets públicos e prova de conceito física.
-- [ ] Revisar o escopo final à luz dos resultados de PF1 e das condições reais disponíveis para PF2.
-- [ ] Registrar requisitos funcionais e não funcionais verificáveis da plataforma.
-- [ ] Definir critérios objetivos de aceite para cada entrega de software, hardware e experimento.
+- [x] Distinguir resultados de simulação, avaliação em datasets públicos e futura demonstração física.
+- [ ] Consolidar objetivos específicos e perguntas de pesquisa na redação final do PF1.
+- [ ] Consolidar requisitos e critérios de sucesso que orientarão a especificação da PoC.
 
-## 2. Fundamentação bibliográfica
+### Fundamentação bibliográfica
+- [x] Organizar e analisar as referências centrais de SoC, modelos de circuito equivalente, OCV, Coulomb Counting e EKF.
+- [x] Elaborar a matriz bibliográfica de SoC e registrar contribuições e limitações das referências.
+- [x] Organizar e analisar a bibliografia de SoH.
+- [x] Elaborar a matriz bibliográfica de SoH e registrar as limitações dos métodos.
+- [x] Consolidar os relatórios bibliográficos de SoC e SoH.
+- [ ] Revisar citações, referências cruzadas, padronização e formatação dos relatórios para a entrega acadêmica.
+- [ ] Integrar a fundamentação de SoC e SoH em uma narrativa única e coerente no relatório de PF1.
 
-### 2.1 SoC
+Evidências:
+- [Análise bibliográfica de SoC](analise_bibliografica_soc/01_analise_bibliografica_soc.md)
+- [Relatório consolidado de SoC](analise_bibliografica_soc/04_relatorio_consolidado_soc.md)
+- [Análise bibliográfica de SoH](analise_bibliografica_soh/README.md)
+- [Relatório consolidado de SoH](analise_bibliografica_soh/05_relatorio_consolidado.md)
 
-- [x] Organizar as referências centrais de Plett (2004), Hu, Li e Peng (2012) e Xing et al. (2014).
-- [x] Elaborar análise bibliográfica e matriz de contribuição das referências.
-- [x] Definir a ordem recomendada de leitura e as relações entre OCV, ECM, CC e EKF.
-- [x] Consolidar a análise no relatório de SoC.
-- [ ] Revisar a fundamentação bibliográfica à luz da validação experimental final.
+## D2 — Auditoria e preparação dos dados
 
-Evidências: [análise bibliográfica de SoC](analise_bibliografica_soc/01_analise_bibliografica_soc.md) · [relatório consolidado de SoC](analise_bibliografica_soc/04_relatorio_consolidado_soc.md).
+### CALCE — suporte à modelagem de SoC
+- [x] Inventariar os arquivos OCV e os perfis dinâmicos das células A1-007 e A1-008.
+- [x] Verificar planilhas/canais selecionados, amostragem, sinais, tensão, corrente e capacidade.
+- [x] Documentar critérios heurísticos de seleção de planilhas e suas limitações.
+- [x] Caracterizar curvas OCV de carga e descarga e registrar a histerese observada.
+- [x] Construir e documentar a referência operacional de SoC por integração de corrente.
+- [x] Registrar que a referência atual não é independente e que o erro nominal de CC é zero por construção.
+- [x] Documentar as limitações de representatividade: duas células A123 e ensaios a 25 °C.
+- [ ] Finalizar a descrição dos dados, pré-processamento, convenções de sinais e limitações no relatório de PF1.
 
-### 2.2 SoH
-
-- [x] Organizar e analisar a bibliografia de estimação de SoH.
-- [x] Elaborar matriz bibliográfica e registrar a contribuição e as limitações das referências.
-- [x] Consolidar a análise bibliográfica e a auditoria NASA em relatório.
-- [ ] Revisar citações, referências cruzadas e formatação final do relatório antes de incorporá-lo à entrega acadêmica.
-
-Evidências: [análise bibliográfica de SoH](analise_bibliografica_soh/README.md) · [relatório consolidado de SoH](analise_bibliografica_soh/05_relatorio_consolidado.md).
-
-## 3. Auditoria e preparação dos datasets
-
-### 3.1 CALCE — suporte à modelagem de SoC
-
-- [x] Inventariar os quatro arquivos CALCE A123 utilizados (OCV e perfis dinâmicos de duas células).
-- [x] Verificar planilhas, canais, amostragem, sinais de corrente, tensão e capacidade.
-- [x] Documentar a seleção das planilhas/canais e suas limitações.
-- [x] Caracterizar as curvas OCV de carga e descarga e registrar a presença de histerese.
-- [x] Documentar a construção da referência operacional de SoC por integração de corrente.
-- [x] Registrar que essa referência não é independente e que o erro nominal de CC é zero por construção.
-- [x] Documentar limitações de representatividade: duas células A123 e uma temperatura de ensaio (25 °C).
-- [ ] Avaliar se existem dados públicos adicionais com referência de SoC suficientemente independente para uma validação complementar.
-
-Evidências: [auditoria CALCE](auditoria_calce/README.md) · [resultados das investigações](auditoria_calce/04_resultados_investigacao_soc.md).
-
-### 3.2 NASA — suporte à análise de SoH
-
+### NASA — suporte à análise de SoH
 - [x] Auditar as células B0005, B0006, B0007 e B0018.
 - [x] Inventariar operações de carga, descarga e impedância.
-- [x] Reproduzir numericamente o campo de capacidade NASA por integração de corrente até o corte de 2,7 V, documentando que essa interpretação foi inferida empiricamente.
-- [x] Definir a capacidade inicial de referência por célula e distinguir capacidade nominal de capacidade medida.
-- [x] Calcular SoH baseado em capacidade e documentar os resultados por ciclo.
-- [x] Avaliar sensibilidade à escolha da capacidade de referência.
-- [x] Investigar variações não monotônicas de capacidade e evitar impor suavização ou monotonicidade artificial.
-- [x] Analisar os dados EIS como informação complementar, sem assumir equivalência com resistência DC ou criar um SoH baseado em resistência sem validação.
-- [x] Investigar cruzamentos de limiares de EOL e documentar a diferença entre limiar relativo à capacidade inicial e limiar absoluto de 1,4 Ah.
-- [x] Avaliar sensibilidade da integração à redução da frequência de amostragem.
-- [ ] Fazer revisão final de consistência entre tabelas, figuras, citações e conclusões do relatório de SoH.
+- [x] Reproduzir numericamente o campo Capacity por integração até o corte de 2,7 V e documentar que a interpretação foi inferida empiricamente.
+- [x] Definir a capacidade inicial de referência por célula e distingui-la da capacidade nominal.
+- [x] Gerar tabelas de capacidade e SoH por ciclo.
+- [x] Investigar variações não monotônicas de capacidade sem impor suavização ou monotonicidade artificial.
+- [x] Avaliar EIS como informação complementar, sem assumir equivalência com resistência DC ou criar SoH baseado em resistência.
+- [x] Investigar limiares de degradação e distinguir limiar relativo a Qref do limiar absoluto de 1,4 Ah.
+- [x] Avaliar a sensibilidade da integração à redução da frequência de amostragem.
+- [ ] Revisar a consistência final entre tabelas, figuras, métodos e conclusões da auditoria NASA.
+- [ ] Integrar a auditoria NASA e suas limitações à redação final do PF1.
 
-Evidências: [auditoria NASA](auditoria_nasa/) · [documentação de SoH](analise_bibliografica_soh/).
+Evidências:
+- [Auditoria CALCE](auditoria_calce/README.md)
+- [Resultados das investigações CALCE/SoC](auditoria_calce/04_resultados_investigacao_soc.md)
+- [Auditoria NASA](auditoria_nasa/)
+- [Documentação bibliográfica e análise de SoH](analise_bibliografica_soh/)
 
-## 4. Modelagem e estimação de SoC
+## D3 — Modelagem elétrica e estimação de SoC
 
-### 4.1 Modelos elétricos
-
-- [x] Implementar e avaliar o modelo Rint como baseline.
+### Modelo elétrico
+- [x] Implementar o modelo Rint como baseline.
 - [x] Implementar identificação do modelo de Thévenin 1RC.
-- [x] Investigar a identificação sem viés polinomial e com restrições físicas não negativas para R0 e R1.
+- [x] Investigar identificação sem viés polinomial e com restrições não negativas para R0 e R1.
 - [x] Avaliar transferência de parâmetros identificados no DST para US06 e FUDS sem reajuste.
-- [x] Comparar Rint e 1RC usando métricas de erro de tensão.
-- [x] Investigar a identificabilidade de tau e registrar bandas largas e resultados nos limites das grades.
-- [x] Investigar explicitamente a histerese LiFePO4 e comparar 1RC sem histerese com uma implementação dinâmica com histerese.
-- [x] Documentar a decisão de manter o 1RC sem histerese como candidato de referência, sem declarar seus parâmetros definitivamente validados.
-- [ ] Reavaliar os parâmetros do 1RC somente após definir dados de identificação e validação independentes e representativos.
-- [ ] Validar o modelo em ensaios/células/condições que não tenham sido usados na identificação.
+- [x] Comparar Rint e 1RC por métricas de erro de tensão.
+- [x] Investigar a identificabilidade de tau e documentar bandas largas e soluções nos limites da grade.
+- [x] Investigar explicitamente a histerese LiFePO4 e comparar 1RC sem histerese com a implementação dinâmica testada.
+- [x] Documentar a decisão de manter 1RC sem histerese como candidato de referência, sem declarar seus parâmetros definitivamente validados.
+- [ ] Consolidar no relatório a formulação, o procedimento de identificação, os parâmetros candidatos, as métricas e as limitações do modelo.
 
-### 4.2 Estimadores de SoC
-
+### Estimadores de SoC
 - [x] Implementar Coulomb Counting como baseline.
-- [x] Implementar EKF com estado [SoC, V1] associado ao modelo 1RC.
+- [x] Implementar EKF associado ao modelo 1RC.
 - [x] Avaliar cenários sintéticos de erro inicial de SoC, bias de corrente, ruído de tensão e erro de capacidade.
 - [x] Comparar CC e EKF nos perfis CALCE disponíveis, explicitando as limitações da referência operacional.
 - [x] Comparar a atualização de covariância original com a forma de Joseph.
-- [x] Investigar EKF com estado adicional de histerese e documentar que a implementação testada não trouxe ganho de SoC frente ao EKF 1RC sem histerese.
+- [x] Investigar EKF com estado adicional de histerese e documentar que a implementação testada não melhorou a estimação de SoC frente ao EKF 1RC sem histerese.
 - [x] Decidir não aumentar a complexidade do EKF principal nesta etapa.
-- [ ] Reavaliar covariâncias e parâmetros do EKF somente após caracterizar o erro dos sensores e a incerteza do modelo.
-- [ ] Validar CC e EKF contra uma referência de SoC independente da cadeia de aquisição do sistema sob teste.
-- [ ] Quantificar MAE, RMSE, erro máximo, bias, deriva temporal e incerteza da comparação em ensaios não usados no ajuste.
+- [ ] Consolidar no relatório as equações, parâmetros, condições iniciais, métricas e resultados de CC/EKF.
+- [ ] Delimitar claramente quais resultados são sintéticos, quais são avaliações CALCE e quais não constituem validação absoluta de SoC.
+- [ ] Definir e justificar a configuração candidata de modelo/estimador que será especificada para a PoC.
 
-Evidências: [notebook principal](../03_models/soc/modelagem_bateria_calce_v2.ipynb) · [notebook de investigações](../03_models/soc/investigacoes-soc.ipynb) · [plano de validação independente](auditoria_calce/05_plano_validacao_independente_soc.md).
+Evidências:
+- [Notebook principal de SoC](../03_models/soc/modelagem_bateria_calce_v2.ipynb)
+- [Notebook de investigações de SoC](../03_models/soc/investigacoes-soc.ipynb)
+- [Resultados e limitações CALCE](auditoria_calce/04_resultados_investigacao_soc.md)
 
-## 5. Modelagem e estimação de SoH
+## D4 — Modelagem e análise de SoH
 
 - [x] Definir SoH baseado em capacidade como indicador primário: SoH_Q = capacidade atual / capacidade de referência.
 - [x] Definir a NASA como dataset principal para a investigação de envelhecimento e SoH.
-- [x] Processar as descargas das quatro células e gerar tabelas de capacidade e SoH por ciclo.
-- [x] Investigar resistência EIS como indicador complementar, sem assumir relação universal com perda de capacidade.
-- [x] Documentar limitações da referência de capacidade, condições de ensaio e interpretação do campo Capacity.
-- [x] Investigar cruzamentos de limiares de degradação sem declarar automaticamente EOL oficial.
-- [x] Separar resultados observados, hipóteses e limitações.
-- [ ] Consolidar a validação final dos resultados de SoH e sua integração ao relatório acadêmico.
-- [ ] Definir como a informação de SoH será apresentada na plataforma embarcada, respeitando o escopo e as limitações de atualização.
+- [x] Processar as descargas das quatro células e gerar resultados de capacidade e SoH por ciclo.
+- [x] Avaliar a sensibilidade à escolha da capacidade de referência.
+- [x] Investigar variações de capacidade e possíveis recuperações aparentes, sem impor monotonicidade.
+- [x] Analisar Re e Rct de EIS como indicadores complementares, sem assumir relação universal com perda de capacidade.
+- [x] Documentar condições de ensaio, interpretação do campo Capacity e limitações dos dados.
+- [x] Investigar cruzamentos de limiares sem declarar automaticamente EOL oficial.
+- [ ] Consolidar método, resultados, figuras, tabelas e limitações na redação final do PF1.
+- [ ] Definir quais informações de SoH podem ser apresentadas pela PoC e com que frequência/condições de atualização, sem prometer um estimador online não desenvolvido.
 
-Evidências: [relatório consolidado de SoH](analise_bibliografica_soh/05_relatorio_consolidado.md) · [resultados processados](../10_results/soh/).
+Evidências:
+- [Relatório consolidado de SoH](analise_bibliografica_soh/05_relatorio_consolidado.md)
+- [Resultados processados de SoH](../10_results/soh/)
 
-## 6. Referência independente de SoC — situação e alternativas
+## D5 — Avaliação integrada e consolidação dos resultados
 
-**Situação conhecida em 10/12/2026:** não há disponibilidade confirmada de ciclador de baterias ou instrumento de referência dedicado para realizar o ensaio independente proposto. Portanto, a validação absoluta de SoC permanece pendente. Não tratar a referência CC atual do CALCE como independente.
+- [ ] Reunir resultados de SoC e SoH em uma visão integrada do sistema proposto.
+- [ ] Consolidar tabelas e figuras finais com rastreabilidade aos notebooks, scripts e dados de origem.
+- [ ] Comparar os resultados com a literatura, distinguindo concordâncias, divergências e limitações.
+- [ ] Registrar claramente as ameaças à validade: quantidade de células, temperatura, condições dos datasets, referências operacionais e identificabilidade dos parâmetros.
+- [ ] Distinguir o que foi demonstrado por simulação, o que foi avaliado em dados públicos e o que ainda depende de ensaio físico.
+- [ ] Revisar a reprodutibilidade dos resultados: dependências, versões, caminhos e instruções de execução dos notebooks.
+- [ ] Redigir discussão, conclusões parciais e limitações do PF1.
+- [ ] Realizar revisão técnica com orientador e parceiro.
 
-- [x] Identificar e registrar a limitação da referência de SoC atualmente utilizada.
-- [x] Elaborar protocolo de validação metrológica com cadeia de medição independente e análise de incerteza.
-- [x] Registrar que não há ciclador/instrumento de referência disponível no momento.
-- [ ] **[EM ANDAMENTO]** Investigar alternativas de acesso a laboratório, universidade, parceiro ou equipamento emprestado/compartilhado.
-- [ ] Avaliar datasets públicos adicionais e verificar criticamente como seus rótulos de SoC foram obtidos, sua independência e incerteza.
-- [ ] Avaliar se ensaios de capacidade completa, procedimento de inicialização reproduzível e integração de corrente com sensores independentes permitem construir uma referência metrológica com incerteza quantificada na PoC.
-- [ ] Se nenhuma alternativa independente for viável, formalizar a validação como relativa à referência operacional CC e restringir explicitamente as conclusões.
-- [ ] Executar a comparação CC/EKF com referência independente, caso se obtenha acesso a uma cadeia de medição adequada.
+## D6 — Especificação da PoC
 
-Documento de referência: [plano de validação independente de SoC](auditoria_calce/05_plano_validacao_independente_soc.md).
+> **Entrega de PF1:** especificar o que será construído e avaliado na PoC. Não executar aqui a montagem, a implementação final de firmware ou os ensaios físicos.
 
-## 7. Hardware, firmware e prova de conceito
+### Requisitos e arquitetura
+- [ ] Definir objetivo demonstrável e limites de operação da PoC.
+- [ ] Definir grandezas a medir: tensão, corrente e temperatura, incluindo faixas, resolução e precisão desejadas.
+- [ ] Definir requisitos de aquisição: frequência de amostragem, sincronização, armazenamento e transmissão dos dados.
+- [ ] Elaborar diagrama de blocos da arquitetura de hardware e software.
+- [ ] Especificar a função do microcontrolador, sensores, condicionamento analógico, conversão A/D, alimentação e comunicação.
+- [ ] Definir interfaces entre aquisição, processamento de SoC, indicador de SoH e apresentação dos resultados.
+- [ ] Especificar o uso do modelo 1RC e do estimador de SoC candidatos, deixando explícitas as condições de inicialização e limitações.
+- [ ] Especificar como o SoH por capacidade será obtido ou atualizado e distinguir esse indicador de uma estimação online contínua.
+- [ ] Definir requisitos de registro, formato dos dados e rastreabilidade dos ensaios.
 
-- [ ] Consolidar os requisitos de medição de tensão, corrente e temperatura.
-- [ ] Selecionar sensores, condicionamento de sinal, conversores e microcontrolador compatíveis com a faixa de operação definida.
-- [ ] Documentar limites elétricos, proteção, isolamento e segurança do protótipo.
-- [ ] Definir arquitetura de aquisição e frequência de amostragem a partir dos requisitos e das análises de sensibilidade.
-- [ ] Implementar firmware de aquisição e registro sincronizado de tensão, corrente e temperatura.
-- [ ] Verificar calibração, offset, ganho, ruído, resolução e deriva dos canais de medição.
-- [ ] Integrar a aquisição com os algoritmos de SoC e a apresentação dos indicadores.
-- [ ] Executar testes de bancada de baixa energia com procedimento de segurança documentado.
-- [ ] Comparar os dados embarcados com uma aquisição de referência, quando houver instrumento adequado.
-- [ ] Registrar esquemáticos, PCB, firmware, versões, configurações e resultados dos ensaios no repositório.
+### Segurança, validação e critérios de aceite
+- [ ] Definir limites elétricos, proteção, isolamento, supervisão de temperatura e condições seguras de operação.
+- [ ] Definir critérios para seleção dos componentes e justificar escolhas em função de custo, disponibilidade e desempenho.
+- [ ] Especificar procedimento de calibração/verificação dos canais de tensão, corrente e temperatura.
+- [ ] Elaborar plano de ensaios de bancada e cenários de operação para a etapa experimental.
+- [ ] Definir referência independente desejada para avaliação de SoC e registrar a indisponibilidade atual de ciclador/instrumento dedicado.
+- [ ] Definir métricas e critérios de aceitação para aquisição, erro de tensão, SoC e indicadores de SoH.
+- [ ] Identificar riscos, dependências, recursos necessários e alternativas caso não haja acesso a equipamento de referência.
+- [ ] Elaborar lista preliminar de materiais (BOM) e estimativa de custo.
+- [ ] Consolidar a especificação da PoC em documento versionado e revisado.
 
-## 8. Integração, resultados e documentação acadêmica
+## Entregáveis finais de PF1
 
-- [ ] Integrar as frentes de SoC e SoH em uma arquitetura coerente com o escopo do projeto.
-- [ ] Definir quais indicadores serão efetivamente demonstrados na prova de conceito e quais permanecerão como análise offline.
-- [ ] Consolidar tabelas, gráficos e métricas com rastreabilidade aos notebooks, scripts e dados de origem.
-- [ ] Revisar reprodutibilidade: ambiente, dependências, caminhos, versões e instruções de execução.
-- [ ] Atualizar a documentação da arquitetura de hardware e software.
-- [ ] Redigir metodologia experimental e critérios de validação.
-- [ ] Redigir discussão de resultados, limitações e ameaças à validade.
-- [ ] Revisar referências bibliográficas e citações no documento final.
-- [ ] Preparar relatório final e apresentação.
-- [ ] Realizar revisão final com orientador e parceiro.
-- [ ] Arquivar no repositório a versão final dos documentos, códigos e evidências permitidas.
+- [ ] **PF1-D1 — Fundamentação e revisão bibliográfica:** problema, objetivos, escopo e fundamentação de SoC/SoH.
+- [ ] **PF1-D2 — Auditoria e preparação dos dados:** documentação CALCE/NASA, pré-processamento, referências e limitações.
+- [ ] **PF1-D3 — Modelagem e estimação de SoC:** Rint/1RC, CC/EKF, avaliações e limitações.
+- [ ] **PF1-D4 — Análise de SoH:** capacidade, SoH por ciclo, análise complementar de EIS e limitações.
+- [ ] **PF1-D5 — Avaliação integrada:** síntese dos resultados, comparação com literatura, reprodutibilidade e discussão.
+- [ ] **PF1-D6 — Especificação da PoC:** requisitos, arquitetura, componentes previstos, segurança, plano de ensaios e critérios de aceite.
+- [ ] **Relatório de PF1:** integrar D1–D6 em uma versão coerente, revisada e pronta para entrega/apresentação.
 
-## 9. Registro de decisões e alterações relevantes
+## Registro de decisões de PF1
 
-| Data | Decisão ou alteração | Justificativa/evidência |
+| Data | Decisão | Justificativa/evidência |
 |---|---|---|
-| 10/12/2026 | Manter Thévenin 1RC sem histerese como candidato de referência; Rint e CC permanecem baselines. | Validação de tensão CALCE favorece 1RC frente a Rint; histerese dinâmica trouxe ganho marginal de tensão e não melhorou a comparação de SoC. |
-| 10/12/2026 | Não adicionar estado dinâmico de histerese ao EKF principal. | Identificabilidade insuficiente de gamma/tau e pior resultado de SoC relativo à referência operacional. |
-| 10/12/2026 | Não declarar validação absoluta de SoC com os resultados CALCE atuais. | Referência construída por integração da mesma corrente e capacidade; não é independente. |
-| 10/12/2026 | Planejar validação com cadeia metrológica independente, mas registrar indisponibilidade atual de ciclador/instrumento dedicado. | Restrição de recursos informada para a etapa experimental. |
+| 10/12/2026 | Manter Thévenin 1RC sem histerese como candidato de referência; Rint e CC permanecem baselines. | Avaliações CALCE favorecem 1RC frente a Rint em erro de tensão; a implementação dinâmica de histerese trouxe ganho marginal de tensão e não melhorou a comparação de SoC. |
+| 10/12/2026 | Não adicionar estado dinâmico de histerese ao EKF candidato nesta etapa. | Identificabilidade insuficiente dos parâmetros testados e resultado de SoC desfavorável frente ao EKF 1RC sem histerese. |
+| 10/12/2026 | Não declarar validação absoluta de SoC com a referência CALCE atual. | Referência construída por integração da mesma corrente e capacidade; não é independente. |
+| 10/12/2026 | Especificar a necessidade de validação independente na PoC, sem pressupor disponibilidade atual de ciclador/instrumento dedicado. | Restrição de recursos informada para a etapa experimental. |
 
----
-
-## 10. Histórico de atualização
+## Histórico de atualização
 
 | Data | Atualização |
 |---|---|
-| 10/12/2026 | Criação do checklist central; consolidação do status de bibliografia, auditorias NASA/CALCE, investigações de SoC/SoH e planejamento da validação independente. |
+| 10/12/2026 | Checklist delimitado exclusivamente às tarefas e entregas de PF1, de fundamentos e revisão inicial à especificação da PoC. |
 
-**Responsabilidade de manutenção:** a cada avanço relevante, atualizar este arquivo no mesmo commit da entrega correspondente ou em commit imediatamente posterior. Manter os links para evidências e registrar decisões que alterem o escopo ou a metodologia.
+**Manutenção:** atualizar este checklist conforme as entregas de PF1 forem concluídas. As atividades de construção, firmware e validação física não devem ser adicionadas aqui; pertencem ao planejamento de PF2.
