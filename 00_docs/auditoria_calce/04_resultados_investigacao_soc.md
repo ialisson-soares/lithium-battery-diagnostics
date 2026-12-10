@@ -89,17 +89,18 @@ Notebook executado: [investigacoes-soc.ipynb](../../03_models/soc/investigacoes-
 Os arquivos originais CALCE, o notebook principal e os JSONs de parâmetros do estimador não foram alterados por esta análise.
 
 
+
 ## 8. Investigação explícita de histerese LiFePO4
 
 **Execução:** investigação adicionada à seção 9 de `03_models/soc/investigacoes-soc.ipynb`; resultados consultados nos três CSVs atualizados em `10_results/soc/`.
 
 ### 8.1 Correção metodológica da condição inicial
 
-Na primeira execução, a identificação otimizava livremente (h_0), enquanto a validação calculava (h_0) a partir da tensão de repouso anterior ao perfil. Isso fazia com que identificação e validação não compartilhassem a mesma condição inicial no DST.
+Na primeira execução, a identificação otimizava livremente o estado inicial de histerese (`h0`), enquanto a validação calculava `h0` a partir da tensão de repouso anterior ao perfil. Isso fazia com que identificação e validação não compartilhassem a mesma condição inicial no DST.
 
-A função de identificação foi corrigida: agora (h_0) é calculado pela mesma regra de repouso usada na validação e permanece fixo durante a busca de (gamma), (	au), (R_0) e (R_1). Após essa alteração, os RMSEs de identificação DST e validação DST coincidem nos CSVs, como esperado.
+A função de identificação foi corrigida: agora `h0` é calculado pela mesma regra de repouso usada na validação e permanece fixo durante a busca de `gamma`, `tau`, `R0` e `R1`. Após essa alteração, os RMSEs de identificação DST e validação DST coincidem nos CSVs, como esperado.
 
-Valores de (h_0) usados na identificação:
+Valores de `h0` usados na identificação:
 - A1-007: 0,5923;
 - A1-008: 0,6040.
 
@@ -117,16 +118,16 @@ Valores de (h_0) usados na identificação:
 O modelo com histerese apresenta o menor RMSE de identificação DST nas duas células, mas a vantagem sobre o 1RC sem histerese é pequena: 0,63 mV na A1-007 e 0,56 mV na A1-008.
 
 A identificabilidade continua insuficiente:
-- (gamma) atingiu o limite superior da grade, 50 Ah⁻¹, nas duas células;
-- a banda de parâmetros com erro até 1% acima do mínimo para (gamma) foi 0,755–50 Ah⁻¹ na A1-007 e 0,5468–50 Ah⁻¹ na A1-008;
-- a banda correspondente de (	au) foi 50,30–3000 s nas duas células;
-- o (	au) ótimo de 165,74 s, portanto, não é um valor pontualmente identificado.
+- `gamma` atingiu o limite superior da grade, 50 Ah⁻¹, nas duas células;
+- a banda de parâmetros com erro até 1% acima do mínimo para `gamma` foi 0,755–50 Ah⁻¹ na A1-007 e 0,5468–50 Ah⁻¹ na A1-008;
+- a banda correspondente de `tau` foi 50,30–3000 s nas duas células;
+- o `tau` ótimo de 165,74 s, portanto, não é um valor pontualmente identificado.
 
-O resultado sugere que o ajuste não consegue separar de forma robusta a dinâmica da histerese da dinâmica RC. O limite superior de (gamma) não deve ser interpretado como propriedade física da célula. A amplitude média (H(z)) estimada foi de aproximadamente 20,5–21,3 mV, conforme a construção adotada a partir da separação das curvas OCV de carga e descarga. Essa amplitude também depende das aproximações do procedimento, incluindo a compensação ôhmica.
+O resultado sugere que o ajuste não consegue separar de forma robusta a dinâmica da histerese da dinâmica RC. O limite superior de `gamma` não deve ser interpretado como propriedade física da célula. A amplitude média H(z) estimada foi de aproximadamente 20,5–21,3 mV, conforme a construção adotada a partir da separação das curvas OCV de carga e descarga. Essa amplitude também depende das aproximações do procedimento, incluindo a compensação ôhmica.
 
 ### 8.3 Validação de tensão
 
-RMSE médio nos seis casos (duas células × DST, US06 e FUDS), com parâmetros identificados no DST e sem reajuste de (R_0), (R_1), (	au) ou (gamma) nos perfis de teste:
+RMSE médio nos seis casos (duas células × DST, US06 e FUDS), com parâmetros identificados no DST e sem reajuste de R0, R1, tau ou gamma nos perfis de teste:
 
 | Modelo | RMSE médio (mV) | MAE médio (mV) |
 |---|---:|---:|
@@ -145,11 +146,11 @@ O 1RC com histerese reduz o RMSE médio em apenas 0,41 mV (aprox. 0,85%) em rela
 | A1-008 | US06 | 62,41 | 62,11 |
 | A1-008 | FUDS | 56,01 | 55,82 |
 
-A histerese melhora ligeiramente a reprodução da tensão para esta implementação e estes dados. A magnitude da melhoria, contudo, é pequena frente à incerteza de identificação de (gamma) e (	au). Não é suficiente para concluir que a estrutura dinâmica proposta representa de forma única o fenômeno físico.
+A histerese melhora ligeiramente a reprodução da tensão para esta implementação e estes dados. A magnitude da melhoria, contudo, é pequena frente à incerteza de identificação de gamma e tau. Não é suficiente para concluir que a estrutura dinâmica proposta representa de forma única o fenômeno físico.
 
 ### 8.4 Estimação de SoC
 
-Nos 24 cenários registrados (duas células × três perfis × dois estados iniciais × dois modelos), as médias agregadas foram:
+Nos 24 registros (duas células × três perfis × dois estados iniciais × dois modelos), as médias agregadas foram:
 
 | Estimador | MAE médio (pp) | RMSE médio (pp) | Máximo médio (pp) |
 |---|---:|---:|---:|
@@ -166,7 +167,7 @@ Assim, a redução marginal do erro de tensão não se traduziu em melhor estima
 
 1. Manter o **Thevenin 1RC sem histerese como modelo candidato de referência** nesta etapa. Ele oferece desempenho de tensão praticamente igual ao modelo com histerese e desempenho superior na comparação de SoC relativa à referência disponível.
 2. Não incorporar o modelo explícito de histerese ao EKF principal neste momento.
-3. Não interpretar (gamma=50 mathrm{Ah}^{-1}) nem (	au=165,74 mathrm{s}) como parâmetros físicos identificados; ambos estão associados a bandas largas ou limites da grade.
+3. Não interpretar `gamma = 50 Ah⁻¹` nem `tau = 165,74 s` como parâmetros físicos identificados; ambos estão associados a bandas largas ou limites da grade.
 4. Preservar a histerese como fenômeno físico observado e limitação do modelo OCV, mas separar essa constatação da validação da estrutura dinâmica específica implementada.
 5. Se a histerese voltar a ser investigada, priorizar ensaios com ciclos controlados de carga/descarga e repouso, dados de corrente e tensão com condições iniciais bem caracterizadas, e validação em células/temperaturas não usadas na identificação.
 
@@ -176,4 +177,4 @@ Assim, a redução marginal do erro de tensão não se traduziu em melhor estima
 - `10_results/soc/investigacao_histerese_validacao_tensao.csv`
 - `10_results/soc/investigacao_histerese_estimacao_soc.csv`
 
-A investigação não alterou o notebook principal `modelagem_bateria_calce_v2.ipynb), os JSONs de parâmetros do estimador nem os dados originais CALCE.
+A investigação não alterou o notebook principal `modelagem_bateria_calce_v2.ipynb`, os JSONs de parâmetros do estimador nem os dados originais CALCE.
