@@ -6,7 +6,7 @@
 
 ## 1. Síntese
 
-A identificação sem viés polinomial mantém a equação de tensão consistente com a observação do EKF e restringe R0 e R1 a valores não negativos. O erro de tensão é maior do que o ajuste original em alguns casos? O ponto central, porém, é que o novo ajuste não identifica um valor estável de tau: os mínimos se deslocam para a parte superior da grade e as bandas de 1% são largas.
+A identificação sem viés polinomial mantém a equação de tensão consistente com a observação do EKF e restringe R0 e R1 a valores não negativos. O ponto central é que o novo ajuste não identifica um valor estável de tau: os mínimos se deslocam para a parte superior da grade e as bandas de 1% são largas.
 
 A validação DST → US06/FUDS mostra que o ramo RC reduz o RMSE de tensão em relação ao Rint, com parâmetros obtidos no DST e sem reajuste nos demais perfis. Isso sustenta o uso do 1RC como candidato para melhorar a previsão de tensão, mas não valida tau como parâmetro físico nem comprova ganho de acurácia de SoC.
 
