@@ -125,40 +125,51 @@ Evidências:
 
 ## D5 — Avaliação integrada e consolidação dos resultados
 
-- [ ] Reunir resultados de SoC e SoH em uma visão integrada do sistema proposto.
-- [ ] Consolidar tabelas e figuras finais com rastreabilidade aos notebooks, scripts e dados de origem.
-- [ ] Comparar os resultados com a literatura, distinguindo concordâncias, divergências e limitações.
-- [ ] Registrar claramente as ameaças à validade: quantidade de células, temperatura, condições dos datasets, referências operacionais e identificabilidade dos parâmetros.
-- [ ] Distinguir o que foi demonstrado por simulação, o que foi avaliado em dados públicos e o que ainda depende de ensaio físico.
-- [ ] Revisar a reprodutibilidade dos resultados: dependências, versões, caminhos e instruções de execução dos notebooks.
-- [ ] Redigir discussão, conclusões parciais e limitações do PF1.
+- [x] Reunir resultados de SoC e SoH em uma visão integrada do sistema proposto.
+- [x] Consolidar os principais resultados quantitativos e manter rastreabilidade aos notebooks, auditorias e dados de origem.
+- [x] Relacionar os resultados à fundamentação bibliográfica, distinguindo síntese temática de citações que ainda exigem conferência nos PDFs.
+- [x] Registrar ameaças à validade: quantidade de células, temperatura, condições dos datasets, referências operacionais e identificabilidade dos parâmetros.
+- [x] Distinguir evidências sintéticas, avaliações em dados públicos e atividades físicas ainda não executadas.
+- [ ] Revisar integralmente a reprodutibilidade (dependências, versões, caminhos e instruções) na máquina de execução da equipe.
+- [x] Redigir discussão integrada, conclusões e limitações técnicas do PF1.
 - [ ] Realizar revisão técnica com orientador e parceiro.
+
+Evidência principal: [avaliação integrada e consolidação dos resultados — D5](avaliacao_integrada_pf1.md).
 
 ## D6 — Especificação da PoC
 
-> **Entrega de PF1:** especificar o que será construído e avaliado na PoC. Não executar aqui a montagem, a implementação final de firmware ou os ensaios físicos.
+> **Entrega de PF1:** especificar o que será construído e avaliado na PoC. A montagem, firmware final, calibração física e ensaios pertencem ao PF2.
 
 ### Requisitos e arquitetura
-- [ ] Definir objetivo demonstrável e limites de operação da PoC.
-- [ ] Definir grandezas a medir: tensão, corrente e temperatura, incluindo faixas, resolução e precisão desejadas.
-- [ ] Definir requisitos de aquisição: frequência de amostragem, sincronização, armazenamento e transmissão dos dados.
-- [ ] Elaborar diagrama de blocos da arquitetura de hardware e software.
-- [ ] Especificar a função do microcontrolador, sensores, condicionamento analógico, conversão A/D, alimentação e comunicação.
-- [ ] Definir interfaces entre aquisição, processamento de SoC, indicador de SoH e apresentação dos resultados.
-- [ ] Especificar o uso do modelo 1RC e do estimador de SoC candidatos, deixando explícitas as condições de inicialização e limitações.
-- [ ] Especificar como o SoH por capacidade será obtido ou atualizado e distinguir esse indicador de uma estimação online contínua.
-- [ ] Definir requisitos de registro, formato dos dados e rastreabilidade dos ensaios.
+- [x] Definir objetivo, escopo de célula única e exclusões da PoC.
+- [x] Definir grandezas V/I/T e metas preliminares de precisão, deixando as faixas elétricas finais condicionadas à escolha da célula.
+- [x] Definir frequência inicial de aquisição, sincronismo, armazenamento e interfaces de comunicação.
+- [x] Elaborar diagrama funcional da arquitetura de hardware e software.
+- [x] Especificar funções candidatas de MCU, sensores, condicionamento, ADC, alimentação e comunicação.
+- [x] Definir interfaces entre aquisição, CC, EKF/1RC candidato, SoH_Q offline e registro.
+- [x] Especificar o uso do 1RC e do EKF candidato, com condições de inicialização e limitações.
+- [x] Definir SoH por capacidade como indicador offline, sem prometer estimação contínua.
+- [x] Definir campos mínimos de registro e metadados para rastreabilidade.
 
 ### Segurança, validação e critérios de aceite
-- [ ] Definir limites elétricos, proteção, isolamento, supervisão de temperatura e condições seguras de operação.
-- [ ] Definir critérios para seleção dos componentes e justificar escolhas em função de custo, disponibilidade e desempenho.
-- [ ] Especificar procedimento de calibração/verificação dos canais de tensão, corrente e temperatura.
-- [ ] Elaborar plano de ensaios de bancada e cenários de operação para a etapa experimental.
-- [ ] Definir referência independente desejada para avaliação de SoC e registrar a indisponibilidade atual de ciclador/instrumento dedicado.
-- [ ] Definir métricas e critérios de aceitação para aquisição, erro de tensão, SoC e indicadores de SoH.
-- [ ] Identificar riscos, dependências, recursos necessários e alternativas caso não haja acesso a equipamento de referência.
-- [ ] Elaborar lista preliminar de materiais (BOM) e estimativa de custo.
-- [ ] Consolidar a especificação da PoC em documento versionado e revisado.
+- [x] Especificar princípios de segurança, proteção independente do firmware e operação supervisionada.
+- [x] Definir critérios de seleção de componentes; a escolha dos modelos exatos depende da célula e da corrente máxima.
+- [x] Especificar o procedimento futuro de verificação/calibração de V/I/T.
+- [x] Elaborar protocolo experimental por fases para PF2.
+- [x] Definir a referência independente desejada e registrar que não há ciclador/instrumento dedicado disponível no momento.
+- [x] Definir métricas e metas preliminares de aceitação, explicitamente sujeitas à ratificação em PF2.
+- [x] Identificar riscos, dependências e alternativas para a ausência de instrumento de referência.
+- [x] Elaborar BOM funcional preliminar; modelos, quantidades e orçamento permanecem pendentes da seleção da célula.
+- [x] Consolidar a especificação funcional e a arquitetura em documento versionado.
+
+### Decisões ainda abertas para início do PF2
+- [ ] Confirmar célula, química, datasheet e limites elétricos.
+- [ ] Confirmar corrente máxima de ensaio e dimensionar sensores/proteção.
+- [ ] Selecionar modelos exatos de MCU, ADC e sensores.
+- [ ] Confirmar acesso à fonte/carga e à referência metrológica independente.
+- [ ] Aprovar BOM, orçamento e procedimento de segurança.
+
+Evidência principal: [especificação da PoC para PF2](especificacao_poc/01_especificacao_poc_pf1.md).
 
 ## Entregáveis finais de PF1
 
@@ -166,8 +177,8 @@ Evidências:
 - [ ] **PF1-D2 — Auditoria e preparação dos dados:** documentação CALCE/NASA, pré-processamento, referências e limitações.
 - [ ] **PF1-D3 — Modelagem e estimação de SoC:** Rint/1RC, CC/EKF, avaliações e limitações.
 - [ ] **PF1-D4 — Análise de SoH:** capacidade, SoH por ciclo, análise complementar de EIS e limitações.
-- [ ] **PF1-D5 — Avaliação integrada:** síntese dos resultados, comparação com literatura, reprodutibilidade e discussão.
-- [ ] **PF1-D6 — Especificação da PoC:** requisitos, arquitetura, componentes previstos, segurança, plano de ensaios e critérios de aceite.
+- [x] **PF1-D5 — Avaliação integrada:** síntese dos resultados, comparação temática com literatura, limitações e rastreabilidade documentadas em [avaliação integrada](avaliacao_integrada_pf1.md).
+- [x] **PF1-D6 — Especificação da PoC:** requisitos, arquitetura funcional, candidatos de componentes, segurança, plano de ensaios e critérios preliminares documentados em [especificação da PoC](especificacao_poc/01_especificacao_poc_pf1.md). A seleção final de hardware e orçamento fica como decisão de passagem para PF2.
 - [ ] **Relatório de PF1:** integrar D1–D6 em uma versão coerente, revisada e pronta para entrega/apresentação.
 
 ## Registro de decisões de PF1
@@ -178,11 +189,13 @@ Evidências:
 | 10/12/2026 | Não adicionar estado dinâmico de histerese ao EKF candidato nesta etapa. | Identificabilidade insuficiente dos parâmetros testados e resultado de SoC desfavorável frente ao EKF 1RC sem histerese. |
 | 10/12/2026 | Não declarar validação absoluta de SoC com a referência CALCE atual. | Referência construída por integração da mesma corrente e capacidade; não é independente. |
 | 10/12/2026 | Especificar a necessidade de validação independente na PoC, sem pressupor disponibilidade atual de ciclador/instrumento dedicado. | Restrição de recursos informada para a etapa experimental. |
+| 10/12/2026 | Consolidar D5 em relatório integrado e D6 em especificação funcional da PoC para PF2. | Relatórios versionados; escolhas exatas de hardware permanecem abertas até confirmar célula, corrente máxima, disponibilidade e orçamento. |
 
 ## Histórico de atualização
 
 | Data | Atualização |
 |---|---|
 | 10/12/2026 | Checklist delimitado exclusivamente às tarefas e entregas de PF1, de fundamentos e revisão inicial à especificação da PoC. |
+| 10/12/2026 | Concluídas documentalmente as entregas D5 (avaliação integrada) e D6 (especificação funcional da PoC); revisão final e decisões de hardware permanecem pendentes. |
 
 **Manutenção:** atualizar este checklist conforme as entregas de PF1 forem concluídas. As atividades de construção, firmware e validação física não devem ser adicionadas aqui; pertencem ao planejamento de PF2.
