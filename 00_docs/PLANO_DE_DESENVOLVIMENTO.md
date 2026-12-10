@@ -27,8 +27,8 @@ Não marcar uma atividade como concluída apenas porque foi planejada ou parcial
 - [x] Definir SoC como foco principal da estimação e SoH como indicador complementar.
 - [x] Separar as frentes de trabalho de SoC e SoH entre os integrantes.
 - [x] Distinguir resultados de simulação, avaliação em datasets públicos e futura demonstração física.
-- [ ] Consolidar objetivos específicos e perguntas de pesquisa na redação final do PF1.
-- [ ] Consolidar requisitos e critérios de sucesso que orientarão a especificação da PoC.
+- [x] Consolidar objetivos específicos e perguntas de pesquisa na redação final do PF1 (`relatorio_final_pf1.md`).
+- [x] Consolidar requisitos e critérios de sucesso que orientarão a especificação da PoC (`relatorio_final_pf1.md` e `especificacao_poc/01_especificacao_poc_pf1.md`).
 
 ### Fundamentação bibliográfica
 - [x] Organizar e analisar as referências centrais de SoC, modelos de circuito equivalente, OCV, Coulomb Counting e EKF.
@@ -37,7 +37,7 @@ Não marcar uma atividade como concluída apenas porque foi planejada ou parcial
 - [x] Elaborar a matriz bibliográfica de SoH e registrar as limitações dos métodos.
 - [x] Consolidar os relatórios bibliográficos de SoC e SoH.
 - [ ] Revisar citações, referências cruzadas, padronização e formatação dos relatórios para a entrega acadêmica.
-- [ ] Integrar a fundamentação de SoC e SoH em uma narrativa única e coerente no relatório de PF1.
+- [x] Integrar a fundamentação de SoC e SoH em uma narrativa única e coerente no relatório de PF1 (`relatorio_final_pf1.md`).
 
 Evidências:
 - [Análise bibliográfica de SoC](analise_bibliografica_soc/01_analise_bibliografica_soc.md)
@@ -55,7 +55,7 @@ Evidências:
 - [x] Construir e documentar a referência operacional de SoC por integração de corrente.
 - [x] Registrar que a referência atual não é independente e que o erro nominal de CC é zero por construção.
 - [x] Documentar as limitações de representatividade: duas células A123 e ensaios a 25 °C.
-- [ ] Finalizar a descrição dos dados, pré-processamento, convenções de sinais e limitações no relatório de PF1.
+- [x] Finalizar a descrição dos dados, pré-processamento, convenções de sinais e limitações no relatório de PF1 (`relatorio_final_pf1.md`).
 
 ### NASA — suporte à análise de SoH
 - [x] Auditar as células B0005, B0006, B0007 e B0018.
@@ -68,7 +68,7 @@ Evidências:
 - [x] Investigar limiares de degradação e distinguir limiar relativo a Qref do limiar absoluto de 1,4 Ah.
 - [x] Avaliar a sensibilidade da integração à redução da frequência de amostragem.
 - [ ] Revisar a consistência final entre tabelas, figuras, métodos e conclusões da auditoria NASA.
-- [ ] Integrar a auditoria NASA e suas limitações à redação final do PF1.
+- [x] Integrar a auditoria NASA e suas limitações à redação final do PF1 (`relatorio_final_pf1.md`).
 
 Evidências:
 - [Auditoria CALCE](auditoria_calce/README.md)
@@ -87,7 +87,7 @@ Evidências:
 - [x] Investigar a identificabilidade de tau e documentar bandas largas e soluções nos limites da grade.
 - [x] Investigar explicitamente a histerese LiFePO4 e comparar 1RC sem histerese com a implementação dinâmica testada.
 - [x] Documentar a decisão de manter 1RC sem histerese como candidato de referência, sem declarar seus parâmetros definitivamente validados.
-- [ ] Consolidar no relatório a formulação, o procedimento de identificação, os parâmetros candidatos, as métricas e as limitações do modelo.
+- [x] Consolidar no relatório a formulação, o procedimento de identificação, os parâmetros candidatos, as métricas e as limitações do modelo (`relatorio_final_pf1.md`).
 
 ### Estimadores de SoC
 - [x] Implementar Coulomb Counting como baseline.
@@ -97,9 +97,9 @@ Evidências:
 - [x] Comparar a atualização de covariância original com a forma de Joseph.
 - [x] Investigar EKF com estado adicional de histerese e documentar que a implementação testada não melhorou a estimação de SoC frente ao EKF 1RC sem histerese.
 - [x] Decidir não aumentar a complexidade do EKF principal nesta etapa.
-- [ ] Consolidar no relatório as equações, parâmetros, condições iniciais, métricas e resultados de CC/EKF.
-- [ ] Delimitar claramente quais resultados são sintéticos, quais são avaliações CALCE e quais não constituem validação absoluta de SoC.
-- [ ] Definir e justificar a configuração candidata de modelo/estimador que será especificada para a PoC.
+- [x] Consolidar no relatório as equações, parâmetros, condições iniciais, métricas e resultados de CC/EKF (`relatorio_final_pf1.md`).
+- [x] Delimitar claramente quais resultados são sintéticos, quais são avaliações CALCE e quais não constituem validação absoluta de SoC (`relatorio_final_pf1.md`).
+- [x] Definir e justificar a configuração candidata de modelo/estimador que será especificada para a PoC (`relatorio_final_pf1.md`).
 
 Evidências:
 - [Notebook principal de SoC](../03_models/soc/modelagem_bateria_calce_v2.ipynb)
@@ -116,8 +116,8 @@ Evidências:
 - [x] Analisar Re e Rct de EIS como indicadores complementares, sem assumir relação universal com perda de capacidade.
 - [x] Documentar condições de ensaio, interpretação do campo Capacity e limitações dos dados.
 - [x] Investigar cruzamentos de limiares sem declarar automaticamente EOL oficial.
-- [ ] Consolidar método, resultados, figuras, tabelas e limitações na redação final do PF1.
-- [ ] Definir quais informações de SoH podem ser apresentadas pela PoC e com que frequência/condições de atualização, sem prometer um estimador online não desenvolvido.
+- [x] Consolidar método, resultados, tabelas e limitações na redação final do PF1 (`relatorio_final_pf1.md`).
+- [x] Definir quais informações de SoH podem ser apresentadas pela PoC e com que frequência/condições de atualização, sem prometer um estimador online não desenvolvido (`relatorio_final_pf1.md`).
 
 Evidências:
 - [Relatório consolidado de SoH](analise_bibliografica_soh/05_relatorio_consolidado.md)
@@ -179,7 +179,7 @@ Evidência principal: [especificação da PoC para PF2](especificacao_poc/01_esp
 - [ ] **PF1-D4 — Análise de SoH:** capacidade, SoH por ciclo, análise complementar de EIS e limitações.
 - [x] **PF1-D5 — Avaliação integrada:** síntese dos resultados, comparação temática com literatura, limitações e rastreabilidade documentadas em [avaliação integrada](avaliacao_integrada_pf1.md).
 - [x] **PF1-D6 — Especificação da PoC:** requisitos, arquitetura funcional, candidatos de componentes, segurança, plano de ensaios e critérios preliminares documentados em [especificação da PoC](especificacao_poc/01_especificacao_poc_pf1.md). A seleção final de hardware e orçamento fica como decisão de passagem para PF2.
-- [ ] **Relatório de PF1:** integrar D1–D6 em uma versão coerente, revisada e pronta para entrega/apresentação.
+- [ ] **EM ANDAMENTO — Relatório de PF1:** primeira redação consolidada criada em [relatorio_final_pf1.md](relatorio_final_pf1.md); revisão bibliográfica, conferência de figuras/referências e revisão com orientador/parceiro ainda pendentes.
 
 ## Registro de decisões de PF1
 
@@ -197,5 +197,6 @@ Evidência principal: [especificação da PoC para PF2](especificacao_poc/01_esp
 |---|---|
 | 10/12/2026 | Checklist delimitado exclusivamente às tarefas e entregas de PF1, de fundamentos e revisão inicial à especificação da PoC. |
 | 10/12/2026 | Concluídas documentalmente as entregas D5 (avaliação integrada) e D6 (especificação funcional da PoC); revisão final e decisões de hardware permanecem pendentes. |
+| 10/12/2026 | Criada a primeira redação consolidada do relatório final de PF1, integrando fundamentação, auditorias CALCE/NASA, modelagem/estimação de SoC, análise de SoH, discussão e especificação da PoC. Revisões bibliográfica e acadêmica permanecem pendentes. |
 
 **Manutenção:** atualizar este checklist conforme as entregas de PF1 forem concluídas. As atividades de construção, firmware e validação física não devem ser adicionadas aqui; pertencem ao planejamento de PF2.
