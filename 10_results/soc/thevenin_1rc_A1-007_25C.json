@@ -1,0 +1,37 @@
+{
+  "model": "thevenin_1rc",
+  "params": {
+    "r0": 0.1538856063398127,
+    "r1": 0.022354741571672825,
+    "tau1": 24.29452981807834
+  },
+  "meta": {
+    "celula": "A1-007",
+    "temperatura_C": 25,
+    "perfil_identificacao": "DST",
+    "arquivo_ocv": "A1-007-OCV-25-20120905.xlsx",
+    "arquivo_dinamico": "A1-007-DST-US06-FUDS-25-20120827.xlsx",
+    "capacidade_ref_Ah": 1.0635616648423512,
+    "dt_s": 1.004921323875351,
+    "tau_banda_s": [
+      10.177533587434516,
+      63.8792132335972
+    ],
+    "faixa_soc": [
+      0.1,
+      0.9
+    ],
+    "janela_s": 600,
+    "tau_grade_s": [
+      1.0,
+      300.0
+    ],
+    "vies_ocv_b0_b1_b2": [
+      -0.04836325563026941,
+      0.05346529127474293,
+      -0.025066367423105567
+    ],
+    "soc0_ref": 1.0,
+    "convencao_corrente": "descarga positiva"
+  }
+}
