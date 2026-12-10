@@ -170,3 +170,46 @@ Os aumentos aparecem associados a intervalos maiores entre descargas (correlaç�
 - Dados processados: [dados_processados/](../auditoria_nasa/dados_processados/)
 - Figuras: [figuras/](../auditoria_nasa/figuras/)
 - Scripts: [scripts/](../auditoria_nasa/scripts/)
+
+
+---
+
+## 2.9. Complemento da auditoria — investigações v2 (dezembro de 2026)
+
+A versão v2 do notebook `03_models/soh/investigacoes-soh.ipynb` corrigiu dois pontos: a sensibilidade à amostragem passou a comparar as integrais no mesmo instante de corte, evitando perda de ciclos por ausência de amostra abaixo de 2,7 V; e a análise de EOL passou a separar cruzamento transitório, sequência de três descargas consecutivas e trecho final abaixo do limiar que persiste até o fim da série.
+
+### Sensibilidade à amostragem
+
+O instante de cruzamento de 2,7 V é localizado nos dados originais por interpolação linear. A integral original e a integral reduzida são calculadas até esse mesmo instante, com interpolação da corrente no ponto final. Todas as fases da grade de subamostragem são avaliadas e a primeira amostra é sempre preservada.
+
+| Fator | MAE médio (mAh) | RMSE médio (mAh) | Maior erro absoluto (mAh) | Cobertura |
+|---:|---:|---:|---:|---:|
+| 2 | 3,01 | 3,12 | 7,81 | 100% |
+| 3 | 3,23 | 4,28 | 17,30 | 100% |
+| 4 | 4,29 | 5,80 | 27,11 | 100% |
+| 5 | 5,76 | 7,69 | 37,32 | 100% |
+
+Os valores são médias aritméticas simples entre as quatro células. O número de observações válidas inclui combinações de descarga e fase de amostragem. O erro relativo absoluto mediano por célula/fator ficou aproximadamente entre 0,17% e 0,35%.
+
+**Interpretação:** o erro médio permanece pequeno, mas o pior caso cresce com o fator de redução. Fator 2 é apenas candidato inicial para avaliação embarcada. O ensaio não inclui ruído de sensores, filtros, aliasing ou restrições reais do microcontrolador. Além disso, essa referência de integração interpolada no instante de 2,7 V não é idêntica ao campo NASA, reconstruído pela primeira amostra com V ≤ 2,7 V, inclusive e sem interpolação.
+
+### EOL com persistência
+
+| Célula | Limiar | Primeiro cruzamento | Início do trecho final persistente | Comprimento do trecho final |
+|---|---|---:|---:|---:|
+| B0005 | 70% de Q₀ | 162 | Não há | 0 |
+| B0005 | 1,4 Ah | 125 | 125 | 44 |
+| B0006 | 70% de Q₀ | 102 | 106 | 63 |
+| B0006 | 1,4 Ah | 109 | 122 | 47 |
+| B0007 | 70% de Q₀ | Não cruzou | Não há | 0 |
+| B0007 | 1,4 Ah | Não cruzou | Não há | 0 |
+| B0018 | 70% de Q₀ | Não cruzou | Não há | 0 |
+| B0018 | 1,4 Ah | 97 | 123 | 10 |
+
+B0005 cruzou transitoriamente 70% de Q₀ na descarga 162, mas recuperou valor acima do limiar e terminou em 71,38%; portanto, não possui trecho final persistente abaixo de 70% de Q₀. B0006 apresenta trecho final sustentado abaixo dos dois limiares. B0007 não cruzou nenhum deles. B0018 cruzou 1,4 Ah, mas não 70% de Q₀.
+
+A regra de três descargas consecutivas é exploratória. O trecho final persistente é uma descrição da série observada, não uma declaração oficial de EOL pela NASA. O critério nominal de 1,4 Ah e o critério relativo de 70% de Q₀ devem continuar separados.
+
+### Registro da execução
+
+O manifesto v2 registra Python 3.15.0, NumPy 2.5.5, pandas 3.1.2, Matplotlib 3.11.2 e SciPy 1.18.1, com 636 descargas e 887 medições EIS. Os arquivos de saída incluem `resumo_sensibilidade_amostragem_v2.csv`, `sensibilidade_amostragem_por_descarga_v2.csv`, `cruzamentos_eol_v2.csv` e `eol_limiares_comparacao_v2.png`.
