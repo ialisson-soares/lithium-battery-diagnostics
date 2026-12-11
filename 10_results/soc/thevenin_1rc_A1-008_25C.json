@@ -1,11 +1,12 @@
 {
   "model": "thevenin_1rc",
   "params": {
-    "r0": 0.19130774735296802,
-    "r1": 0.02244331644279349,
-    "tau1": 24.29452981807834
+    "r0": 0.19717959772008345,
+    "r1": 0.09118855445385171,
+    "tau1": 1799.6056369365374
   },
   "meta": {
+    "versao_identificacao": "1rc_restrito_sem_vies_consolidado",
     "celula": "A1-008",
     "temperatura_C": 25,
     "perfil_identificacao": "DST",
@@ -13,24 +14,23 @@
     "arquivo_dinamico": "A1-008-DST-US06-FUDS-25-20120827.xlsx",
     "capacidade_ref_Ah": 1.087936319213343,
     "dt_s": 1.0048264313281834,
-    "tau_banda_s": [
-      8.388268672382887,
-      77.5050089137335
+    "tau_banda_1pct_s": [
+      117.88987091783802,
+      3000.0
+    ],
+    "tau_grade_s": [
+      1.0,
+      3000.0,
+      48
     ],
     "faixa_soc": [
       0.1,
       0.9
     ],
     "janela_s": 600,
-    "tau_grade_s": [
-      1.0,
-      300.0
-    ],
-    "vies_ocv_b0_b1_b2": [
-      -0.05547936006317819,
-      0.08220313064906624,
-      -0.05037840927665642
-    ],
+    "restricoes": "R0 >= 0; R1 >= 0; sem termos de vies polinomial",
+    "histerese_modelada": false,
+    "ekf_covariancia": "forma_de_Joseph",
     "soc0_ref": 1.0,
     "convencao_corrente": "descarga positiva"
   }

@@ -1,0 +1,20 @@
+{
+  "notebook": "SoC_Consolidacao.ipynb",
+  "status": "consolidado_pf1_pronto_para_pf2",
+  "metodo": "identificacao_1rc_restrita_sem_vies",
+  "restricoes": "R0 >= 0; R1 >= 0",
+  "tau_grade_s": [
+    1.0,
+    3000.0,
+    48
+  ],
+  "criterio_banda": "RMSE <= 1.01 * RMSE minimo",
+  "ekf_covariancia": "forma_de_Joseph",
+  "histerese_no_estimador": false,
+  "arquivos_canonicos_mcu": [
+    "thevenin_1rc_A1-007_25C.json",
+    "thevenin_1rc_A1-008_25C.json",
+    "ocv_A1-007_25C.json",
+    "ocv_A1-008_25C.json"
+  ]
+}
