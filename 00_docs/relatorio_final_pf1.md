@@ -643,6 +643,7 @@ O relatório sintetiza os documentos, notebooks, scripts e resultados versionado
 - `00_docs/PLANO_DE_DESENVOLVIMENTO.md` — checklist e evidências das entregas do PF1.
 - `00_docs/avaliacao_integrada_pf1.md` — avaliação integrada D5.
 - `00_docs/especificacao_poc/01_especificacao_poc_pf1.md` — especificação funcional D6.
+- `00_docs/especificacao_poc/02_bom_orcamento_referencial.md` — BOM e preços referenciais.
 - `00_docs/PF1_apresentacao_intermediaria_BMS_v01.pptx` — apresentação intermediária.
 - `00_docs/Relatorio_PF1_apresentacao_intermediaria_BMS_v01.docx` — relatório intermediário.
 - `00_docs/Reuniões.docx` — registros de reuniões.
@@ -670,6 +671,7 @@ O relatório sintetiza os documentos, notebooks, scripts e resultados versionado
 - `00_docs/auditoria_calce/02_diagnostico_modelagem_soc.md`
 - `00_docs/auditoria_calce/03_resultados_e_limitacoes.md`
 - `00_docs/auditoria_calce/04_resultados_investigacao_soc.md`
+- `00_docs/auditoria_calce/06_consolidacao_notebook_soc.md` — consolidação canônica atualizada.
 - `00_docs/auditoria_calce/05_plano_validacao_independente_soc.md`
 - `00_docs/auditoria_nasa/README.md`
 - `00_docs/auditoria_nasa/notas/01_inventario_operacoes.md`
