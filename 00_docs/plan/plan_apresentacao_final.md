@@ -214,8 +214,8 @@ Esta etapa fecha o conteúdo que poderá ser defendido. O objetivo não é repet
 
 ### 3.5 Bibliografia, dados e rastreabilidade
 
-- [x] Revisar a bibliografia de SoC e SoH e conferir as referências citadas nos slides.
-- [x] Verificar DOI, autoria, ano e afirmações atribuídas às fontes prioritárias.
+- [ ] Revisar integralmente a bibliografia de SoC e SoH nos PDFs originais; os slides já contêm referências essenciais, mas a conferência completa permanece pendente.
+- [ ] Verificar DOI, autoria, ano, páginas e afirmações atribuídas às fontes prioritárias diretamente nos PDFs originais.
 - [ ] Identificar quais referências foram consultadas integralmente e quais ainda precisam de conferência no PDF original.
 - [x] Conferir a origem de cada dataset, célula, perfil e variável usada.
 - [x] Conferir scripts, notebooks, parâmetros e resultados que geraram cada gráfico.
