@@ -2,41 +2,62 @@
 
 Repositório do projeto de formatura **“Monitoramento, Estimação de Estado e Diagnóstico de Baterias Li-ion em Sistemas Embarcados Conectados”**, desenvolvido na Escola Politécnica da Universidade de São Paulo (EPUSP).
 
-O projeto investiga e desenvolve uma plataforma experimental embarcada, de baixo custo, para monitoramento de baterias Li-ion, com aquisição de tensão, corrente e temperatura, estimação do **Estado de Carga (SoC)** e avaliação do **Estado de Saúde (SoH)**. A abordagem combina fundamentação teórica, modelagem elétrica, algoritmos de estimação, dados sintéticos, datasets públicos e uma prova de conceito física de baixa energia.
+## Objetivo do projeto
 
-O foco é documentar e avaliar métodos e sua viabilidade em sistemas embarcados. O repositório não representa, por si só, um BMS automotivo comercial ou homologado.
+O objetivo é **desenvolver e avaliar uma plataforma embarcada conectada, de baixo custo, para monitoramento, estimação de estado e diagnóstico de baterias de íons de lítio (Li-ion)**.
+
+A plataforma deverá adquirir tensão, corrente e temperatura (V/I/T), processar essas informações localmente para estimar estados relevantes e identificar comportamentos anormais, e disponibilizar medições, estimativas e eventos por uma camada de comunicação/IoT.
+
+O foco de engenharia está na integração entre instrumentação, aquisição de dados, modelagem da bateria, algoritmos embarcados, diagnóstico, firmware, comunicação e supervisão remota. **Modelos, estimadores e datasets são meios para desenvolver e avaliar a plataforma; não constituem o objetivo final isolado do projeto.**
+
+O projeto tem caráter acadêmico e experimental. Não representa um BMS automotivo comercial, certificado ou homologado.
+
+## Arquitetura funcional de referência
+
+```text
+Bateria Li-ion
+     │
+     ▼
+Sensores de tensão, corrente e temperatura (V/I/T)
+     │
+     ▼
+Condicionamento e aquisição de dados
+     │
+     ▼
+Microcontrolador
+     ├── Estimação local de SoC
+     ├── Indicadores de SoH
+     ├── Diagnóstico de anomalias
+     └── Registro local de medições e eventos
+              │
+              ▼
+       Comunicação IoT
+              │
+              ▼
+  Armazenamento, histórico, dashboard e alertas
+```
+
+As funções essenciais de aquisição, estimação e monitoramento devem operar localmente. A conectividade amplia a supervisão e o acesso ao histórico, mas sua indisponibilidade não deve impedir o funcionamento básico da plataforma.
 
 ## Organização do repositório
 
-A estrutura é organizada por etapas e funções do projeto. As pastas ainda em preparação contêm atualmente apenas um arquivo `.gitkeep`.
-
 ```text
 lithium-battery-diagnostics/
+├── README.md
+├── docs/
+│   └── plan/
+│       └── plano_projeto.md
 ├── 00_docs/
-│   ├── auditoria_nasa/
-│   │   └── auditoria_nasa/
-│   │       ├── dados_processados/
-│   │       ├── figuras/
-│   │       ├── notas/
-│   │       └── scripts/
-│   │           └── templates/
-│   ├── documentos de planejamento, reuniões e apresentações
-│   └── glossário e proposta do projeto
-│
+│   ├── auditorias/
+│   ├── análises bibliográficas/
+│   ├── especificações/
+│   ├── relatórios/
+│   └── apresentações/
 ├── 01_literature/
-│   └── artigos e referências técnicas em PDF
-│
 ├── 02_data/
 │   ├── CALCE_A123/
-│   │   ├── DST-US06-FUDS-25/
-│   │   └── OCV25-20120905/
 │   └── NASA/
-│
 ├── 03_models/
-│   ├── modelagem_bateria_calce.ipynb
-│   ├── models.py
-│   └── test_models.py
-│
 ├── 04_estimators/
 ├── 05_simulation/
 ├── 06_open_datasets/
@@ -46,70 +67,74 @@ lithium-battery-diagnostics/
 └── 10_results/
 ```
 
+> A árvore acima é uma visão funcional resumida. Consulte as pastas para ver os arquivos e subdiretórios efetivamente existentes. A documentação histórica e técnica já armazenada em `00_docs/` é preservada; os planejamentos gerais do projeto passam a ser organizados em `docs/plan/`.
+
 ## Índice das pastas
 
 | Pasta | Conteúdo |
 |---|---|
-| **[`00_docs/`](00_docs/)** | Documentação geral do projeto: plano de trabalho, proposta, glossário, atas/reuniões, apresentações e relatórios intermediários. Também reúne a documentação da auditoria dos dados NASA. |
-| **[`00_docs/auditoria_nasa/auditoria_nasa/`](00_docs/auditoria_nasa/auditoria_nasa/)** | Auditoria exploratória dos arquivos NASA B0005, B0006, B0007 e B0018, incluindo inventário de operações, extração de capacidade e impedância, análise de consistência, gráficos, notas e scripts de reprodução. A repetição do nome `auditoria_nasa` faz parte do caminho atualmente existente no repositório. |
-| **[`00_docs/auditoria_nasa/auditoria_nasa/dados_processados/`](00_docs/auditoria_nasa/auditoria_nasa/dados_processados/)** | Tabelas CSV e arquivos de texto gerados durante a auditoria: inventário de operações, capacidade, impedância, flags e métricas de consistência. |
-| **[`00_docs/auditoria_nasa/auditoria_nasa/figuras/`](00_docs/auditoria_nasa/auditoria_nasa/figuras/)** | Gráficos produzidos na auditoria, como evolução da capacidade e dos parâmetros de impedância ao longo dos ciclos. |
-| **[`00_docs/auditoria_nasa/auditoria_nasa/notas/`](00_docs/auditoria_nasa/auditoria_nasa/notas/)** | Relatórios em Markdown com inventário, auditoria de capacidade, auditoria de impedância, consistência dos dados, recomendações para SoH e respostas às perguntas da análise. |
-| **[`00_docs/auditoria_nasa/auditoria_nasa/scripts/`](00_docs/auditoria_nasa/auditoria_nasa/scripts/)** | Scripts Python para inspecionar os arquivos MATLAB, inventariar operações, extrair capacidade e impedância, integrar corrente, verificar consistência, gerar gráficos e atualizar notas. |
-| **[`00_docs/auditoria_nasa/auditoria_nasa/scripts/templates/`](00_docs/auditoria_nasa/auditoria_nasa/scripts/templates/)** | Modelos de texto utilizados pelos scripts para gerar os relatórios em Markdown. |
-| **[`01_literature/`](01_literature/)** | Referências bibliográficas em PDF sobre estimação de SoC, diagnóstico de SoH, modelagem de baterias e filtros/estimadores, incluindo trabalhos de Berecibar, Hu, Plett, Su e Xing. |
-| **[`02_data/`](02_data/)** | Dados experimentais utilizados no projeto, separados por fonte. |
-| **[`02_data/CALCE_A123/`](02_data/CALCE_A123/)** | Dados de células A123 disponibilizados pelo CALCE, utilizados principalmente para caracterização OCV–SoC, identificação de modelos e avaliação de perfis de operação. |
-| **[`02_data/CALCE_A123/DST-US06-FUDS-25/`](02_data/CALCE_A123/DST-US06-FUDS-25/)** | Planilhas com dados dos perfis dinâmicos DST, US06 e FUDS em condição de 25 °C. |
-| **[`02_data/CALCE_A123/OCV25-20120905/`](02_data/CALCE_A123/OCV25-20120905/)** | Planilhas de ensaios OCV em 25 °C, usadas na caracterização da relação entre tensão de circuito aberto e SoC. |
-| **[`02_data/NASA/`](02_data/NASA/)** | Dataset de envelhecimento de baterias Li-ion da NASA (B0005, B0006, B0007 e B0018), com operações de carga, descarga e impedância. É a principal fonte pública considerada para a análise de degradação e SoH. O README desta pasta descreve a estrutura original dos dados. |
-| **[`03_models/`](03_models/)** | Modelagem elétrica e identificação de parâmetros a partir dos dados CALCE. Contém notebook de análise, implementação dos modelos e testes. |
-| **[`04_estimators/`](04_estimators/)** | Destinada aos algoritmos de estimação de estado, incluindo os métodos de SoC e suas avaliações. |
-| **[`05_simulation/`](05_simulation/)** | Destinada às simulações e à geração/avaliação de cenários com dados sintéticos. |
-| **[`06_open_datasets/`](06_open_datasets/)** | Destinada a análises e experimentos complementares com datasets públicos, organizados separadamente dos dados brutos. |
-| **[`07_firmware/`](07_firmware/)** | Destinada ao firmware da plataforma embarcada, incluindo aquisição, processamento local e comunicação. |
-| **[`08_hardware/`](08_hardware/)** | Destinada aos arquivos e à documentação do hardware da prova de conceito, como esquemáticos, placas e especificações de instrumentação. |
-| **[`09_experiments/`](09_experiments/)** | Destinada aos procedimentos, registros e dados dos experimentos físicos da plataforma. |
-| **[`10_results/`](10_results/)** | Destinada aos resultados consolidados, métricas, tabelas e figuras produzidos nas etapas de simulação, datasets públicos e validação experimental. |
+| [`docs/plan/`](docs/plan/) | Planejamentos gerais, versões do plano de projeto, cronogramas e organização de etapas. |
+| [`00_docs/`](00_docs/) | Documentação técnica e acadêmica: auditorias, análises bibliográficas, especificações, relatórios, atas e apresentações. |
+| [`01_literature/`](01_literature/) | Artigos e referências técnicas sobre baterias, modelagem, estimação e diagnóstico. |
+| [`02_data/`](02_data/) | Dados experimentais, organizados por fonte. |
+| [`03_models/`](03_models/) | Modelagem elétrica e identificação de parâmetros. |
+| [`04_estimators/`](04_estimators/) | Algoritmos de estimação de estados, incluindo métodos de SoC e indicadores de SoH. |
+| [`05_simulation/`](05_simulation/) | Simulações, cenários controlados e geração/avaliação de dados sintéticos. |
+| [`06_open_datasets/`](06_open_datasets/) | Análises complementares com datasets públicos. |
+| [`07_firmware/`](07_firmware/) | Firmware de aquisição, processamento local e comunicação. |
+| [`08_hardware/`](08_hardware/) | Esquemáticos, placas, instrumentação e documentação do hardware. |
+| [`09_experiments/`](09_experiments/) | Procedimentos, registros e dados de ensaios físicos. |
+| [`10_results/`](10_results/) | Resultados consolidados, métricas, tabelas e figuras. |
 
-## Fluxo metodológico
+## Estratégia de desenvolvimento e validação
 
-O desenvolvimento segue, em linhas gerais, a sequência:
+O trabalho combina três níveis de avaliação:
 
-1. **Fundamentação teórica:** revisão de métodos de monitoramento, modelagem e diagnóstico de baterias Li-ion.
-2. **Modelagem:** caracterização da bateria e avaliação de modelos elétricos equivalentes.
-3. **Estimação de SoC:** implementação e comparação de métodos, com contagem de Coulomb como referência inicial e avaliação de métodos baseados em filtros quando justificável.
-4. **Análise de SoH:** definição operacional do indicador, extração de capacidade e investigação complementar de resistência/impedância.
-5. **Validação computacional:** avaliação com dados sintéticos e datasets públicos, respeitando os protocolos e limitações de cada fonte.
-6. **Prova de conceito:** integração de sensores, processamento embarcado e comunicação, seguida de testes físicos de baixa energia.
-7. **Avaliação:** comparação de desempenho, limitações e viabilidade de execução no sistema embarcado.
+1. **Modelagem e dados sintéticos:** desenvolvimento de modelos, simulação de condições controladas e, quando aplicável, implementação explícita de mecanismos de falha para estudar diagnóstico.
+2. **Datasets públicos:** avaliação de métodos com bases como CALCE e NASA, respeitando as variáveis disponíveis, os protocolos e as limitações de cada fonte.
+3. **Prova de conceito física:** instrumentação V/I/T, processamento embarcado, comunicação IoT e ensaios controlados de baixa energia.
 
-## Indicadores e escopo
+Esses níveis são complementares, mas não intercambiáveis. Resultados de simulação ou datasets públicos não devem ser apresentados como validação física. Um modelo elétrico também não representa automaticamente todos os modos de falha: cada cenário de diagnóstico precisa ser definido e implementado explicitamente.
 
-- **SoC:** estimação da fração de carga disponível, com comparação a uma referência definida para cada ensaio.
-- **SoH:** indicador primário baseado em capacidade, definido operacionalmente como:
+## Fronteira entre PF1 e PF2
 
-  \[
-  SoH_Q = \frac{Q_{atual}}{Q_{referência}} \times 100\%
-  \]
+- **PF1 (PSI3591):** fundamentação, requisitos, arquitetura, modelagem, avaliação computacional de estimadores e indicadores, análise de dados e especificação detalhada da prova de conceito, incluindo componentes, segurança e protocolo de testes.
+- **PF2 (PSI3592):** construção do hardware, caracterização da instrumentação, firmware, implementação embarcada, integração IoT e validação física.
 
-  A resistência/impedância pode ser analisada como indicador complementar, sem pressupor uma relação universal entre sua variação e a perda de capacidade.
-- **Monitoramento:** aquisição de tensão, corrente e temperatura.
-- **Implementação embarcada:** avaliação de recursos computacionais, execução local e possibilidade de telemetria.
+Portanto, a especificação da PoC no PF1 não significa que o hardware já tenha sido construído ou validado.
 
-O escopo prioriza uma plataforma experimental de baixo custo e a validação dos métodos propostos. Funcionalidades avançadas — como balanceamento, estimação de vida útil remanescente (RUL), EIS embarcada e diagnóstico baseado em aprendizado de máquina — não são requisitos centrais e dependem de justificativa e resultados das etapas anteriores.
+## Indicadores de referência
 
-## Dados e reprodutibilidade
+**Estado de Carga (SoC):** estimativa da fração de carga disponível, com método de referência e condições iniciais explicitados. A Contagem de Coulomb pode ser utilizada como baseline operacional, mas não deve ser tratada automaticamente como ground truth independente.
 
-- Preserve os arquivos brutos e registre qualquer transformação aplicada aos dados.
-- Documente unidades, convenção de sinal da corrente, frequência de amostragem, temperatura, química da célula e condições de ensaio.
-- Diferencie capacidade nominal, capacidade de referência e capacidade medida em cada ciclo.
-- Registre parâmetros, critérios de seleção de ciclos e versões dos scripts utilizados para gerar tabelas e figuras.
-- Consulte os READMEs específicos das fontes antes de interpretar seus campos e indicadores.
+**Estado de Saúde (SoH):** indicador primário inicialmente baseado em capacidade:
 
-## Ambiente de desenvolvimento
+[
+SoH_Q = \frac{Q_{atual}}{Q_{referência}} \times 100\%
+]
 
-Os scripts de auditoria NASA foram desenvolvidos em Python. O ambiente registrado no relatório da auditoria utiliza Python 3.12 e bibliotecas como NumPy, SciPy, pandas e Matplotlib. As dependências e versões devem ser mantidas documentadas conforme os demais módulos forem incorporados.
+A resistência/impedância pode ser analisada como informação complementar, sem pressupor relação universal com a perda de capacidade.
+
+**Diagnóstico:** uma abordagem possível compara tensão medida e tensão prevista pelo modelo:
+
+[
+r(k)=V_{medida}(k)-V_{modelo}(k)
+]
+
+O resíduo, isoladamente, não comprova diagnóstico de falha. É necessário definir cenários, critérios de detecção e métricas de falsos alarmes e falhas não detectadas.
+
+## Reprodutibilidade e qualidade dos dados
+
+- Preserve os arquivos brutos e registre as transformações aplicadas.
+- Documente unidades, convenção de sinal da corrente, frequência de amostragem, temperatura, química e condições de ensaio.
+- Diferencie capacidade nominal, capacidade de referência e capacidade medida.
+- Registre parâmetros, critérios de seleção, versões dos scripts e configurações.
+- Identifique se cada referência é medida, calculada, operacional ou ground truth independente.
+- Separe resultados de simulação, datasets públicos e ensaios físicos.
+
+## Planejamento
+
+O plano geral e suas futuras revisões estão em [`docs/plan/plano_projeto.md`](docs/plan/plano_projeto.md). Esse documento define o objetivo, a arquitetura funcional, a estratégia de validação, as entregas de PF1/PF2 e os critérios metodológicos do projeto.
 
 ## Repositório
 
