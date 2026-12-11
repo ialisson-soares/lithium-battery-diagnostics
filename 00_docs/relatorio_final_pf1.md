@@ -343,14 +343,14 @@ O modelo com estado dinâmico de histerese reduziu o RMSE de tensão apenas marg
 
 O EKF foi reavaliado com a identificação consistente, sem viés polinomial e coerente com a equação de observação. A tabela principal utiliza a janela (t\geq600\,s), com perturbações aplicadas somente às entradas dos estimadores; a referência operacional permanece limpa.
 
-A configuração de referência do EKF nesta comparação utiliza (V_1(0)=0). As médias aproximadas dos seis conjuntos célula/perfil são:
+A configuração de referência do EKF nesta comparação utiliza (V_1(0)=0). A revisão do notebook `03_models/soc/SoC_Consolidacao_revisado.ipynb` removeu o polinômio de viés da identificação e restringiu R₀,R₁ a valores não negativos, tornando a equação de identificação consistente com a observação usada pelo EKF. As médias aproximadas dos seis conjuntos célula/perfil são:
 
 | Cenário | CC (RMSE, p.p.) | EKF 1RC, (V_1(0)=0) (RMSE, p.p.) | Interpretação |
 |---|---:|---:|---|
-| Nominal | 0,00 | 0,56 | CC é zero por construção da referência; EKF apresenta pequeno desacordo residual |
-| Erro inicial de SoC −20 p.p. | 20,00 | 0,68 | EKF corrige grande parte do erro inicial nessa configuração |
-| Bias de corrente +50 mA | 5,72 | 5,06 | EKF reduz modestamente o erro médio nos casos avaliados |
-| Capacidade configurada −10% | 6,50 | 5,74 | EKF reduz modestamente o erro médio nos casos avaliados |
+| Nominal | 0,00 | 0,36 | CC é zero por construção da referência; EKF apresenta pequeno desacordo residual |
+| Erro inicial de SoC −20 p.p. | 20,00 | 0,58 | EKF corrige grande parte do erro inicial nessa configuração |
+| Bias de corrente +50 mA | 5,38 | 5,21 | EKF reduz modestamente o erro médio nos casos avaliados |
+| Capacidade configurada −10% | 6,14 | 5,95 | EKF reduz modestamente o erro médio nos casos avaliados |
 
 Os valores são RMSE em pontos percentuais de SoC, calculados contra a referência operacional CALCE. A referência é construída por integração de corrente com SoC inicial assumido em 100% e capacidade C/20; não existe ground truth independente de SoC instantâneo nos arquivos auditados. Portanto, esses resultados indicam concordância com a referência operacional sob as perturbações testadas, não acurácia absoluta.
 
