@@ -65,13 +65,13 @@ A PoC **não é** um BMS automotivo, não gerencia um pack, não possui proteç�
 
 Dados publicados na ficha técnica consultada:
 - tensão nominal: 3,3 V;
-- capacidade típica: 2,6 Ah; mínima indicada: 2,5 Ah;
-- energia nominal típica: 8,58 Wh;
+- capacidade nominal de referência: 2,5 Ah; uma ficha A123 anterior informa 2,4 Ah como mínimo a 0,5 C;
+- energia nominal calculada a partir de 2,5 Ah: 8,25 Wh;
 - tensão de carga recomendada: 3,6 V;
 - corrente de carga recomendada: 3 A;
 - corrente máxima contínua de descarga publicada: 52 A.
 
-A PoC não utilizará as correntes elevadas permitidas pela célula. O limite inicial de 0,5 A é uma decisão conservadora de ensaio, não uma capacidade do circuito já comprovada.
+As fichas públicas consultadas não são totalmente consistentes: a ficha A123 anterior informa 2,5 Ah nominal/2,4 Ah mínimo a 0,5 C, enquanto a página atual de produto da LithiumWerks apresenta 2,3 Ah. O datasheet correspondente ao lote adquirido deverá prevalecer; a capacidade não será assumida a partir do nome do modelo. A PoC não utilizará as correntes elevadas permitidas pela célula. O limite inicial de 0,5 A é uma decisão conservadora de ensaio, não uma capacidade do circuito já comprovada.
 
 **Condição de compra:** verificar autenticidade, procedência, estado, integridade física e correspondência entre código e datasheet. Não comprar célula usada, sem identificação ou sem histórico minimamente confiável.
 
@@ -89,7 +89,7 @@ A faixa 2,50–3,60 V é uma janela preliminar de ensaio, não uma declaração 
 
 ### 3.3 C-rate e duração
 
-Com capacidade mínima de 2,5 Ah, 0,5 A corresponde a aproximadamente 0,2 C. A duração idealizada de uma descarga completa a 0,5 A seria da ordem de 5 h, mas a duração real depende do cutoff, temperatura, estado da célula e perfil aplicado. Esse valor é apenas planejamento de bancada.
+Com capacidade mínima de referência de 2,4 Ah na ficha A123 anterior, 0,5 A corresponde a aproximadamente 0,21 C. A duração idealizada de uma descarga completa a 0,5 A seria da ordem de 5 h, mas a duração real depende do cutoff, temperatura, estado da célula e perfil aplicado. Esse valor é apenas planejamento de bancada.
 
 ## 4. Arquitetura funcional consolidada
 
@@ -391,7 +391,7 @@ A seleção final de componentes de proteção, compra, montagem, calibração, 
 1. Espressif Systems. **ESP32-DevKitC V4 — User Guide**. Documentação oficial: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html
 2. Texas Instruments. **INA226 — 36-V, 16-Bit, Ultra-Precise I²C Output Current, Voltage and Power Monitor**. Datasheet: https://www.ti.com/lit/ds/symlink/ina226.pdf
 3. Texas Instruments. **ADS111x — 16-Bit, 860-SPS, I²C ADCs**. Datasheet: https://www.ti.com/lit/ds/symlink/ads1115.pdf
-4. Lithium Werks / A123. **ANR26650M1-B — 26650 Lithium Ion Power Cell**. Ficha técnica: https://lithiumwerksbatteries.com/content/LIthiumWerks%2026650%20Power%20Cell%20300832-001%20%282023.01.16%29%202.6%20AH.pdf
+4. A123 Systems. **ANR26650M1-B — Nanophosphate High Power Lithium Ion Cell**. Ficha técnica histórica: https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/196/ANR-A123-26650.pdf. A página atual de produto da LithiumWerks apresenta capacidade diferente (2,3 Ah): https://lithiumwerksbatteries.com/lithiumwerks-anr26650m1b-3-3-v-2-6-ah-lithium-iron-phosphate-lifepo4-battery/. Confirmar a ficha correspondente ao lote antes da compra.
 5. Vishay BCcomponents. **NTCLE100E3 — NTC Thermistors**. Datasheet: https://www.vishay.com/docs/29049/ntcle100e3.pdf
 
 ## 15. Documentos relacionados
@@ -402,3 +402,4 @@ A seleção final de componentes de proteção, compra, montagem, calibração, 
 - [Plano de validação independente de SoC](../auditoria_calce/05_plano_validacao_independente_soc.md)
 - [Relatório consolidado NASA/SoH](../analise_bibliografica_soh/05_relatorio_consolidado.md)
 - [Plano de desenvolvimento da apresentação](../plan/plan_apresentacao_final.md)
+- [BOM e orçamento referencial](02_bom_orcamento_referencial.md)
