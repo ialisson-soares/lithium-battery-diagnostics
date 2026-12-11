@@ -31,7 +31,7 @@ Não se combinam os datasets CALCE e NASA como se fossem uma única população 
 |---|---|---|---|
 | Modelo elétrico | CALCE A123, A1-007/A1-008, 25 °C | 1RC reduziu o erro de previsão de tensão frente a Rint nos seis casos célula/perfil avaliados com parâmetros identificados no DST e transferidos sem reajuste | 1RC é candidato mais adequado que Rint para a PoC, dentro das condições avaliadas |
 | Identificação | CALCE, DST/US06/FUDS | Bandas de identificabilidade de tau amplas e/ou próximas ao limite superior da grade; parâmetros variam com perfil | A estrutura 1RC é candidata, mas não há conjunto de parâmetros universal validado |
-| Estimação de SoC | CALCE e cenários sintéticos | EKF 1RC com V1(0)=0 apresentou RMSE médio aproximado de 0,68 p.p. sob erro inicial de −20 p.p., 5,06 p.p. sob bias +50 mA e 5,74 p.p. sob erro de capacidade −10%; CC é zero por construção no nominal | CC permanece baseline; EKF deve ser mantido como candidato experimental, sem alegação de superioridade |
+| Estimação de SoC | CALCE e cenários sintéticos | EKF 1RC com V1(0)=0 apresentou RMSE médio aproximado de 0,58 p.p. sob erro inicial de −20 p.p., 5,21 p.p. sob bias +50 mA e 5,95 p.p. sob erro de capacidade −10%; CC é zero por construção no nominal | CC permanece baseline; EKF deve ser mantido como candidato experimental, sem alegação de superioridade |
 | Histerese | OCV CALCE e investigação dinâmica | Separação média carga–descarga de aproximadamente 55–57 mV; o estado dinâmico testado melhora tensão apenas marginalmente e piora o erro de SoC relativo à referência operacional | Histerese é limitação física relevante, mas a implementação testada não justifica maior complexidade do EKF |
 | SoH | NASA B0005/B0006/B0007/B0018 | 636 descargas auditadas; SoH por capacidade reproduzível por célula | SoH_Q é indicador offline demonstrável com os dados disponíveis |
 | Resistência/impedância | NASA EIS | Re/Rct têm tendências em algumas células, mas associação ciclo a ciclo com capacidade não é uniforme e método NASA não está documentado | EIS permanece análise complementar; não definir SoH_R |
@@ -83,10 +83,10 @@ O EKF [SoC, V1] foi reavaliado com a identificação consistente. As métricas a
 
 | Cenário | CC (pp) | EKF 1RC, (V_1(0)=0) (pp) | Leitura |
 |---|---:|---:|---|
-| Nominal | 0,00 | 0,56 | CC é zero por construção da referência; EKF tem desacordo residual |
-| SoC inicial −20 p.p. | 20,00 | 0,68 | EKF corrige grande parte do erro inicial nesta configuração |
-| Bias de corrente +50 mA | 5,72 | 5,06 | redução média modesta com EKF |
-| Capacidade configurada −10% | 6,50 | 5,74 | redução média modesta com EKF |
+| Nominal | 0,00 | 0,36 | CC é zero por construção da referência; EKF tem desacordo residual |
+| SoC inicial −20 p.p. | 20,00 | 0,58 | EKF corrige grande parte do erro inicial nesta configuração |
+| Bias de corrente +50 mA | 5,38 | 5,21 | redução média modesta com EKF |
+| Capacidade configurada −10% | 6,14 | 5,95 | redução média modesta com EKF |
 
 A referência CALCE é construída por integração de corrente com SoC inicial assumido em 100% e capacidade C/20. Não existe trajetória independente de SoC instantâneo nos arquivos auditados. Assim, os resultados demonstram concordância com a referência operacional nos cenários testados, não acurácia absoluta.
 
