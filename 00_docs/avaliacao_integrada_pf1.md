@@ -199,8 +199,9 @@ Assim, a resposta de PF1 é: **a abordagem é tecnicamente plausível para ser l
 - [Relatório consolidado de SoC](analise_bibliografica_soc/04_relatorio_consolidado_soc.md)
 - [Auditoria CALCE](auditoria_calce/README.md)
 - [Resultados das investigações CALCE](auditoria_calce/04_resultados_investigacao_soc.md)
+- [Consolidação mais recente do notebook SoC](auditoria_calce/06_consolidacao_notebook_soc.md)
 - [Plano de validação independente](auditoria_calce/05_plano_validacao_independente_soc.md)
-- [Notebook principal](../03_models/soc/modelagem_bateria_calce_v2.ipynb)
+- [Notebook canônico atualizado](../03_models/soc/SoC_Consolidação.ipynb)
 - [Notebook de investigações](../03_models/soc/investigacoes-soc.ipynb)
 
 ### SoH
@@ -218,5 +219,5 @@ Assim, a resposta de PF1 é: **a abordagem é tecnicamente plausível para ser l
 - [ ] Conferir PDFs originais e páginas das citações bibliográficas.
 - [ ] Revisar figuras, legendas, unidades, arredondamentos e referências cruzadas.
 - [ ] Integrar este documento ao relatório formal de PF1, adaptando a estrutura às normas e orientações do curso.
-- [ ] Revisar com orientador e parceiro.
+- [x] Revisar consistência interna entre a consolidação SoC, o relatório D5, a especificação D6 e o roteiro de slides. A validação externa/institucional não foi realizada.
 - [ ] Verificar se os resultados citados correspondem à última execução dos notebooks e aos CSVs versionados.
