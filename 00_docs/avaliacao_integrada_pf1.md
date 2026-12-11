@@ -2,8 +2,8 @@
 
 **Projeto:** Monitoramento, Estimação de Estado e Diagnóstico de Baterias Li-ion em Sistemas Embarcados Conectados  
 **Etapa:** PF1 (PSI3591)  
-**Data de consolidação:** 10/12/2026  
-**Status:** consolidação técnica dos resultados computacionais disponíveis; revisão acadêmica final ainda necessária.
+**Data de consolidação:** 11/12/2026  
+**Status:** consolidação técnica dos resultados computacionais disponíveis; consolidação técnica atualizada; conferência bibliográfica e editorial ainda necessária.
 
 ## 1. Objetivo e critério de integração
 
@@ -31,7 +31,7 @@ Não se combinam os datasets CALCE e NASA como se fossem uma única população 
 |---|---|---|---|
 | Modelo elétrico | CALCE A123, A1-007/A1-008, 25 °C | 1RC reduziu o erro de previsão de tensão frente a Rint nos seis casos célula/perfil avaliados com parâmetros identificados no DST e transferidos sem reajuste | 1RC é candidato mais adequado que Rint para a PoC, dentro das condições avaliadas |
 | Identificação | CALCE, DST/US06/FUDS | Bandas de identificabilidade de tau amplas e/ou próximas ao limite superior da grade; parâmetros variam com perfil | A estrutura 1RC é candidata, mas não há conjunto de parâmetros universal validado |
-| Estimação de SoC | CALCE e cenários sintéticos | EKF corrige parte de erro inicial de SoC; em cenários de bias de corrente e erro de capacidade avaliados, não superou consistentemente CC | CC permanece baseline; EKF deve ser mantido como candidato experimental, sem alegação de superioridade |
+| Estimação de SoC | CALCE e cenários sintéticos | EKF 1RC com V1(0)=0 apresentou RMSE médio aproximado de 0,68 p.p. sob erro inicial de −20 p.p., 5,06 p.p. sob bias +50 mA e 5,74 p.p. sob erro de capacidade −10%; CC é zero por construção no nominal | CC permanece baseline; EKF deve ser mantido como candidato experimental, sem alegação de superioridade |
 | Histerese | OCV CALCE e investigação dinâmica | Separação média carga–descarga de aproximadamente 55–57 mV; o estado dinâmico testado melhora tensão apenas marginalmente e piora o erro de SoC relativo à referência operacional | Histerese é limitação física relevante, mas a implementação testada não justifica maior complexidade do EKF |
 | SoH | NASA B0005/B0006/B0007/B0018 | 636 descargas auditadas; SoH por capacidade reproduzível por célula | SoH_Q é indicador offline demonstrável com os dados disponíveis |
 | Resistência/impedância | NASA EIS | Re/Rct têm tendências em algumas células, mas associação ciclo a ciclo com capacidade não é uniforme e método NASA não está documentado | EIS permanece análise complementar; não definir SoH_R |
@@ -52,48 +52,61 @@ As capacidades de descarga lenta usadas como referência operacional foram:
 
 A referência de SoC foi construída por integração de corrente, com SoC inicial de 100% e capacidade de referência obtida no ensaio lento. Os arquivos auditados não contêm uma trajetória independente de SoC instantâneo. Portanto, o erro nominal de CC é zero por construção e não pode ser interpretado como acurácia absoluta.
 
-### 3.2. Escolha do modelo elétrico
+### 3.2. Escolha do modelo elétrico — notebook canônico atualizado
 
-Rint permanece como baseline de simplicidade. O modelo de Thévenin 1RC sem histerese é mantido como candidato de referência para a PoC.
+Rint permanece como baseline de simplicidade. O modelo de Thévenin 1RC sem histerese é mantido como candidato para previsão de tensão. A identificação foi refeita sem termos polinomiais de viés, com (R_0,R_1\geq0), grade de (	au) de 1 a 3000 s e parâmetros identificados no DST de cada célula.
 
-Na investigação com parâmetros identificados no DST e transferidos para DST, US06 e FUDS sem reajuste, as médias agregadas foram:
+Os parâmetros do DST foram aplicados a DST, US06 e FUDS da mesma célula sem reajuste no perfil de teste:
 
-| Modelo | RMSE médio de tensão (mV) |
-|---|---:|
-| Rint | 60,92 |
-| Thévenin 1RC sem histerese | 48,17 |
-| Thévenin 1RC com histerese dinâmica | 47,76 |
+| Célula | Perfil | RMSE 1RC (mV) | RMSE Rint (mV) | Redução (mV) |
+|---|---|---:|---:|---:|
+| A1-007 | DST | 33,98 | 47,58 | 13,60 |
+| A1-007 | US06 | 47,59 | 61,78 | 14,19 |
+| A1-007 | FUDS | 49,25 | 61,94 | 12,70 |
+| A1-008 | DST | 39,78 | 52,36 | 12,58 |
+| A1-008 | US06 | 62,41 | 73,99 | 11,58 |
+| A1-008 | FUDS | 56,01 | 67,85 | 11,84 |
+| **Média** | — | **48,17** | **60,92** | **12,75** |
 
-O 1RC sem histerese reduziu o RMSE médio em aproximadamente 13,60 mV (21,94%) em relação ao Rint nos seis pares célula/perfil avaliados. O modelo com histerese reduziu o RMSE em apenas 0,41 mV (0,85%) em relação ao 1RC sem histerese.
+A redução média de RMSE de tensão foi de aproximadamente **20,9%**. O resultado sustenta a escolha estrutural do 1RC para previsão de tensão nas condições avaliadas, mas não comprova validade física dos parâmetros nem acurácia de SoC.
 
-Esses resultados sustentam uma escolha de estrutura, não uma validação física dos parâmetros. As bandas de identificabilidade de tau são largas e, em algumas identificações, o ótimo alcança o limite superior da grade. R1 e tau podem absorver efeitos lentos que não foram separados pela estrutura do modelo. Não se deve reportar tau como parâmetro físico definitivamente identificado.
+| Célula (identificação DST) | (R_0) (mΩ) | (R_1) (mΩ) | (	au) ótimo (s) | Banda de 1% para (	au) (s) |
+|---|---:|---:|---:|---:|
+| A1-007 | 159,571 | 83,797 | 1280,014 | 139,784–3000 |
+| A1-008 | 197,180 | 91,189 | 1799,606 | 117,890–3000 |
 
-### 3.3. Coulomb Counting, EKF e histerese
+As bandas de 1% alcançam o limite superior da grade. Portanto, (	au) continua pouco identificável, apesar de o mínimo estar no interior da grade. Não se deve reportá-lo como parâmetro físico pontual validado ou universal.
 
-CC permanece como baseline transparente. O EKF com estado [SoC, V1] foi implementado e avaliado em cenários sintéticos e nos perfis CALCE.
+### 3.3. Coulomb Counting, EKF e histerese — resultados definitivos PF1-D4
 
-Nos cenários perturbados disponíveis, o EKF reduziu parte de um erro inicial de SoC de 20 pontos percentuais, mas não superou CC de forma geral: com bias de corrente de +50 mA e erro de capacidade de -10%, os resultados avaliados mostraram erros de CC menores que os do EKF em parte dos cenários. As covariâncias e parâmetros do EKF ainda não foram identificados a partir de uma cadeia física de sensores caracterizada.
+O EKF [SoC, V1] foi reavaliado com a identificação consistente. As métricas abaixo são RMSE de SoC em pontos percentuais, na janela (t\geq600\,s), médias aproximadas dos seis conjuntos célula/perfil. As perturbações são aplicadas às entradas dos estimadores; a referência permanece limpa.
 
-A investigação explícita de histerese comparou os dois estimadores sob a mesma referência operacional:
+| Cenário | CC (pp) | EKF 1RC, (V_1(0)=0) (pp) | Leitura |
+|---|---:|---:|---|
+| Nominal | 0,00 | 0,56 | CC é zero por construção da referência; EKF tem desacordo residual |
+| SoC inicial −20 p.p. | 20,00 | 0,68 | EKF corrige grande parte do erro inicial nesta configuração |
+| Bias de corrente +50 mA | 5,72 | 5,06 | redução média modesta com EKF |
+| Capacidade configurada −10% | 6,50 | 5,74 | redução média modesta com EKF |
 
-| Estimador | MAE médio (pp) | RMSE médio (pp) | Erro máximo médio (pp) |
-|---|---:|---:|---:|
-| EKF 1RC sem histerese | 0,454 | 0,472 | 0,963 |
-| EKF 1RC com histerese | 0,890 | 0,941 | 1,794 |
+A referência CALCE é construída por integração de corrente com SoC inicial assumido em 100% e capacidade C/20. Não existe trajetória independente de SoC instantâneo nos arquivos auditados. Assim, os resultados demonstram concordância com a referência operacional nos cenários testados, não acurácia absoluta.
 
-O EKF com histerese apresentou RMSE médio aproximadamente 99% maior que o EKF 1RC sem histerese nessa comparação. Esses valores são erros relativos à referência operacional integrada por CC, não erros absolutos medidos contra uma referência independente.
+A inicialização alternativa (V_1(0)=OCV(\hat z_0)-R_0I_0-V_{t,0}) mostrou sensibilidade ao erro inicial de SoC: no cenário SoC0 −20 p.p., o RMSE atingiu 51,46 p.p. em A1-008/US06. A configuração (V_1(0)=0) será mantida como hipótese experimental de referência, sem alegação de universalidade.
 
-**Decisão integrada:** não adicionar o estado dinâmico de histerese ao EKF candidato nesta etapa. Manter a histerese como limitação física documentada. Não afirmar que o EKF é mais preciso que CC com a evidência atual.
+A forma de Joseph foi mantida por robustez numérica; a comparação não mostrou ganho de acurácia. Os parâmetros de covariância permanecem valores iniciais de projeto e precisam ser revistos após caracterização física dos sensores.
+
+A investigação de histerese encontrou separação média de OCV carga/descarga de aproximadamente 55–57 mV. O estado dinâmico de histerese melhorou a previsão de tensão apenas marginalmente (aproximadamente 0,2–0,6 mV) e piorou a comparação de SoC: RMSE médio de aproximadamente 0,77 p.p. contra 0,36 p.p. no EKF 1RC sem histerese em cenário nominal, e 1,11 contra 0,58 p.p. com erro inicial de −20 p.p. Não incluir o estado de histerese na primeira versão do EKF.
 
 ### 3.4. Decisão de SoC para a PoC
 
 - **Baseline obrigatório:** Coulomb Counting.
 - **Modelo elétrico candidato:** Thévenin 1RC sem histerese.
-- **Candidato experimental:** EKF com estado [SoC, V1], condicionado à caracterização dos sensores e à comparação com uma referência independente na etapa física.
-- **Baseline de modelo:** Rint, para comparação de complexidade e erro de tensão.
-- **Não incluir nesta etapa:** EKF com estado de histerese, 2RC, ML, RUL ou afirmações de SoC absoluto validado.
-- **Parâmetros:** não promover os parâmetros exploratórios para os arquivos operacionais sem validação fora da amostra e diagnóstico de identificabilidade.
+- **Estimador experimental:** EKF [SoC, V1], com (V_1(0)=0) como hipótese de inicialização a testar.
+- **Baseline de complexidade:** Rint.
+- **Não incluir inicialmente:** estado dinâmico de histerese, 2RC, ML, RUL ou SoH por EKF.
+- **Condição de passagem para hardware:** identificar parâmetros na célula física, caracterizar sensores e validar em ensaios separados.
+- **Limite de interpretação:** sem referência independente, reportar erro relativo à referência operacional, nunca acurácia absoluta.
 
+O EKF não é declarado universalmente superior ao CC. A comparação nominal favorece CC por construção da referência, enquanto os cenários perturbados avaliados mostram benefícios específicos do EKF.
 ## 4. Análise e indicador de SoH
 
 ### 4.1. Definição operacional
