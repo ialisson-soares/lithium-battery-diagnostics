@@ -149,7 +149,7 @@ Pela disponibilidade de I²C, UART, Wi-Fi/BLE e recursos de processamento sufici
 O INA226 oferece medição bidirecional de corrente por shunt, resolução de 16 bits e interface I²C. O ADS1115 oferece ADC externo de 16 bits, até 860 SPS e entradas multiplexadas para a tensão escalonada e o NTC. A exatidão final depende do shunt, resistores, offset, ruído, calibração e layout.
 
 ### 19. Por que limitar a corrente inicial a 0,5 A?
-É uma decisão conservadora de projeto para a primeira PoC de uma célula com capacidade mínima publicada de 2,5 Ah, equivalente a aproximadamente 0,2 C. O limite deve ser imposto por equipamento externo, não apenas pelo firmware. Ele será confirmado com a célula, instrumentos e procedimento de bancada.
+É uma decisão conservadora de projeto para a primeira PoC. As fichas públicas consultadas divergem na capacidade nominal/mínima do modelo (2,3 a 2,5 Ah); usando 2,4 Ah como mínimo de referência da ficha A123 anterior, 0,5 A equivale a aproximadamente 0,21 C. O datasheet do lote adquirido prevalece. O limite deve ser imposto por equipamento externo, não apenas pelo firmware. Ele será confirmado com a célula, instrumentos e procedimento de bancada.
 
 ### 20. Como a segurança será garantida?
 Com célula inspecionada, carregador CC/CV adequado à química, carga eletrônica com cutoff, limitação de corrente externa, corte independente, fusível DC dimensionado pela corrente de curto presumida e capacidade de interrupção, cabos adequados, supervisão e procedimento do laboratório. O software de SoC/SoH não é proteção de segurança.
