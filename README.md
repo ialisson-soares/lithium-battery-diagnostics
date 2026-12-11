@@ -44,12 +44,10 @@ As funções essenciais de aquisição, estimação e monitoramento devem operar
 ```text
 lithium-battery-diagnostics/
 ├── README.md
-├── docs/
-│   └── plan/
-│       └── plano_projeto.md
 ├── 00_docs/
-│   ├── auditorias/
-│   ├── análises bibliográficas/
+│   ├── plan/
+│   │   └── plano_projeto.md
+│   ├── auditorias e análises bibliográficas/
 │   ├── especificações/
 │   ├── relatórios/
 │   └── apresentações/
@@ -67,13 +65,13 @@ lithium-battery-diagnostics/
 └── 10_results/
 ```
 
-> A árvore acima é uma visão funcional resumida. Consulte as pastas para ver os arquivos e subdiretórios efetivamente existentes. A documentação histórica e técnica já armazenada em `00_docs/` é preservada; os planejamentos gerais do projeto passam a ser organizados em `docs/plan/`.
+> A árvore acima é uma visão funcional resumida. Consulte as pastas para ver os arquivos e subdiretórios efetivamente existentes. A documentação histórica e técnica já armazenada em `00_docs/` é preservada; os planejamentos gerais do projeto são organizados em `00_docs/plan/`.
 
 ## Índice das pastas
 
 | Pasta | Conteúdo |
 |---|---|
-| [`docs/plan/`](docs/plan/) | Planejamentos gerais, versões do plano de projeto, cronogramas e organização de etapas. |
+| [`00_docs/plan/`](00_docs/plan/) | Planejamentos gerais, versões do plano de projeto, cronogramas e organização de etapas. |
 | [`00_docs/`](00_docs/) | Documentação técnica e acadêmica: auditorias, análises bibliográficas, especificações, relatórios, atas e apresentações. |
 | [`01_literature/`](01_literature/) | Artigos e referências técnicas sobre baterias, modelagem, estimação e diagnóstico. |
 | [`02_data/`](02_data/) | Dados experimentais, organizados por fonte. |
@@ -134,7 +132,7 @@ O resíduo, isoladamente, não comprova diagnóstico de falha. É necessário de
 
 ## Planejamento
 
-O plano geral e suas futuras revisões estão em [`docs/plan/plano_projeto.md`](docs/plan/plano_projeto.md). Esse documento define o objetivo, a arquitetura funcional, a estratégia de validação, as entregas de PF1/PF2 e os critérios metodológicos do projeto.
+O plano geral e suas futuras revisões estão em [`00_docs/plan/plano_projeto.md`](00_docs/plan/plano_projeto.md). Esse documento define o objetivo, a arquitetura funcional, a estratégia de validação, as entregas de PF1/PF2 e os critérios metodológicos do projeto.
 
 ## Repositório
 
