@@ -1,10 +1,10 @@
 # Consolidação atualizada de modelagem e estimação de SoC — CALCE A123
 
 **Data:** 11/12/2026  
-**Fonte canônica:** `03_models/soc/SoC_Consolidação.ipynb`  
+**Fonte canônica:** `03_models/soc/SoC_Consolidacao_revisado.ipynb`  
 **Células:** A1-007 e A1-008 · **Temperatura:** 25 °C · **Perfis:** DST, US06 e FUDS
 
-Este documento registra a revisão mais recente dos resultados de SoC e substitui, para fins de apresentação e síntese do PF1, os números anteriores de modelagem/estimação. A investigação anterior permanece no histórico, mas o notebook `SoC_Consolidação.ipynb` é a fonte de verdade para os resultados consolidados.
+Este documento registra a revisão mais recente dos resultados de SoC e substitui, para fins de apresentação e síntese do PF1, os números anteriores de modelagem/estimação. A investigação anterior permanece no histórico, mas o notebook `SoC_Consolidacao_revisado.ipynb` é a fonte de verdade para os resultados consolidados.
 
 ---
 
@@ -61,59 +61,41 @@ A tabela abaixo usa a janela (t\geq600\,s). As perturbações são aplicadas som
 
 ### 4.1 Resultados por célula e perfil
 
-RMSE de SoC em pontos percentuais:
+RMSE de SoC em pontos percentuais, janela oficial (t ≥ 600 s e 0,1 ≤ SoCref ≤ 0,9). Abaixo, resultados do EKF com V1(0)=0:
 
-| Célula/perfil | Cenário | CC | EKF (V_1(0)=0) | EKF (V_1(0)) medido |
-|---|---|---:|---:|---:|
-| A1-007 DST | Q −10% | 6,54 | 5,71 | 5,76 |
-| A1-007 DST | SoC0 −20 pp | 20,00 | 0,69 | 20,27 |
-| A1-007 DST | bias +50 mA | 5,81 | 4,86 | 4,92 |
-| A1-007 DST | nominal | 0,00 | 0,56 | 0,58 |
-| A1-007 FUDS | Q −10% | 6,49 | 5,68 | 5,70 |
-| A1-007 FUDS | SoC0 −20 pp | 20,00 | 0,62 | 18,27 |
-| A1-007 FUDS | bias +50 mA | 5,82 | 5,04 | 5,08 |
-| A1-007 FUDS | nominal | 0,00 | 0,57 | 0,57 |
-| A1-007 US06 | Q −10% | 6,49 | 5,70 | 5,73 |
-| A1-007 US06 | SoC0 −20 pp | 20,00 | 0,75 | 32,89 |
-| A1-007 US06 | bias +50 mA | 5,50 | 4,92 | 4,98 |
-| A1-007 US06 | nominal | 0,00 | 0,55 | 0,58 |
-| A1-008 DST | Q −10% | 6,45 | 6,03 | 6,06 |
-| A1-008 DST | SoC0 −20 pp | 20,00 | 0,61 | 26,87 |
-| A1-008 DST | bias +50 mA | 5,73 | 5,40 | 5,47 |
-| A1-008 DST | nominal | 0,00 | 0,56 | 0,56 |
-| A1-008 FUDS | Q −10% | 6,50 | 5,51 | 5,53 |
-| A1-008 FUDS | SoC0 −20 pp | 20,00 | 0,55 | 20,71 |
-| A1-008 FUDS | bias +50 mA | 5,84 | 4,94 | 4,98 |
-| A1-008 FUDS | nominal | 0,00 | 0,40 | 0,41 |
-| A1-008 US06 | Q −10% | 6,55 | 5,89 | 5,94 |
-| A1-008 US06 | SoC0 −20 pp | 20,00 | 0,87 | 51,46 |
-| A1-008 US06 | bias +50 mA | 5,53 | 5,16 | 5,23 |
-| A1-008 US06 | nominal | 0,00 | 0,63 | 0,68 |
+| Célula/perfil | Nominal | SoC0 −20 pp | Bias +50 mA | Q −10% |
+|---|---:|---:|---:|---:|
+| A1-007 DST | 0,30 | 0,54 | 5,08 | 5,91 |
+| A1-007 FUDS | 0,17 | 0,32 | 5,15 | 5,81 |
+| A1-007 US06 | 0,41 | 0,67 | 5,07 | 5,94 |
+| A1-008 DST | 0,39 | 0,59 | 5,53 | 6,20 |
+| A1-008 FUDS | 0,31 | 0,50 | 5,10 | 5,70 |
+| A1-008 US06 | 0,60 | 0,86 | 5,31 | 6,10 |
 
 ### 4.2 Médias dos seis conjuntos
 
-| Cenário | CC (pp) | EKF (V_1(0)=0) (pp) | Interpretação |
+| Cenário | CC (pp) | EKF V1(0)=0 (pp) | Interpretação |
 |---|---:|---:|---|
-| Nominal | 0,00 | 0,55 | CC é zero por construção da referência; EKF tem desacordo residual |
-| SoC0 −20 pp | 20,00 | 0,68 | EKF corrige grande parte do erro inicial nesta configuração |
-| Bias +50 mA | 5,71 | 5,05 | melhora média modesta |
-| Q −10% | 6,50 | 5,75 | melhora média modesta |
+| Nominal | 0,00 | 0,36 | CC é zero por construção da referência operacional |
+| SoC0 −20 pp | 20,00 | 0,58 | EKF corrige grande parte do erro inicial nesta configuração |
+| Bias +50 mA | 5,38 | 5,21 | melhora média pequena |
+| Q −10% | 6,14 | 5,95 | melhora média pequena |
 
-A inicialização (V_1(0)) calculada pela tensão medida é sensível ao erro inicial de SoC, pois usa (OCV(\hat z_0)). No cenário SoC0 −20 pp, o RMSE chegou a 51,46 pp em A1-008/US06. Portanto, não é a configuração recomendada sem uma estratégia adicional para desacoplar os erros de SoC e polarização.
+A comparação é contra referência operacional construída por Coulomb Counting com SoC0=100% e capacidade C/20. Portanto, 0,36 p.p. no nominal significa concordância média entre EKF e essa referência, não acurácia absoluta. O CC tem RMSE nominal zero por construção, pois é o método que gera a referência.
 
-### 4.3 Interpretação correta
+### 4.3 Inicialização do estado V1
 
-- No nominal, CC apresenta RMSE zero porque a referência operacional é construída por CC com a mesma corrente/capacidade e SoC inicial assumido. Isso não representa acurácia absoluta.
-- Com erro inicial de SoC, EKF (V_1(0)=0) corrige a maior parte da diferença nos seis casos testados.
-- Com bias +50 mA e capacidade −10%, EKF apresenta melhora média modesta em relação ao CC nos seis casos apresentados.
-- Os resultados são específicos às células, temperatura, perfis, parâmetros e sintonia testados.
-- A referência não é ground truth independente; os resultados devem ser chamados de erro relativo à referência operacional CALCE.
+O EKF usa estados x=[SoC,V1]. A configuração oficial inicializa V1(0)=0, hipótese coerente com repouso prévio, mas que precisa ser testada na célula física. Calcular V1(0) a partir da tensão terminal e de um SoC inicial incorreto pode atribuir à polarização uma diferença de tensão que deveria corrigir o SoC. No cenário SoC0−20 pp, a variante V1 inicializado pela tensão medida apresentou RMSE médio aproximado de 29,13 p.p., contra 0,58 p.p. com V1(0)=0.
+
+### 4.4 Escopo da validação
+
+A revisão corrige a consistência entre a identificação 1RC e a equação de observação do EKF: remove o polinômio de viés e impõe R0,R1≥0. Isso explica a redução do RMSE nominal do EKF, de aproximadamente 8,27 p.p. na versão anterior para 0,36 p.p. na revisão. A melhoria é computacional e relativa à referência CC; não substitui uma referência independente de SoC nem valida sensores/MCU/PoC física.
 
 ## 5. Por que o EKF antigo apresentava erro nominal alto?
 
 A identificação anterior incluía um polinômio de viés (b_0+b_1z+b_2z^2), que não fazia parte da equação de observação usada pelo EKF. Esse viés absorvia parte da diferença entre OCV média e tensão sob carga e deslocava artificialmente (	au) para valores curtos. O filtro tentava compensar a inconsistência atribuindo o erro a SoC.
 
-A identificação consistente removeu esse polinômio e impôs (R_0,R_1\geq0). No resultado anterior com viés, o RMSE nominal do EKF ficava aproximadamente entre 7,66 e 8,25 pp. Na consolidação nova com (V_1(0)=0), o RMSE nominal fica entre 0,40 e 0,63 pp. Essa comparação documenta a correção de consistência entre identificação e equação do EKF.
+A identificação consistente removeu esse polinômio e impôs (R_0,R_1\geq0). No resultado anterior com viés, o RMSE nominal médio do EKF era aproximadamente 8,27 pp. Na revisão com (V_1(0)=0), a média nominal dos seis conjuntos é 0,36 pp. Essa comparação documenta a correção de consistência entre identificação e equação do EKF.
 
 ## 6. Histerese e forma de Joseph
 
