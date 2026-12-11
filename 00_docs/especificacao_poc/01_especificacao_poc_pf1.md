@@ -15,7 +15,7 @@ A PoC será um demonstrador experimental de **uma célula Li-ion**, com aquisiç
 A configuração de referência adotada nesta revisão é:
 
 - **Química/célula candidata:** LiFePO₄ A123 ANR26650M1-B, sujeita à aquisição de unidade autêntica, datasheet vigente e inspeção.
-- **Limite inicial de ensaio:** corrente de carga e descarga limitada externamente a 0,5 A (aproximadamente 0,2 C para a capacidade mínima de 2,5 Ah).
+- **Limite inicial de ensaio:** corrente de carga e descarga limitada externamente a 0,5 A (aproximadamente 0,21 C tomando 2,4 Ah como mínimo de referência da ficha A123 anterior).
 - **Microcontrolador:** Espressif ESP32-DevKitC V4.
 - **Corrente:** monitor INA226 com shunt externo de 10 mΩ, quatro terminais.
 - **Tensão e temperatura:** ADC externo ADS1115; divisor resistivo para tensão e NTC de contato para temperatura.
