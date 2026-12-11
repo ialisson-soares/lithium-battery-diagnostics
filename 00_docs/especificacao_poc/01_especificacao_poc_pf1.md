@@ -68,8 +68,8 @@ Dados publicados na ficha técnica consultada:
 - capacidade nominal de referência: 2,5 Ah; uma ficha A123 anterior informa 2,4 Ah como mínimo a 0,5 C;
 - energia nominal calculada a partir de 2,5 Ah: 8,25 Wh;
 - tensão de carga recomendada: 3,6 V;
-- corrente de carga recomendada: 3 A;
-- corrente máxima contínua de descarga publicada: 52 A.
+- corrente de carga padrão indicada na ficha A123 anterior: 2,5 A; conferir o datasheet do lote;
+- corrente máxima contínua de descarga indicada na ficha A123 anterior: 50 A.
 
 As fichas públicas consultadas não são totalmente consistentes: a ficha A123 anterior informa 2,5 Ah nominal/2,4 Ah mínimo a 0,5 C, enquanto a página atual de produto da LithiumWerks apresenta 2,3 Ah. O datasheet correspondente ao lote adquirido deverá prevalecer; a capacidade não será assumida a partir do nome do modelo. A PoC não utilizará as correntes elevadas permitidas pela célula. O limite inicial de 0,5 A é uma decisão conservadora de ensaio, não uma capacidade do circuito já comprovada.
 
