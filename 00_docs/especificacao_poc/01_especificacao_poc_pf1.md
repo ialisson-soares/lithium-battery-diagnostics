@@ -1,381 +1,404 @@
-# D6 — Especificação da prova de conceito (PoC) para PF2
+# D6 — Especificação consolidada da prova de conceito (PoC)
 
 **Projeto:** Monitoramento, Estimação de Estado e Diagnóstico de Baterias Li-ion em Sistemas Embarcados Conectados  
-**Etapa de elaboração:** PF1 (PSI3591)  
-**Etapa de execução:** PF2 (PSI3592)  
-**Data:** 10/12/2026  
-**Status:** especificação funcional e arquitetura preliminar. A seleção final de célula, sensores e componentes depende da confirmação de disponibilidade, limites elétricos e orçamento.
+**Etapa de projeto:** PF1 (PSI3591)  
+**Etapa de implementação e ensaios:** PF2 (PSI3592)  
+**Revisão:** 2.0 — 11/12/2026  
+**Status:** especificação de referência para orientar a implementação. Os componentes eletrônicos principais estão recomendados; a compra e a montagem dependem da confirmação de disponibilidade, inspeção da célula, orçamento e validação da segurança da bancada.
 
-## 1. Objetivo da PoC
+---
 
-Projetar e, em PF2, implementar uma plataforma experimental embarcada de baixo custo capaz de:
+## 1. Decisão de projeto e objetivo da PoC
 
-1. medir tensão, corrente e temperatura de uma célula Li-ion;
-2. registrar as grandezas com referência temporal comum;
-3. calcular SoC por Coulomb Counting;
-4. executar, como ramo comparativo condicionado à validação, um EKF associado ao modelo de Thévenin 1RC;
-5. registrar e apresentar os resultados, permitindo comparação posterior com uma referência independente;
-6. calcular SoH baseado em capacidade após um ensaio de descarga de referência, sem alegar estimação online contínua.
+A PoC será um demonstrador experimental de **uma célula Li-ion**, com aquisição de tensão, corrente e temperatura (V/I/T), processamento local, estimação de SoC, cálculo de um indicador de SoH baseado em capacidade e comunicação para registro/supervisão.
 
-A PoC é um demonstrador acadêmico de **uma célula**, não um BMS automotivo comercial, não um sistema de gerenciamento de pack e não um dispositivo de proteção certificado. A proteção de segurança da bancada deve ser independente do algoritmo de estimação.
+A configuração de referência adotada nesta revisão é:
 
-## 2. Escopo e exclusões
+- **Química/célula candidata:** LiFePO₄ A123 ANR26650M1-B, sujeita à aquisição de unidade autêntica, datasheet vigente e inspeção.
+- **Limite inicial de ensaio:** corrente de carga e descarga limitada externamente a 0,5 A (aproximadamente 0,2 C para a capacidade mínima de 2,5 Ah).
+- **Microcontrolador:** Espressif ESP32-DevKitC V4.
+- **Corrente:** monitor INA226 com shunt externo de 10 mΩ, quatro terminais.
+- **Tensão e temperatura:** ADC externo ADS1115; divisor resistivo para tensão e NTC de contato para temperatura.
+- **Estimador de referência:** Coulomb Counting (CC).
+- **Estimador experimental:** EKF com estados [SoC, V1] e modelo 1RC, habilitado somente após caracterização e comparação rastreável.
+- **SoH:** SoH_Q offline, calculado após descarga de capacidade de referência.
+- **Comunicação inicial:** USB serial para computador; Wi-Fi/MQTT é extensão opcional.
+- **Registro inicial:** CSV no computador, com timestamp, dados brutos, estimativas e metadados.
 
-### Incluído na PoC
-- aquisição de V, I e T;
-- processamento local em microcontrolador;
-- CC como baseline;
-- 1RC como modelo elétrico candidato;
-- EKF como experimento comparativo, se a caracterização dos sensores e os ensaios justificarem;
-- registro local dos dados;
-- interface de comunicação para configuração e visualização;
-- indicador SoH_Q offline, atualizado somente após ensaio de capacidade definido;
-- comparação com instrumento/referência independente quando disponível.
+A escolha da célula A123 LiFePO₄ aproxima a PoC da química investigada nos dados CALCE A123. Isso não torna os parâmetros identificados no CALCE automaticamente transferíveis à célula física: parâmetros devem ser identificados/validados na própria célula e nas condições de ensaio.
 
-### Fora do escopo
-- balanceamento de células;
-- gerenciamento de pack em série/paralelo;
-- proteção funcional certificada, BMS automotivo ou homologação;
-- controle de carregador ou conversor de potência;
-- estimador online de RUL;
-- SoH por EIS ou resistência sem protocolo validado;
-- aprendizado de máquina e EKF de SoH;
-- EKF com estado dinâmico de histerese nesta configuração inicial;
-- operação em veículo ou em bateria de tração.
+A PoC **não é** um BMS automotivo, não gerencia um pack, não possui proteção certificada e não será conectada a veículo ou bateria de tração.
 
-## 3. Premissas e decisões ainda abertas
+## 2. O que o PF1 entrega e o que fica para PF2
 
-Não há, até 10/12/2026, uma seleção confirmada de célula física, microcontrolador, sensores ou instrumentos de referência. Também não há disponibilidade confirmada de ciclador de bateria ou instrumento dedicado para validação independente de SoC.
+### Entrega do PF1
 
-Por isso, esta especificação separa:
+- arquitetura funcional e interfaces;
+- requisitos funcionais e não funcionais;
+- configuração de referência de hardware e BOM;
+- premissas e limites preliminares de operação;
+- especificação do pipeline de firmware e algoritmos;
+- estratégia de comunicação e registro;
+- arquitetura de segurança independente do algoritmo;
+- protocolo de caracterização, calibração e ensaios;
+- métricas e critérios preliminares de aceitação;
+- riscos, dependências e decisões de passagem.
 
-- **Requisito:** comportamento que a PoC deverá cumprir.
-- **Candidato:** solução técnica sugerida para avaliação; não é compra ou seleção aprovada.
-- **A definir:** parâmetro que depende da célula, corrente máxima, orçamento ou disponibilidade.
-- **Critério de aceite proposto:** meta inicial para PF2, a ser revisada após escolha dos componentes e análise de incerteza.
+### Implementação de PF2
 
-### 3.1. Célula e química
+- compra/inspeção da célula e dos componentes;
+- montagem elétrica e mecânica;
+- caracterização e calibração da instrumentação;
+- firmware de aquisição e processamento;
+- comunicação/visualização funcional;
+- ensaios de capacidade e perfis controlados;
+- comparação com instrumentos de referência;
+- avaliação física dos algoritmos e dos critérios de diagnóstico.
 
-**Requisito:** começar com uma única célula de baixa energia, em bancada supervisionada, com datasheet disponível e limites de carga/descarga conhecidos.
+**Não declarar no PF1 que a PoC foi montada, calibrada, ensaiada ou validada fisicamente.** A especificação não substitui a autorização de segurança do laboratório.
 
-**Candidato de química:** LiFePO₄ é uma opção coerente com os dados CALCE A123 usados na modelagem. Isso facilita a correspondência entre química investigada e célula física, mas não obriga a seleção de um modelo A123 específico.
+## 3. Célula e envelope de operação
 
-**A definir antes da seleção dos sensores:**
-- fabricante e código exato da célula;
-- química;
-- tensão mínima e máxima permitidas;
-- capacidade nominal e corrente contínua/pulsada permitida;
-- temperatura de operação;
-- método de carga e descarga;
-- disponibilidade e estado de conservação.
+### 3.1 Célula de referência recomendada
 
-Não usar os 1,1 Ah do conjunto CALCE como capacidade presumida da célula física. A capacidade utilizável da célula escolhida deverá ser caracterizada sob protocolo documentado.
+**A123 ANR26650M1-B (LiFePO₄ / Nanophosphate)**, se adquirida de fornecedor rastreável e com datasheet correspondente ao lote.
 
-**Regra de dimensionamento:** todos os componentes de medição e proteção devem ser dimensionados a partir dos limites do datasheet da célula selecionada e da corrente máxima imposta pelo ensaio, com margem de projeto documentada.
+Dados publicados na ficha técnica consultada:
+- tensão nominal: 3,3 V;
+- capacidade típica: 2,6 Ah; mínima indicada: 2,5 Ah;
+- energia nominal típica: 8,58 Wh;
+- tensão de carga recomendada: 3,6 V;
+- corrente de carga recomendada: 3 A;
+- corrente máxima contínua de descarga publicada: 52 A.
 
-## 4. Arquitetura funcional
+A PoC não utilizará as correntes elevadas permitidas pela célula. O limite inicial de 0,5 A é uma decisão conservadora de ensaio, não uma capacidade do circuito já comprovada.
+
+**Condição de compra:** verificar autenticidade, procedência, estado, integridade física e correspondência entre código e datasheet. Não comprar célula usada, sem identificação ou sem histórico minimamente confiável.
+
+### 3.2 Limites operacionais preliminares
+
+| Grandeza | Configuração inicial | Observação |
+|---|---:|---|
+| Corrente de carga | até 0,5 A | Limitada por equipamento externo em modo CC/CV |
+| Corrente de descarga | até 0,5 A | Limitada por carga eletrônica externa |
+| Tensão de carga | 3,60 V | Conforme ficha técnica da célula candidata |
+| Corte inferior inicial | 2,50 V | Limite conservador de ensaio; confirmar com datasheet vigente e procedimento do laboratório |
+| Temperatura | limites do fabricante | Alarmes e cortes devem ser definidos antes do ensaio |
+
+A faixa 2,50–3,60 V é uma janela preliminar de ensaio, não uma declaração de limites universais para LiFePO₄. O datasheet vigente e o procedimento aprovado do laboratório prevalecem. Não executar ensaio se os limites de tensão, temperatura e corrente não estiverem configurados também no equipamento externo de bancada.
+
+### 3.3 C-rate e duração
+
+Com capacidade mínima de 2,5 Ah, 0,5 A corresponde a aproximadamente 0,2 C. A duração idealizada de uma descarga completa a 0,5 A seria da ordem de 5 h, mas a duração real depende do cutoff, temperatura, estado da célula e perfil aplicado. Esse valor é apenas planejamento de bancada.
+
+## 4. Arquitetura funcional consolidada
 
 ```mermaid
 flowchart LR
-    A["Célula Li-ion única"] --> B["Medição de tensão"]
-    A --> C["Medição bidirecional de corrente"]
-    A --> D["Medição de temperatura"]
-    B --> E["Condicionamento e ADC"]
-    C --> E
+    A["Célula LiFePO4 única"] --> B["Medição de tensão"]
+    A --> C["Shunt + INA226"]
+    A --> D["NTC de contato"]
+    B --> E["ADS1115"]
     D --> E
-    E --> F["Microcontrolador"]
-    F --> G["CC — baseline de SoC"]
-    F --> H["ECM 1RC + EKF — candidato"]
-    F --> I["Registro local"]
-    F --> J["USB / Wi-Fi / BLE"]
-    K["Ensaio de capacidade de referência"] --> L["Qref e SoH_Q offline"]
-    L --> I
-    G --> I
-    H --> I
+    C --> F["ESP32-DevKitC V4"]
+    E --> F
+    F --> G["CC — baseline SoC"]
+    F --> H["1RC + EKF — ramo experimental"]
+    F --> I["Validação de limites e flags"]
+    F --> J["USB serial"]
+    J --> K["Computador: CSV e dashboard"]
+    L["Descarga de capacidade de referência"] --> M["Q medida / SoH_Q offline"]
+    M --> K
 ```
 
-A proteção elétrica da bancada (fusível, limitação de corrente, corte independente e supervisão) deve atuar fora do caminho de decisão do algoritmo. Falha do firmware ou perda de comunicação não pode remover a proteção da célula.
+A proteção elétrica e térmica deve ser independente do firmware. O ESP32, o EKF, o computador e a conexão Wi-Fi não podem ser o único meio de interromper carga ou descarga.
 
-## 5. Requisitos funcionais
+### 4.1 Divisão de responsabilidades
 
-| ID | Requisito | Prioridade | Verificação prevista em PF2 |
+| Bloco | Responsabilidade | Local de execução |
+|---|---|---|
+| Sensores/AFE | Medir V, I e T | Hardware |
+| Aquisição | Timestamp, leitura e validação de amostras | ESP32 |
+| CC | Integrar corrente e atualizar SoC | ESP32 |
+| 1RC/EKF | Prever tensão e corrigir estado, se habilitado | ESP32 |
+| Limites de segurança | Corte independente e limitação de corrente | Equipamento/circuito externo |
+| Registro | Dados brutos, estimativas, flags e metadados | PC via USB na versão inicial |
+| Supervisão | Gráficos, histórico e alertas informativos | PC; Wi-Fi opcional |
+| SoH_Q | Atualização após ensaio de capacidade | Rotina offline no PC inicialmente |
+
+## 5. BOM recomendada
+
+A BOM abaixo é uma escolha de referência para a primeira versão, não uma lista de compra liberada. Módulos comerciais devem ter esquema, faixa de alimentação, nível lógico e procedência conferidos antes da conexão.
+
+| Item | Componente recomendado | Qtd. | Função e justificativa | Observação |
+|---|---|---:|---|---|
+| 1 | Célula A123 ANR26650M1-B LiFePO₄ | 1 | Química compatível com a linha CALCE A123; 2,5 Ah mínimo publicado | Compra condicionada à autenticidade e inspeção |
+| 2 | ESP32-DevKitC V4 (ESP32-WROOM-32E) | 1 | MCU com I²C, UART, Wi-Fi/BLE e recursos suficientes para aquisição e algoritmos | ADC interno não será usado como referência de precisão |
+| 3 | INA226 breakout | 1 | Monitor bidirecional de corrente e tensão por I²C | Confirmar shunt removível/externo e tensão lógica de 3,3 V |
+| 4 | Shunt 10 mΩ, 4 terminais, 0,1%, ≥1 W | 1 | Medição de corrente com queda pequena | Fixar terminais Kelvin; verificar coeficiente térmico |
+| 5 | ADS1115 breakout | 1 | ADC externo de 16 bits, quatro entradas, até 860 SPS | Operar a 3,3 V; verificar endereço e pull-ups I²C |
+| 6 | Divisor 100 kΩ / 100 kΩ, resistores 0,1% | 1 par | Escalonar tensão da célula para entrada do ADS1115 | 3,60 V na célula resulta em 1,80 V no ADC |
+| 7 | Capacitor 100 nF, C0G/X7R | 1 | Filtro local no nó do divisor | Validar constante de tempo e resposta |
+| 8 | NTC Vishay NTCLE100E3103JB0, 10 kΩ | 1 | Temperatura de superfície | R25 ±5%; B25/85 3977 K ±0,75%; calibrar |
+| 9 | Resistor 10 kΩ, 0,1%, baixo coeficiente térmico | 1 | Divisor do NTC | Calibrar a cadeia completa |
+| 10 | Protoboard/perfboard para sinais e chicote | 1 conjunto | Montagem inicial de baixa corrente | Não usar protoboard para caminho de potência |
+| 11 | Cabos de medição, pares trançados e conectores polarizados | 1 conjunto | Reduzir ruído e evitar inversão | Dimensionar bitola/corrente |
+| 12 | Fixação térmica eletricamente isolante para NTC | 1 | Contato térmico com a célula | Material compatível e sem danificar o invólucro |
+| 13 | Fonte/carregador CC/CV para LiFePO₄ | 1 | Carga controlada | Preferir ciclador ou equipamento de bancada com limites programáveis |
+| 14 | Carga eletrônica em modo CC | 1 | Descarga controlada até cutoff | Capacidade mínima de 0,5 A e potência compatível |
+| 15 | Multímetro de referência | 1 | Verificação de tensão e continuidade | Calibração/rastreabilidade conhecida, se disponível |
+| 16 | Instrumento de corrente de referência | 1 | Verificação do canal de corrente | Shunt calibrado ou instrumento adequado |
+| 17 | Fusível, suporte e corte independente | 1 conjunto | Proteção contra falhas elétricas | Valor, curva e capacidade de interrupção só após estudo da corrente de curto e coordenação |
+| 18 | Caixa/suporte não combustível | 1 | Organização e prevenção de curto acidental | Manter célula acessível para inspeção térmica |
+
+### 5.1 Por que esta cadeia de medição
+
+**Corrente — INA226 + shunt 10 mΩ.** O INA226 oferece leitura bidirecional, interface I²C, resolução nativa de 16 bits e faixa de tensão de barramento muito superior à célula de uma unidade. Com 10 mΩ, a 0,5 A a queda nominal no shunt é 5 mV e a dissipação é 2,5 mW. O passo nativo de 2,5 µV corresponde a 0,25 mA por LSB. O offset máximo especificado pelo fabricante pode equivaler a aproximadamente 1 mA com esse shunt; por isso, a calibração de zero e a verificação em carga/descarga são obrigatórias.
+
+**Tensão — ADS1115 + divisor.** A tensão da célula é escalonada por 2:1 com resistores de 100 kΩ, de modo que 3,60 V resulte em 1,80 V na entrada. O ADC opera a 3,3 V e usa faixa PGA compatível. A taxa máxima de 860 SPS permite amostragem de 10 Hz com margem. A resolução nominal não deve ser confundida com exatidão do canal completo: tolerância dos resistores, offset, ruído, aterramento e calibração precisam ser medidos.
+
+**Temperatura — NTC 10 kΩ.** O NTC é fixado à superfície da célula com interface térmica eletricamente isolante. A curva Beta é usada como aproximação inicial; a cadeia deve ser calibrada em pelo menos dois pontos com termômetro de referência. O NTCLE100E3103JB0 possui tolerância R25 de ±5%, portanto não se deve alegar ±1 °C sem calibração.
+
+**Microcontrolador — ESP32-DevKitC V4.** É suficiente para temporização, leitura I²C, CC, EKF experimental e comunicação. A aquisição crítica não depende do ADC interno do ESP32.
+
+### 5.2 Dimensionamento preliminar
+
+- Shunt: (R_s=10,m\Omega).
+- A (I=0,5,A): (V_s=I R_s=5,mV); (P=I^2R_s=2,5,mW).
+- Divisor de tensão: (R_1=R_2=100,k\Omega), (V_{ADC}=V_{cel}/2).
+- Para (V_{cel}=3,60,V), (V_{ADC}=1,80,V).
+- NTC: 10 kΩ nominal a 25 °C em divisor com resistor de 10 kΩ; usar a equação Beta/Steinhart–Hart após calibração.
+
+Esses cálculos são de dimensionamento inicial. A revisão do esquema elétrico deverá verificar dissipação, tolerâncias, faixa de entrada, proteção, sequência de conexão, aterramento e falhas simples.
+
+### 5.3 Itens deliberadamente não fixados
+
+Não definir agora o valor nominal do fusível, o modelo do carregador, o modelo da carga eletrônica, o conector de potência ou a bitola final dos cabos sem conhecer a corrente de curto-circuito presumida, o equipamento de bancada disponível, a geometria e o procedimento de segurança. Esses itens exigem coordenação elétrica e validação da bancada; não devem ser escolhidos apenas pelo valor de corrente de operação normal.
+
+## 6. Requisitos funcionais e não funcionais
+
+| ID | Requisito | Prioridade | Verificação |
 |---|---|---|---|
-| RF-01 | Medir tensão terminal da célula | Obrigatório | Comparação com multímetro/instrumento de referência |
-| RF-02 | Medir corrente de carga e descarga com sinal e sentido consistentes | Obrigatório | Comparação com shunt/instrumento de referência |
-| RF-03 | Medir temperatura de superfície da célula | Obrigatório | Comparação com termômetro de referência |
-| RF-04 | Associar timestamp comum às amostras V/I/T | Obrigatório | Ensaio de sincronismo e inspeção dos registros |
-| RF-05 | Calcular SoC por CC com capacidade e condição inicial configuráveis | Obrigatório | Testes unitários e comparação com referência |
-| RF-06 | Implementar interface para executar 1RC + EKF sem alterar o pipeline de aquisição | Condicional | Comparação CC/EKF em dados gravados |
-| RF-07 | Registrar dados brutos e estimativas em arquivo exportável | Obrigatório | Verificação de integridade e reabertura do arquivo |
-| RF-08 | Exibir estado da aquisição, erros e limites de operação | Obrigatório | Teste de falhas e interface |
-| RF-09 | Calcular SoH_Q após ensaio de capacidade de referência | Desejável | Comparação com capacidade de referência |
-| RF-10 | Permitir exportação de dados para análise externa | Obrigatório | Exportação CSV e reprocessamento offline |
-| RF-11 | Manter proteção elétrica independente do firmware | Obrigatório | Revisão de circuito e teste de atuação supervisionado |
-| RF-12 | Identificar versão de firmware, configuração, célula e ensaio em cada arquivo | Obrigatório | Auditoria de metadados |
+| RF-01 | Medir tensão terminal da célula | Obrigatório | Comparar com multímetro de referência |
+| RF-02 | Medir corrente bidirecional | Obrigatório | Comparar com shunt/instrumento de referência |
+| RF-03 | Medir temperatura de superfície | Obrigatório | Comparar com termômetro de referência |
+| RF-04 | Associar timestamp monotônico às amostras | Obrigatório | Medir jitter e sincronismo |
+| RF-05 | Calcular SoC por CC configurável | Obrigatório | Testes unitários e reprocessamento offline |
+| RF-06 | Permitir execução/desativação do EKF 1RC | Condicional | Comparar CC/EKF sobre os mesmos dados |
+| RF-07 | Registrar dados brutos, estimativas e flags | Obrigatório | Conferir CSV e reprocessar |
+| RF-08 | Registrar metadados da célula, ensaio e firmware | Obrigatório | Auditoria de arquivos |
+| RF-09 | Calcular SoH_Q após descarga de referência | Desejável | Comparar capacidade calculada com referência |
+| RF-10 | Exportar os dados em formato aberto | Obrigatório | CSV válido e documentado |
+| RF-11 | Manter segurança independente do firmware | Obrigatório | Revisão e teste supervisionado da proteção |
+| RF-12 | Continuar aquisição/registro sem Wi-Fi | Obrigatório | Desconectar telemetria durante ensaio |
 
-## 6. Requisitos de medição e aquisição
+### 6.1 Metas preliminares de desempenho
 
-### 6.1. Tensão da célula
+| Grandeza | Meta de projeto | Condição |
+|---|---:|---|
+| Tensão | erro ≤ 10 mV | após calibração/verificação na faixa usada |
+| Corrente | erro ≤ 1% da leitura na faixa útil | incluir offset e zero; meta a confirmar |
+| Temperatura | erro ≤ ±1 °C | após calibração em dois ou mais pontos |
+| V/I | 10 amostras/s por canal | sem perda de amostras |
+| Temperatura | ≥ 1 amostra/s | timestamp monotônico |
+| Jitter | ≤ 10 ms | meta inicial, medida durante logging |
+| Perda de amostras | 0% no ensaio de aceitação | duração e carga de comunicação documentadas |
+| SoC | MAE ≤ 5 p.p. | somente se houver referência independente adequada |
+| SoH_Q | erro de capacidade ≤ 3% | somente frente a procedimento de referência |
+| Telemetria | perda de Wi-Fi não interrompe aquisição | teste de desconexão |
 
-- Medir a tensão diretamente nos terminais da célula, com conexão Kelvin quando a corrente de ensaio e a queda nos cabos tornarem isso relevante.
-- Usar divisor resistivo e condicionamento compatíveis com a tensão máxima da química escolhida; prever proteção contra transientes e ligação incorreta.
-- Preferir ADC externo de resolução e referência conhecidas se o ADC interno do microcontrolador não demonstrar precisão, estabilidade e repetibilidade suficientes.
-- Dimensionar faixa e resolução após selecionar a célula; não fixar uma faixa universal para químicas diferentes.
+As metas não são resultados obtidos. Não declarar critério aprovado sem instrumento, procedimento e dados que permitam verificá-lo.
 
-**Meta inicial proposta:** erro total de medição de tensão ≤ 10 mV na faixa de operação, após calibração/verificação. Revisar essa meta conforme a resolução OCV–SoC e a incerteza necessária ao EKF.
+## 7. Firmware e processamento local
 
-### 6.2. Corrente bidirecional
+### 7.1 Pipeline proposto
 
-- Medir corrente de carga e descarga, com convenção de sinal definida e testada.
-- **Candidato:** shunt de precisão com monitor/amplificador bidirecional de corrente. Sensor Hall é alternativa se isolamento galvânico ou menor dissipação no caminho de corrente forem requisitos, após comparação de offset, ruído e custo.
-- Dimensionar o shunt por corrente máxima, dissipação, queda de tensão, coeficiente térmico e capacidade de pulso.
-- Prever proteção contra sobrecorrente independente do software.
+1. Inicializar sensores, parâmetros e identificação do ensaio.
+2. Ler corrente no INA226 e tensão no ADS1115.
+3. Ler NTC em frequência reduzida.
+4. Associar timestamp monotônico e validar limites/saturação.
+5. Aplicar calibração e correções documentadas.
+6. Atualizar CC com (I_k), (Delta t), (Q) e SoC inicial.
+7. Atualizar o estado 1RC e executar EKF se habilitado.
+8. Registrar dados brutos, estimativas, flags e metadados.
+9. Transmitir ao PC sem bloquear aquisição e registro.
+10. Sinalizar condições anormais; a interrupção de segurança permanece independente.
 
-**Regra de faixa:** selecionar faixa de medição para cobrir pelo menos a corrente máxima do ensaio com margem de projeto (recomendação inicial: 25%), sem sacrificar resolução nas correntes menores.
+### 7.2 Algoritmos e decisões
 
-**Meta inicial proposta:** erro de corrente ≤ 1% da leitura na faixa útil, com offset medido e compensado apenas por procedimento rastreável. Validar separadamente carga, descarga e corrente próxima de zero.
-
-### 6.3. Temperatura
-
-- Medir a temperatura da superfície da célula, não apenas a temperatura ambiente ou interna do gabinete.
-- **Candidato:** termistor NTC fixado à superfície com interface térmica e circuito de leitura; sensor digital pode ser considerado se sua montagem e tempo de resposta forem adequados.
-- Registrar temperatura ambiente em ensaios de caracterização quando disponível.
-- Definir limites de alarme e interrupção conforme o datasheet da célula, nunca por um valor genérico aplicado a qualquer química.
-
-**Meta inicial proposta:** erro ≤ ±1 °C na faixa de ensaio, após verificação.
-
-### 6.4. Frequência e sincronismo
-
-- **Meta inicial de projeto:** aquisição de V e I a 10 amostras/s por canal; temperatura a pelo menos 1 amostra/s.
-- Registrar timestamp monotônico e preservar os dados brutos.
-- Aumentar a frequência se a dinâmica dos pulsos, a resposta do sensor ou o modelo exigirem; reduzir somente após ensaio de sensibilidade com a cadeia real.
-- A análise NASA de redução por fator 2 não determina a taxa de firmware da PoC: ela avalia erro numérico de integração em dados históricos, não largura de banda de sensores nem aliasing.
-- O ADC deve sustentar a taxa agregada com margem e, quando necessário, amostragem suficientemente simultânea de V e I.
-
-**Verificação:** comparar os timestamps, medir jitter e verificar perda de amostras durante transmissão e gravação.
-
-## 7. Processamento embarcado
-
-### 7.1. Pipeline
-
-1. Ler V, I e T.
-2. Validar limites, saturação, desconexão e amostras inválidas.
-3. Aplicar calibração/offset documentados.
-4. Atualizar CC usando corrente, intervalo temporal e capacidade configurada.
-5. Atualizar o estado do modelo 1RC e, se habilitado, executar o EKF.
-6. Registrar dados brutos, estados estimados, flags e metadados.
-7. Transmitir/exibir dados sem bloquear a aquisição.
-
-### 7.2. Algoritmos
-
-| Função | Decisão para a PoC |
+| Função | Decisão |
 |---|---|
-| SoC baseline | Coulomb Counting obrigatório |
+| SoC baseline | CC obrigatório |
 | Modelo elétrico | Thévenin 1RC sem histerese como candidato |
-| Estimador avançado | EKF [SoC, V1] como ramo experimental; ativar após caracterização e justificativa |
-| Comparação de complexidade | Rint como baseline offline |
-| SoH | SoH_Q calculado após ensaio de capacidade, não continuamente |
-| Histerese dinâmica | Não incluir na primeira versão |
-| RUL/ML/SoH por resistência | Fora do escopo |
+| EKF | ramo experimental [SoC, V1], condicionado a validação |
+| Rint | baseline de comparação offline |
+| SoH | SoH_Q após ensaio de capacidade |
+| Histerese dinâmica | não incluir na primeira versão |
+| SoH por EIS/resistência, RUL e ML | fora do escopo inicial |
+| Diagnóstico de anomalia | registrar resíduo de tensão como variável exploratória; não declarar classificador validado |
 
-O EKF não deve ser tratado como automaticamente superior ao CC. Os resultados CALCE atuais não demonstram superioridade geral e não usam referência independente. A implementação embarcada deve permitir desativar o EKF e comparar ambos os resultados no mesmo conjunto de dados.
+A consolidação CALCE mais recente indica que o EKF com (V_1(0)=0) apresentou RMSE médio aproximado de 0,56 p.p. na condição nominal e desempenho melhor que CC em alguns cenários de perturbação avaliados. CC apresenta RMSE zero por construção na condição nominal porque gera a referência operacional usada. A referência CALCE não é ground truth independente. Portanto, o EKF deve permanecer comparativo, e não ser anunciado como universalmente superior.
 
-### 7.3. Inicialização e parâmetros
+### 7.3 Inicialização e parâmetros
 
-- Registrar SoC inicial e método de obtenção.
-- Registrar capacidade usada no CC e sua origem (nominal, medida ou caracterizada).
-- Registrar R0, R1, tau, OCV e covariâncias do EKF com versão e origem.
-- Não usar parâmetros identificados em um perfil como universais.
-- Não promover os valores exploratórios atuais para uso embarcado sem validação fora da amostra.
-- Tratar incerteza de corrente, capacidade, SoC inicial e tensão como parte da análise de erro.
+- Registrar SoC inicial, método e incerteza.
+- Registrar capacidade usada no CC e sua origem.
+- Registrar (R_0), (R_1), (	au), curva OCV e parâmetros/covariâncias do EKF.
+- Não transferir parâmetros CALCE diretamente para a célula física sem identificação.
+- Identificar parâmetros em ensaios separados dos usados para validação.
+- Manter (V_1(0)=0) como inicialização experimental de referência, sujeita a teste; não estimar (V_1(0)) pela tensão terminal sem tratar o acoplamento com o erro de SoC inicial.
+- Registrar versão e checksum/configuração dos parâmetros usados em cada ensaio.
 
-## 8. Microcontrolador, comunicação e armazenamento
+## 8. Comunicação, dados e supervisão
 
-### 8.1. Microcontrolador
+### 8.1 Primeira versão
 
-**Candidato inicial:** placa de desenvolvimento ESP32, pela disponibilidade de interfaces seriais/I²C/SPI e conectividade Wi-Fi/Bluetooth. A escolha não está aprovada; comparar pelo menos:
-- resolução e desempenho real de ADC (caso se cogite ADC interno);
-- interfaces e número de canais;
-- RAM/Flash disponíveis;
-- temporização e capacidade de aquisição sem perda;
-- consumo e alimentação;
-- ferramentas de desenvolvimento e facilidade de depuração;
-- custo e disponibilidade.
+- USB serial como canal obrigatório de configuração, depuração e transferência.
+- Computador como destino inicial de dados.
+- CSV como formato de registro.
+- Wi-Fi/MQTT como extensão opcional, somente depois de validar aquisição e logging local.
 
-A medição crítica de V/I não deve depender do ADC interno sem caracterização que comprove atendimento às metas.
+A perda de Wi-Fi não pode interromper amostragem, processamento, registro local nem proteção. Na primeira versão, a conexão USB pode ser o caminho principal para o computador; se a aquisição depender do PC, a interrupção deve ser registrada como falha de sessão.
 
-### 8.2. Comunicação
+### 8.2 Campos mínimos do CSV
 
-- USB serial deve ser a interface inicial de configuração, depuração e transferência de arquivos.
-- Wi-Fi ou BLE podem ser usados para telemetria local, sem serem necessários para a segurança ou continuidade da aquisição.
-- A perda de conexão não pode interromper a gravação local nem a proteção.
-- Protocolo e formato das mensagens devem incluir identificador do ensaio, sequência, timestamp e flags.
+`timestamp_s, voltage_V, current_A, temperature_C, soc_cc_pct, soc_ekf_pct, cell_id, test_id, firmware_version, config_version, Q_reference_Ah, Q_measured_Ah, SoH_Q_pct, status_flags, sampling_interval_s`
 
-### 8.3. Armazenamento
+Campos de SoH ficam vazios quando não houver ensaio de capacidade válido. Não interpolar ou preencher estimativas inexistentes como se fossem medições.
 
-**Requisito:** registro local exportável em CSV (ou formato aberto equivalente), com uma linha por amostra e metadados do ensaio.
+### 8.3 Dashboard mínimo
 
-Campos mínimos:
-- `timestamp_s`, `voltage_V`, `current_A`, `temperature_C`;
-- `soc_cc_pct`, `soc_ekf_pct` (quando habilitado);
-- `cell_id`, `test_id`, `firmware_version`, `config_version`;
-- `Q_reference_Ah`, `Q_measured_Ah`, `SoH_Q_pct` (quando disponíveis);
-- `status_flags`, `sampling_interval_s`.
+- tensão, corrente e temperatura em tempo real;
+- SoC_CC e SoC_EKF quando habilitado;
+- estado da aquisição e taxa de amostragem;
+- flags e alarmes informativos;
+- exportação do CSV e metadados;
+- histórico por ensaio.
 
-Armazenamento candidato: arquivo em computador via USB durante a primeira versão; microSD local pode ser adicionada se a operação autônoma exigir. Não depender de nuvem para executar os ensaios.
+O dashboard não é um mecanismo de segurança.
 
-## 9. Alimentação e proteção
+## 9. Segurança e topologia de bancada
 
-### 9.1. Alimentação
+A célula A123 candidata é uma célula de alta potência. Mesmo com corrente de ensaio limitada a 0,5 A, sua capacidade de fornecer corrente de falha exige cuidado.
 
-- Alimentar a eletrônica por fonte USB/regulada separada da corrente principal da célula sempre que possível.
-- Definir referência de terra e topologia de medição antes de conectar USB, PC, fonte e célula simultaneamente.
-- Evitar caminhos de corrente parasita pela interface USB.
-- Dimensionar regulador e proteção contra inversão/transientes.
-- Não carregar a célula a partir do microcontrolador.
+Requisitos obrigatórios antes de energizar:
+- inspeção visual e elétrica da célula;
+- suporte mecânico que impeça curto nos terminais;
+- carregador/fonte CC-CV apropriado a LiFePO₄ e configurado com limites;
+- carga eletrônica em modo CC com cutoff de tensão;
+- limitação de corrente externa ao firmware;
+- corte independente de sobretensão, subtensão e sobretemperatura, conforme procedimento de bancada;
+- fusível DC com capacidade de interrupção compatível com a corrente de curto presumida da célula;
+- cabos, conectores, shunt e suporte dimensionados;
+- proteção contra polaridade invertida;
+- NTC em contato térmico com a superfície e eletricamente isolado;
+- superfície não combustível, área ventilada e ensaio supervisionado;
+- plano de interrupção e resposta a aquecimento, deformação, odor, vazamento ou leitura incoerente.
 
-### 9.2. Segurança da bancada
+**Não definir o fusível apenas como “0,5 A” ou “1 A”.** O valor, curva, tensão DC e capacidade de interrupção devem ser coordenados com a corrente de curto presumida e o circuito. Não usar protoboard no caminho de potência. Não deixar carga/descarga sem supervisão.
 
-A montagem e os ensaios em PF2 devem ter procedimento aprovado pelo orientador/laboratório e supervisão adequada.
+A ligação USB ao computador pode criar caminhos de terra adicionais. Antes de conectar instrumentos aterrados, revisar a topologia de referência, evitar correntes parasitas pela USB e usar isolamento apropriado se necessário. O firmware não substitui fusível, limitador, cutoff nem supervisão.
 
-Requisitos mínimos:
-- célula única e de baixa energia na primeira versão;
-- suporte mecânico que evite curto nos terminais;
-- fusível próximo ao terminal positivo, dimensionado ao circuito;
-- fonte/carregador e carga eletrônica apropriados à química e aos limites da célula;
-- limitação de corrente e corte independente do firmware;
-- monitoramento de temperatura e interrupção em condição anormal;
-- cabos, conectores e shunt dimensionados para a corrente;
-- proteção contra polaridade invertida e curto-circuito;
-- superfície não combustível e área de ensaio organizada;
-- não deixar carga/descarga sem supervisão;
-- interromper o ensaio em caso de aquecimento anormal, deformação, odor, vazamento, instabilidade ou leitura incoerente;
-- seguir datasheet e regras de segurança do laboratório.
+## 10. Protocolo de implementação e ensaios em PF2
 
-A PoC não deve ser usada para demonstrar proteção de segurança como se fosse certificada. O algoritmo de SoC/SoH não substitui circuitos de proteção.
+### Fase 0 — gate de segurança e preparação
+1. Confirmar origem, modelo, datasheet e estado da célula.
+2. Revisar procedimento e topologia com responsável pelo laboratório.
+3. Confirmar equipamento de carga/descarga, limites e cortes independentes.
+4. Dimensionar fusível, cabos, conectores e proteção a partir da análise de falhas.
+5. Aprovar esquema elétrico antes da montagem.
 
-## 10. Protocolo experimental proposto para PF2
+### Fase A — montagem e verificação estática
+1. Montar apenas o circuito de medição e MCU, sem conectar a célula.
+2. Verificar alimentação, níveis lógicos, endereços I²C e comunicação.
+3. Injetar sinais conhecidos nos canais de tensão e temperatura.
+4. Verificar corrente com fonte limitada e carga apropriada, sem exceder o envelope aprovado.
 
-### Fase A — inspeção e caracterização da célula
-1. Registrar fabricante, modelo, química, lote, datasheet e histórico conhecido.
-2. Inspecionar integridade física e tensão inicial.
-3. Definir limites de tensão, corrente e temperatura a partir do fabricante.
-4. Medir capacidade utilizável por procedimento de referência, se houver equipamento adequado.
-5. Registrar temperatura, repouso, corrente e limite de corte.
+### Fase B — caracterização da instrumentação
+1. Comparar tensão em vários pontos da faixa com multímetro de referência.
+2. Verificar corrente em carga e descarga, inclusive próximo de zero.
+3. Calibrar NTC em pelo menos dois pontos.
+4. Quantificar offset, ganho, ruído, repetibilidade, deriva e incerteza.
+5. Medir jitter e perda de amostras sob logging.
 
-### Fase B — verificação da instrumentação
-1. Comparar canal de tensão com multímetro de referência em vários pontos da faixa.
-2. Comparar canal de corrente com shunt/instrumento de referência em carga e descarga.
-3. Comparar temperatura com termômetro de referência.
-4. Quantificar offset, ganho, ruído, repetibilidade, deriva, jitter e perda de amostras.
-5. Registrar calibração, incerteza e configuração.
+### Fase C — baseline e aquisição
+1. Executar ensaio inicial de baixa corrente.
+2. Validar sentido de corrente e convenção de sinal.
+3. Comparar CC embarcado com reprocessamento offline do mesmo CSV.
+4. Verificar continuidade de registro e metadados.
 
-### Fase C — aquisição e baseline
-1. Executar ensaio de baixa corrente e verificar sinal de corrente.
-2. Executar perfil de corrente controlado dentro dos limites da célula.
-3. Calcular CC e salvar dados brutos.
-4. Reprocessar o CSV offline e comparar com a execução embarcada.
-
-### Fase D — modelo e EKF
-1. Separar ensaios completos para identificação e validação.
-2. Identificar R0/R1/tau apenas nos ensaios de treinamento.
-3. Avaliar previsão de tensão sem reajuste em ensaio separado.
-4. Executar EKF e CC com os mesmos sinais do sistema sob teste.
-5. Comparar com referência independente; se indisponível, declarar avaliação relativa e não acurácia absoluta.
+### Fase D — identificação e EKF
+1. Separar ensaios completos de identificação e validação.
+2. Identificar R0/R1/(	au) apenas no conjunto de treinamento.
+3. Avaliar previsão de tensão em ensaio separado sem reajuste.
+4. Executar CC e EKF sobre os mesmos sinais.
+5. Comparar com referência metrológica independente, quando disponível.
+6. Se não houver referência independente, declarar comparação relativa e não acurácia absoluta.
 
 ### Fase E — capacidade e SoH_Q
-1. Executar descarga de referência com corrente e corte documentados.
-2. Integrar corrente com tratamento de amostragem e corte previamente definidos.
-3. Repetir quando viável para estimar repetibilidade.
-4. Atualizar Q e SoH_Q em relação à Q_ref caracterizada.
-5. Armazenar data, temperatura, corrente, repouso, limites e incerteza.
+1. Executar descarga de referência com corrente, temperatura e cutoff documentados.
+2. Integrar corrente com timestamps e tratamento de amostras inválidas.
+3. Repetir o ensaio quando viável para avaliar repetibilidade.
+4. Calcular (SoH_Q=Q_{atual}/Q_{ref}\times100\%).
+5. Registrar (Q_{ref}), temperatura, corrente, repouso, cutoff, incerteza e versão do procedimento.
 
-### Referência independente de SoC
+### Fase F — comunicação e robustez
+1. Testar USB serial e exportação CSV.
+2. Testar desconexão de Wi-Fi, se implementado.
+3. Verificar que telemetria não bloqueia aquisição.
+4. Testar recuperação após reinicialização e identificação de sessão incompleta.
 
-A referência preferencial é uma cadeia de medição independente, com corrente calibrada e capacidade caracterizada separadamente. A trajetória de referência será calculada por integração de corrente e deve ser denominada **referência metrológica por CC**, não medição direta de SoC.
+## 11. Critérios de aceitação e evidências
 
-**Restrição atual:** não há ciclador/instrumento de referência dedicado disponível. A obtenção de acesso a laboratório, empréstimo ou equipamento compartilhado é uma dependência de PF2. Se não for possível, a comparação deverá permanecer explicitamente relativa à referência operacional e as conclusões serão limitadas.
-
-## 11. Métricas e critérios de aceite propostos
-
-Os valores abaixo são metas preliminares de engenharia para orientar a seleção dos componentes. Devem ser ratificados após a escolha da célula, sensores e instrumento de referência; não são resultados já obtidos.
-
-| Domínio | Métrica | Meta preliminar | Condição |
-|---|---|---:|---|
-| Tensão | Erro absoluto após verificação | ≤ 10 mV | Faixa operacional da célula |
-| Corrente | Erro relativo na faixa útil | ≤ 1% da leitura | Carga e descarga, offset caracterizado |
-| Temperatura | Erro absoluto | ≤ 1 °C | Faixa de ensaio definida |
-| Aquisição | Frequência V/I | 10 Hz | Sem perda de amostras no ensaio |
-| Aquisição | Frequência T | ≥ 1 Hz | Timestamp comum |
-| Sincronismo | Jitter temporal | ≤ 10 ms (meta inicial) | Medido sob gravação/transmissão |
-| Integridade | Perda de amostras | 0% no ensaio de aceitação | Ensaio com duração definida |
-| SoC | MAE contra referência independente | ≤ 5 pontos percentuais (meta) | Só alegar se referência independente estiver disponível |
-| SoH_Q | Erro de capacidade | ≤ 3% (meta) | Comparação com procedimento de capacidade de referência |
-| Robustez | Continuidade de registro | Sem interrupção por perda de telemetria | Teste de desconexão |
-
-Não declarar aprovado um critério cujo instrumento de referência não esteja disponível. Reportar também RMSE, erro máximo, bias, deriva temporal e incerteza, não apenas a métrica de aceite.
-
-## 12. Lista preliminar de materiais (BOM funcional)
-
-A BOM final depende da escolha da célula e da corrente máxima de ensaio. A tabela lista funções e candidatos, sem fixar modelos ou quantidades de compra.
-
-| Bloco | Função | Candidato/critério de seleção | Situação |
-|---|---|---|---|
-| Célula | Unidade sob teste | Uma célula Li-ion; preferencialmente química compatível com CALCE, após confirmar disponibilidade e datasheet | Em aberto |
-| MCU | Processamento e comunicação | Placa ESP32; comparar interfaces, temporização e consumo | Candidato |
-| Tensão | Medição da tensão terminal | Divisor de precisão, proteção e ADC com referência conhecida | A dimensionar |
-| Corrente | Medição bidirecional | Shunt de precisão + monitor/amplificador; Hall como alternativa justificada | A dimensionar |
-| Temperatura | Temperatura da célula | NTC de contato ou sensor equivalente, com fixação térmica | A dimensionar |
-| ADC | Conversão | Externo se ADC interno não cumprir as metas; resolução e taxa compatíveis | A definir |
-| Proteção | Segurança elétrica | Fusível, limitação de corrente, corte independente, proteção de polaridade | Obrigatório |
-| Alimentação | Eletrônica | Fonte regulada/USB separada, com topologia de terra definida | A dimensionar |
-| Armazenamento | Registro | USB/PC inicialmente; microSD se necessário | Candidato |
-| Comunicação | Configuração/telemetria | USB serial obrigatório; Wi-Fi/BLE opcional | Candidato |
-| Referência | Verificação metrológica | Multímetro, medição de corrente calibrada e ciclador/equipamento de capacidade, via laboratório | Não disponível confirmado |
-| Bancada | Carga/descarga | Fonte/carregador e carga eletrônica compatíveis com a célula | A obter/definir |
-
-**Estimativa de custo:** não apresentada nesta versão porque a célula, corrente máxima, instrumentos disponíveis e fornecedores não foram definidos. Produzir orçamento após fechar esses parâmetros, evitando cotação de componentes incompatíveis.
-
-## 13. Riscos, dependências e decisões de passagem para PF2
-
-| Risco/dependência | Impacto | Mitigação/decisão necessária |
+| ID | Critério | Evidência exigida |
 |---|---|---|
-| Célula física ainda não escolhida | Impede fechar faixa de tensão, corrente e proteção | Selecionar célula e obter datasheet antes de dimensionar sensores |
-| Sem ciclador/instrumento independente confirmado | Impede validação metrológica absoluta de SoC | Buscar laboratório, empréstimo ou parceiro; se inviável, limitar alegações |
-| Parâmetros 1RC pouco identificáveis | Pode prejudicar previsão de tensão/EKF | Identificar em ensaios dedicados e validar em ensaios completos separados |
-| Erros/offset dos sensores desconhecidos | Podem dominar erro de CC/EKF | Caracterizar a instrumentação antes de comparar estimadores |
-| Histerese LiFePO₄ | Pode produzir erro de tensão e correções de SoC | Manter como limitação; reabrir modelagem somente com evidência experimental |
-| Segurança de célula | Risco térmico/elétrico | Supervisão, proteção independente e procedimento aprovado |
-| Custo/disponibilidade | Pode inviabilizar a configuração candidata | Fazer BOM e orçamento depois de fechar célula e instrumentação |
+| CA-01 | Canal de tensão atende à meta definida | relatório de calibração e comparação |
+| CA-02 | Canal de corrente atende à meta na faixa útil | curva erro × corrente, offset e incerteza |
+| CA-03 | Temperatura atende à meta | calibração em pontos e montagem documentada |
+| CA-04 | Aquisição 10 Hz sem perdas | log de timestamps e contagem de amostras |
+| CA-05 | CC embarcado reproduz cálculo offline | teste automatizado com tolerância definida |
+| CA-06 | EKF não bloqueia pipeline e pode ser desativado | teste comparativo e medição de tempo |
+| CA-07 | CSV tem integridade e metadados | arquivo de ensaio auditado |
+| CA-08 | Perda de Wi-Fi não interrompe aquisição | ensaio de desconexão |
+| CA-09 | SoH_Q reproduz capacidade de referência | repetição de ensaio e incerteza |
+| CA-10 | Proteções independentes atuam | teste documentado e autorizado em bancada |
 
-### Gate de projeto — antes de comprar ou montar
+A meta preliminar de MAE de SoC ≤ 5 p.p. só pode ser avaliada com uma referência independente/metrologicamente caracterizada. A integração da mesma corrente usada pelo estimador não constitui validação independente.
 
-- [ ] Confirmar célula, química, datasheet e limites.
-- [ ] Confirmar corrente máxima de carga/descarga da PoC.
-- [ ] Confirmar disponibilidade de fonte/carregador e carga eletrônica apropriados.
-- [ ] Definir a referência independente e a incerteza pretendida.
-- [ ] Selecionar MCU e ADC com base nas taxas e erros exigidos.
-- [ ] Dimensionar sensores, shunt, fusível, cabos e proteção.
-- [ ] Revisar arquitetura e procedimento de segurança com orientador/laboratório.
-- [ ] Aprovar BOM e orçamento.
+## 12. Riscos e decisões pendentes objetivas
 
-## 14. Critério de conclusão da especificação em PF1
+| Item | Situação | Ação antes de compra/montagem |
+|---|---|---|
+| Célula A123 ANR26650M1-B | recomendada, não confirmada | verificar fornecedor, autenticidade, datasheet vigente e estado |
+| Corrente máxima 0,5 A | envelope inicial proposto | confirmar capacidade dos instrumentos e do procedimento |
+| INA226 + shunt 10 mΩ | arquitetura recomendada | conferir módulo, shunt real, ligação Kelvin e calibração |
+| ADS1115 + divisor | arquitetura recomendada | conferir placa, resistores e faixa PGA |
+| NTC 10 kΩ | componente recomendado | adquirir e calibrar cadeia completa |
+| Fusível/corte | não dimensionado | análise de corrente de curto, coordenação e interrupção DC |
+| Carregador/carga eletrônica | não selecionados por modelo | usar equipamento de bancada compatível e com limites independentes |
+| Instrumentos de referência | disponibilidade não confirmada | buscar multímetro, shunt calibrado e ciclador/medidor de capacidade |
+| Wi-Fi/MQTT | opcional | implementar somente após USB/logging estáveis |
+| Diagnóstico de falhas | não validado | definir mecanismos, cenários e métricas antes de alegar detecção |
 
-D6 é considerado documentalmente especificado quando:
-- objetivo, escopo e exclusões da PoC estão definidos;
-- arquitetura funcional e requisitos V/I/T estão descritos;
-- algoritmos e limites de SoC/SoH estão coerentes com os resultados de PF1;
-- segurança, aquisição, armazenamento e comunicação estão especificados;
-- protocolo de ensaios, métricas, riscos e dependências estão documentados;
-- decisões ainda abertas estão identificadas, sem serem apresentadas como escolhas aprovadas.
+## 13. Critério de conclusão da especificação no PF1
 
-A seleção final dos componentes, montagem, firmware, calibração e execução dos ensaios são entregas de PF2.
+A especificação é considerada consolidada documentalmente quando arquitetura, requisitos, configuração recomendada, BOM, envelope preliminar, segurança, pipeline, protocolo, métricas e pendências estão descritos e coerentes com as evidências do PF1.
+
+A seleção final de componentes de proteção, compra, montagem, calibração, firmware integrado e execução dos ensaios dependem da confirmação da célula e da bancada. Esses itens não devem ser marcados como resultados concluídos do PF1.
+
+## 14. Referências técnicas para a seleção preliminar
+
+1. Espressif Systems. **ESP32-DevKitC V4 — User Guide**. Documentação oficial: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html
+2. Texas Instruments. **INA226 — 36-V, 16-Bit, Ultra-Precise I²C Output Current, Voltage and Power Monitor**. Datasheet: https://www.ti.com/lit/ds/symlink/ina226.pdf
+3. Texas Instruments. **ADS111x — 16-Bit, 860-SPS, I²C ADCs**. Datasheet: https://www.ti.com/lit/ds/symlink/ads1115.pdf
+4. Lithium Werks / A123. **ANR26650M1-B — 26650 Lithium Ion Power Cell**. Ficha técnica: https://lithiumwerksbatteries.com/content/LIthiumWerks%2026650%20Power%20Cell%20300832-001%20%282023.01.16%29%202.6%20AH.pdf
+5. Vishay BCcomponents. **NTCLE100E3 — NTC Thermistors**. Datasheet: https://www.vishay.com/docs/29049/ntcle100e3.pdf
 
 ## 15. Documentos relacionados
 
-- [Avaliação integrada e consolidação dos resultados — D5](../avaliacao_integrada_pf1.md)
-- [Plano de desenvolvimento PF1](../PLANO_DE_DESENVOLVIMENTO.md)
+- [Avaliação integrada D5](../avaliacao_integrada_pf1.md)
+- [Plano de desenvolvimento do PF1](../PLANO_DE_DESENVOLVIMENTO.md)
 - [Resultados CALCE/SoC](../auditoria_calce/04_resultados_investigacao_soc.md)
 - [Plano de validação independente de SoC](../auditoria_calce/05_plano_validacao_independente_soc.md)
 - [Relatório consolidado NASA/SoH](../analise_bibliografica_soh/05_relatorio_consolidado.md)
-- [Proposta de reestruturação PF1/PF2](../proposta_restruturada_pf1_e_pf2.md)
+- [Plano de desenvolvimento da apresentação](../plan/plan_apresentacao_final.md)
