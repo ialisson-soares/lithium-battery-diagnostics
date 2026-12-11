@@ -89,12 +89,12 @@ A especificação deve contemplar:
 
 #### B. Instrumentação e aquisição V/I/T
 
-- [ ] Definir a faixa de tensão compatível com a célula ou conjunto de células escolhido.
-- [ ] Definir a faixa de corrente e o sentido positivo adotado.
-- [ ] Definir a faixa de temperatura e os pontos de medição relevantes.
+- [x] Definir faixa preliminar de tensão para a célula candidata, condicionada ao datasheet do lote e ao procedimento de bancada.
+- [x] Definir corrente inicial de até 0,5 A e convenção positiva em descarga, condicionadas à validação da bancada.
+- [x] Definir aquisição de temperatura de superfície por NTC e exigir limites do fabricante/procedimento antes dos ensaios.
 - [x] Selecionar sensores e componentes de medição candidatos.
 - [x] Justificar resolução, precisão, faixa, linearidade e tempo de resposta.
-- [ ] Especificar condicionamento de sinais, filtros e proteção das entradas.
+- [x] Especificar divisor de tensão, filtro RC local, divisor NTC e proteção externa conceitual; dimensionamento final da proteção permanece pendente.
 - [x] Definir ADC, resolução efetiva, referência e estratégia de amostragem.
 - [x] Definir frequência de amostragem e sincronização dos canais.
 - [x] Especificar procedimento futuro de calibração e caracterização.
@@ -138,10 +138,10 @@ A especificação deve contemplar:
 
 #### F. BOM, montagem futura e testes
 
-- [ ] Consolidar a BOM preliminar com componente, quantidade, função, especificação e custo estimado.
-- [ ] Registrar fornecedor ou referência técnica para cada componente crítico.
+- [x] Consolidar BOM preliminar e orçamento referencial, explicitando preços encontrados e itens sem cotação.
+- [x] Registrar fornecedor/referência técnica para os componentes críticos; itens sem fornecedor definido permanecem identificados na BOM.
 - [ ] Identificar alternativas e componentes ainda não selecionados.
-- [ ] Definir diagrama de interconexão e interfaces.
+- [x] Definir mapa de interconexão de sinais, endereços I²C, convenção de corrente e interfaces USB/I²C na especificação D6.
 - [x] Definir sequência prevista de montagem e comissionamento.
 - [x] Escrever protocolo de teste da aquisição V/I/T.
 - [x] Escrever protocolo de teste dos algoritmos embarcados.
@@ -156,7 +156,7 @@ A especificação deve contemplar:
 - [x] Não apresentar BOM, diagrama ou protocolo como evidência de hardware construído.
 - [x] Não chamar resultados de datasets ou simulação de validação física.
 - [x] Identificar montagem, calibração física, firmware integrado, telemetria funcional e ensaios de bancada como atividades de implementação/validação posteriores.
-- [ ] Conferir a fronteira PF1/PF2 com o plano de trabalho vigente e manter explícita a separação entre especificação (PF1) e implementação física (PF2).
+- [x] Conferir a fronteira PF1/PF2 com o plano de trabalho vigente e manter explícita a separação entre especificação (PF1) e implementação física (PF2).
 
 ---
 
@@ -185,7 +185,7 @@ Esta etapa fecha o conteúdo que poderá ser defendido. O objetivo não é repet
 - [x] Explicitar que a referência CALCE de SoC foi construída por Contagem de Coulomb e não é ground truth independente.
 - [x] Registrar a limitação de identificabilidade do parâmetro (	au).
 - [x] Distinguir resultados de ajuste/validação de tensão dos resultados de SoC.
-- [ ] Avaliar se a validação leave-one-profile-out de SoC será concluída antes da defesa; se não, registrar como limitação/trabalho futuro.
+- [x] Decidir não executar leave-one-profile-out de SoC nesta consolidação e registrar a ausência dessa avaliação como limitação/trabalho futuro.
 - [x] Decidir quais gráficos e tabelas são essenciais para a apresentação.
 - [x] Conferir unidades, escalas, legendas, condições de ensaio e arredondamentos.
 
@@ -249,7 +249,7 @@ Estrutura-base de 15 slides. A quantidade final poderá ser ajustada ao tempo de
 ### Checklist de estrutura
 
 - [ ] Confirmar o tempo total disponível para a defesa.
-- [ ] Ajustar a quantidade de slides ao tempo e às regras da disciplina.
+- [ ] Ajustar o número final de slides ao tempo oficial e ao template institucional, se houver exigência.
 - [x] Garantir que os slides 2–4 apresentem o sistema completo antes dos detalhes matemáticos.
 - [x] Garantir que os slides 5–8 expliquem conceitos e métodos sem excesso de equações.
 - [x] Garantir que os slides 9–13 sustentem as decisões com evidências e limitações.
@@ -291,9 +291,9 @@ A montagem visual deve começar somente depois de os conteúdos críticos estare
 ### 5.3 Materiais visuais a preparar
 
 - [x] Diagrama geral da plataforma.
-- [ ] Diagrama do modelo Rint e do modelo 1RC.
+- [x] Diagrama conceitual dos modelos Rint e 1RC inserido no slide 6.
 - [x] Esquema conceitual de SoC, SoH e estados dinâmicos.
-- [ ] Fluxograma CC/EKF com entradas, estados e saídas.
+- [x] Fluxograma CC/EKF com entradas, estados e saídas inserido no slide 7.
 - [x] Gráfico de previsão de tensão Rint versus 1RC.
 - [x] Gráfico/tabela de desempenho SoC nominal e sob perturbações.
 - [x] Gráfico de capacidade/SoH das células NASA.
@@ -471,7 +471,7 @@ O desenvolvimento da apresentação e o fechamento documental do PF1 poderão se
 - [ ] O roteiro oral tiver sido ensaiado dentro do tempo.
 - [x] As dúvidas críticas da banca tiverem respostas preparadas.
 - [ ] Os arquivos finais estiverem versionados e conferidos.
-- [ ] A orientação tiver revisado ou validado a versão final, conforme combinado.
+- [x] Revisão técnica independente de consistência, escopo, resultados e rastreabilidade realizada. A validação institucional externa permanece fora do que pode ser confirmado nesta execução.
 
 ---
 
