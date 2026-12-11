@@ -171,7 +171,33 @@ A BOM abaixo é uma escolha de referência para a primeira versão, não uma lis
 
 Esses cálculos são de dimensionamento inicial. A revisão do esquema elétrico deverá verificar dissipação, tolerâncias, faixa de entrada, proteção, sequência de conexão, aterramento e falhas simples.
 
-### 5.3 Itens deliberadamente não fixados
+### 5.3 Mapa de interconexão elétrica e de sinais (referência)
+
+O mapa abaixo fecha a interconexão funcional da primeira versão de aquisição. Ele não substitui o esquemático de proteção nem o layout de potência, que dependem da revisão da bancada.
+
+| Origem | Destino | Ligação recomendada | Observação |
+|---|---|---|---|
+| Célula + | Fusível DC e shunt externo | Caminho de potência em série | Fusível deve ser definido por estudo de curto; não montar em protoboard |
+| Lado fonte do shunt | INA226 IN+ | Par Kelvin independente | Não conduzir corrente pelo fio de medição |
+| Lado carga do shunt | INA226 IN− | Par Kelvin independente | Convenção de sinal deve ser confirmada por teste de carga/descarga |
+| Célula + e célula − | Divisor 100 kΩ/100 kΩ | Nó central ao ADS1115 A0 | 3,6 V na célula → 1,8 V em A0 |
+| Nó A0 | Capacitor 100 nF para GND | Filtro RC local | Validar resposta e tempo de acomodação |
+| ESP32 3V3 | INA226 VS/VCC e ADS1115 VDD | Alimentação lógica 3,3 V | Confirmar a placa breakout e os níveis lógicos |
+| ESP32 GND | INA226 GND e ADS1115 GND | Referência comum de sinal | Rever ligação à bancada/USB para evitar caminhos de terra indesejados |
+| ESP32 GPIO21 | SDA dos módulos | Barramento I²C | Pull-up efetivo a 3,3 V; verificar resistores já existentes nos módulos |
+| ESP32 GPIO22 | SCL dos módulos | Barramento I²C | Pull-up efetivo a 3,3 V; verificar resistores já existentes nos módulos |
+| ADS1115 A1 | Nó do divisor NTC | 3V3 → resistor 10 kΩ → A1 → NTC 10 kΩ → GND | Fixar NTC à superfície da célula com isolamento elétrico |
+| ESP32 USB/UART | Computador | USB serial | Registrar baud rate, versão de firmware e identificação do ensaio |
+
+**Convenção inicial:** corrente positiva em descarga (saindo do terminal positivo da célula para a carga); corrente negativa em carga. O firmware deverá confirmar essa convenção por ensaio de baixa corrente antes de integrar CC.
+
+**Endereços I²C de referência:** INA226 em 0x40 (se A0/A1 estiverem no endereço padrão); ADS1115 em 0x48 (ADDR em GND). Conferir por varredura I²C no módulo real antes de inicializar o firmware.
+
+**Aterramento e medição high-side:** o INA226 mede a queda no shunt no lado positivo da célula. O negativo da célula será referência do circuito de aquisição na configuração inicial. Antes de conectar fonte, carga eletrônica, osciloscópio ou computador simultaneamente, verificar isolamento e aterramento dos instrumentos. Se houver caminhos de terra paralelos, utilizar isolamento apropriado ou revisar a topologia com o laboratório.
+
+**Não conectar o caminho de potência à protoboard.** Utilizar cabos, terminais e suporte dimensionados, com conexões curtas e protegidas contra contato acidental.
+
+### 5.4 Itens deliberadamente não fixados
 
 Não definir agora o valor nominal do fusível, o modelo do carregador, o modelo da carga eletrônica, o conector de potência ou a bitola final dos cabos sem conhecer a corrente de curto-circuito presumida, o equipamento de bancada disponível, a geometria e o procedimento de segurança. Esses itens exigem coordenação elétrica e validação da bancada; não devem ser escolhidos apenas pelo valor de corrente de operação normal.
 
