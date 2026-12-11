@@ -7,8 +7,8 @@
 **Autores:** Ialisson Pereira Soares e João Vitor Sousa  
 **Orientador:** Sergio Takeo Kofuji  
 **Etapa:** Projeto de Formatura I — PSI3591  
-**Data de consolidação técnica:** dezembro de 2026  
-**Versão:** 1.0 — redação consolidada para revisão acadêmica
+**Data de consolidação técnica:** 11 de dezembro de 2026  
+**Versão:** 1.1 — atualização técnica de SoC e especificação da PoC
 
 ---
 
@@ -306,69 +306,68 @@ O modelo Rint foi mantido como baseline. O modelo de Thévenin 1RC foi identific
 
 A avaliação mais relevante aplicou parâmetros identificados no perfil DST aos perfis DST, US06 e FUDS sem reajuste nos perfis de teste. Essa separação é importante: ajustar novamente os parâmetros em cada perfil poderia ocultar a falta de transferência entre condições.
 
-### 6.2 Comparação Rint e 1RC
+### 6.2 Comparação Rint e 1RC — consolidação mais recente
 
-Os resultados de RMSE de tensão foram:
+A versão canônica da análise passou a ser o notebook `03_models/soc/SoC_Consolidação.ipynb`. A identificação foi refeita sem termos polinomiais de viés, com (R_0,R_1\geq0), e a grade de (	au) foi estendida até 3000 s. Os parâmetros são identificados no DST de cada célula e aplicados aos perfis DST, US06 e FUDS da mesma célula sem reajuste no perfil de teste.
 
-| Célula | Perfil | RMSE 1RC (mV) | RMSE Rint (mV) | Redução (mV) |
+| Célula | Perfil de teste | RMSE 1RC (mV) | RMSE Rint (mV) | Redução (mV) |
 |---|---|---:|---:|---:|
-| A1-007 | DST | 34,08 | 51,13 | 17,05 |
-| A1-007 | US06 | 47,78 | 62,76 | 14,98 |
-| A1-007 | FUDS | 49,57 | 62,01 | 12,45 |
-| A1-008 | DST | 39,91 | 55,71 | 15,80 |
-| A1-008 | US06 | 62,59 | 73,38 | 10,79 |
-| A1-008 | FUDS | 56,47 | 66,99 | 10,52 |
-| **Média** | — | **48,17** | **61,998** | **13,60** |
+| A1-007 | DST | 33,98 | 47,58 | 13,60 |
+| A1-007 | US06 | 47,59 | 61,78 | 14,19 |
+| A1-007 | FUDS | 49,25 | 61,94 | 12,70 |
+| A1-008 | DST | 39,78 | 52,36 | 12,58 |
+| A1-008 | US06 | 62,41 | 73,99 | 11,58 |
+| A1-008 | FUDS | 56,01 | 67,85 | 11,84 |
+| **Média** | — | **48,17** | **60,92** | **12,75** |
 
-A redução média corresponde a aproximadamente 21,94% do RMSE médio do Rint. Em todos os seis pares célula/perfil, o RMSE do 1RC foi inferior ao do Rint. Isso sustenta a adoção do 1RC como candidato estrutural para previsão de tensão nas condições analisadas.
+O 1RC reduziu o RMSE médio de tensão em aproximadamente **20,9%** frente ao Rint nos seis casos avaliados. Esse resultado sustenta o 1RC como candidato para previsão de tensão, não como modelo fisicamente validado nem como prova de acurácia absoluta de SoC.
 
-A conclusão não equivale à validação física do modelo ou à identificação inequívoca de todos os parâmetros. As bandas de identificabilidade de tau são amplas e, em alguns ajustes, o ótimo ocorre no limite superior da grade. Em uma identificação consistente com a equação do EKF, os valores de tau ficaram entre aproximadamente 247 s e 300 s, com bandas de 1% abrangendo faixas largas. A remoção do viés polinomial também redistribuiu o erro entre R0, R1 e tau. Portanto, tau não deve ser reportado como constante física definitivamente identificada.
+A identificação DST produziu:
+
+| Célula | (R_0) (mΩ) | (R_1) (mΩ) | (	au) ótimo (s) | Banda de 1% para (	au) (s) |
+|---|---:|---:|---:|---:|
+| A1-007 | 159,571 | 83,797 | 1280,014 | 139,784–3000 |
+| A1-008 | 197,180 | 91,189 | 1799,606 | 117,890–3000 |
+
+Apesar de os mínimos estarem no interior da grade, a banda de 1% alcança o limite superior de 3000 s. Logo, (	au) permanece pouco identificável: não deve ser apresentado como parâmetro físico pontual validado. A estrutura 1RC é útil para comparação de previsão de tensão nas condições estudadas, mas os parâmetros precisam de identificação e validação na célula física.
 
 ### 6.3 Investigação de histerese
 
-A separação entre OCV de carga e descarga motivou a investigação de um estado dinâmico de histerese. A condição inicial de histerese foi corrigida para ser calculada pela mesma regra de repouso na identificação e validação.
+A separação média entre OCV de carga e descarga foi de aproximadamente 55,48 mV em A1-007 e 56,72 mV em A1-008. A contribuição ôhmica estimada não explica toda a diferença, indicando histerese relevante para a química LiFePO₄.
 
-No conjunto de seis casos (duas células e três perfis), os resultados médios foram:
+O modelo com estado dinâmico de histerese reduziu o RMSE de tensão apenas marginalmente (aproximadamente 0,2–0,6 mV, dependendo da comparação), enquanto o EKF de três estados apresentou RMSE de SoC superior ao EKF 1RC de dois estados: média aproximada de 0,77 p.p. contra 0,36 p.p. no cenário nominal e 1,11 p.p. contra 0,58 p.p. com erro inicial de −20 p.p. na investigação específica de histerese.
 
-| Modelo | RMSE médio de tensão (mV) | MAE médio (mV) |
-|---|---:|---:|
-| Rint | 60,92 | 43,68 |
-| 1RC sem histerese | 48,17 | 25,86 |
-| 1RC com histerese | 47,76 | 24,78 |
+**Decisão:** não incluir o estado dinâmico de histerese na configuração inicial do EKF. A histerese permanece como limitação da OCV média e hipótese física a reavaliar com ensaios específicos.
 
-A histerese dinâmica reduziu o RMSE médio em apenas 0,41 mV, cerca de 0,85%, em relação ao 1RC sem histerese. A identificabilidade também permaneceu limitada: gamma atingiu o limite superior da grade e as bandas admissíveis de tau e gamma foram largas. Assim, não se pode afirmar que o ajuste tenha separado de forma única a dinâmica RC da histerese.
+### 6.4 Coulomb Counting e EKF — resultados definitivos PF1-D4
 
-A comparação dos estimadores de SoC, utilizando a mesma referência operacional, resultou em:
+O EKF foi reavaliado com a identificação consistente, sem viés polinomial e coerente com a equação de observação. A tabela principal utiliza a janela (t\geq600\,s), com perturbações aplicadas somente às entradas dos estimadores; a referência operacional permanece limpa.
 
-| Estimador | MAE médio (p.p.) | RMSE médio (p.p.) | Erro máximo médio (p.p.) |
-|---|---:|---:|---:|
-| EKF 1RC sem histerese | 0,454 | 0,472 | 0,963 |
-| EKF 1RC com histerese | 0,890 | 0,941 | 1,794 |
+A configuração de referência do EKF nesta comparação utiliza (V_1(0)=0). As médias aproximadas dos seis conjuntos célula/perfil são:
 
-A implementação com histerese apresentou RMSE médio aproximadamente 99% maior que a implementação sem histerese nessa comparação. A pequena melhora de previsão de tensão não se converteu em melhor estimação de SoC. A decisão foi não adicionar o estado dinâmico de histerese ao EKF principal nesta etapa. A histerese permanece registrada como fenômeno físico relevante e limitação da curva OCV média.
+| Cenário | CC (RMSE, p.p.) | EKF 1RC, (V_1(0)=0) (RMSE, p.p.) | Interpretação |
+|---|---:|---:|---|
+| Nominal | 0,00 | 0,56 | CC é zero por construção da referência; EKF apresenta pequeno desacordo residual |
+| Erro inicial de SoC −20 p.p. | 20,00 | 0,68 | EKF corrige grande parte do erro inicial nessa configuração |
+| Bias de corrente +50 mA | 5,72 | 5,06 | EKF reduz modestamente o erro médio nos casos avaliados |
+| Capacidade configurada −10% | 6,50 | 5,74 | EKF reduz modestamente o erro médio nos casos avaliados |
 
-### 6.4 Coulomb Counting e EKF
+Os valores são RMSE em pontos percentuais de SoC, calculados contra a referência operacional CALCE. A referência é construída por integração de corrente com SoC inicial assumido em 100% e capacidade C/20; não existe ground truth independente de SoC instantâneo nos arquivos auditados. Portanto, esses resultados indicam concordância com a referência operacional sob as perturbações testadas, não acurácia absoluta.
 
-CC foi implementado como baseline transparente. O EKF foi associado ao modelo 1RC, com vetor de estado contendo SoC e tensão de polarização. Foram avaliados cenários sintéticos com erro inicial de SoC, bias de corrente, ruído de tensão e erro de capacidade, além de comparações com perfis CALCE.
+A inicialização alternativa (V_1(0)=OCV(\hat z_0)-R_0I_0-V_{t,0}) mostrou sensibilidade importante ao erro de SoC inicial: no cenário SoC0 −20 p.p., o RMSE chegou a 51,46 p.p. em A1-008/US06. Essa opção não é recomendada como inicialização geral sem tratar o acoplamento entre erro de SoC e tensão de polarização.
 
-Nos cenários perturbados, o EKF corrigiu parte do erro inicial de SoC, mas não superou CC de forma geral. Em cenários com bias de corrente e erro de capacidade avaliados, o CC apresentou erro menor que o EKF em parte das condições. Isso evidencia que a correção por tensão depende do modelo e da parametrização; não é garantido que o EKF elimine os erros acumulados do baseline.
-
-A comparação da atualização convencional da covariância com a forma de Joseph produziu trajetórias de SoC numericamente equivalentes nos casos testados, com diferença máxima da ordem de (2\times10^{-13}) ponto percentual. Os RMSEs permaneceram na faixa aproximada de 7,66 a 8,26 pontos percentuais nos ensaios específicos da investigação. Os autovalores mínimos finais da covariância foram positivos, entre aproximadamente (5,63\times10^{-8}) e (9,34\times10^{-8}). A forma de Joseph pode ser mantida por robustez numérica, mas não deve ser apresentada como ganho de acurácia.
+Os parâmetros de ruído/covariância do EKF ainda são valores iniciais de projeto, não identificados a partir de uma cadeia física de sensores caracterizada. A forma de Joseph foi mantida por robustez numérica; não deve ser apresentada como responsável por ganho de acurácia.
 
 ### 6.5 Decisão de arquitetura de SoC
 
-Com base nas evidências, as decisões do PF1 são:
+- **Baseline obrigatório:** Coulomb Counting.
+- **Modelo elétrico candidato:** Thévenin 1RC sem histerese, pela redução do RMSE de tensão frente ao Rint nos seis casos avaliados.
+- **Estimador comparativo:** EKF de dois estados [SoC, V1], com (V_1(0)=0) como hipótese experimental de referência, não como inicialização universal validada.
+- **Modelo baseline de complexidade:** Rint.
+- **Não incluir na primeira versão:** estado dinâmico de histerese, 2RC, ML ou RUL.
+- **Condição de uso embarcado:** identificar parâmetros e caracterizar sensores na célula física; validar em ensaios separados dos utilizados para identificação.
 
-- CC permanece como baseline obrigatório.
-- Rint permanece como baseline de complexidade do modelo.
-- Thévenin 1RC sem histerese é o candidato de referência para melhorar a previsão de tensão.
-- EKF com estado [SoC, V1] permanece como alternativa experimental, sem alegação de superioridade geral.
-- O estado dinâmico de histerese não será incluído no EKF principal nesta configuração.
-- 2RC não foi justificado pelos resultados disponíveis.
-- Os parâmetros exploratórios, especialmente tau, não devem ser promovidos a parâmetros físicos validados.
-
-A principal limitação da avaliação de SoC é a referência CALCE construída por CC com a mesma corrente e capacidade utilizadas na avaliação. Não há trajetória independente de SoC nos arquivos auditados. Portanto, os erros reportados são relativos a uma referência operacional, não medidas absolutas de acurácia.
-
+Não afirmar que EKF é universalmente superior ao CC. O resultado depende da perturbação, da inicialização, do modelo e da referência. O cenário nominal favorece CC por construção, enquanto os cenários sintéticos perturbados mostram benefícios específicos do EKF. A ausência de referência independente continua sendo a principal limitação para qualquer alegação de acurácia absoluta.
 ---
 
 ## 7. Definição e análise de SoH
@@ -610,13 +609,13 @@ O principal risco técnico é atribuir ao estimador erros que se originam nos se
 
 O PF1 estabeleceu uma base teórica, computacional e documental para uma plataforma experimental de monitoramento de baterias Li-ion. Foram organizadas as referências bibliográficas de SoC e SoH, auditados os dados CALCE e NASA, implementados modelos elétricos e estimadores de SoC, definido um indicador operacional de SoH baseado em capacidade, consolidados os resultados e especificada a PoC de célula única.
 
-Na frente de modelagem, o modelo de Thévenin 1RC sem histerese apresentou menor erro de previsão de tensão que o Rint nos seis pares célula/perfil CALCE avaliados, com redução média de aproximadamente 21,94% no RMSE. Esse resultado justifica manter o 1RC como candidato de referência. Contudo, a identificabilidade de tau permanece limitada, de modo que não se afirma que os parâmetros estejam fisicamente validados ou sejam universais.
+Na frente de modelagem, o modelo de Thévenin 1RC sem histerese apresentou menor erro de previsão de tensão que o Rint nos seis pares célula/perfil CALCE avaliados, com redução média de aproximadamente 20,9% no RMSE na consolidação mais recente. Esse resultado justifica manter o 1RC como candidato de referência. Contudo, a identificabilidade de tau permanece limitada, de modo que não se afirma que os parâmetros estejam fisicamente validados ou sejam universais.
 
 Na frente de SoC, CC permanece como baseline e o EKF foi implementado e avaliado. A evidência não demonstra superioridade geral do EKF. A referência operacional do CALCE é construída por integração de corrente, sem trajetória independente de SoC, o que impede alegações de acurácia absoluta. A inclusão explícita de histerese trouxe ganho pequeno de previsão de tensão e piorou a comparação de SoC; por isso, o estado adicional não foi incorporado à configuração candidata.
 
 Na frente de SoH, a auditoria NASA reproduziu o campo Capacity com discrepância máxima inferior a 5 × 10⁻⁵ Ah em 636 descargas. O SoH_Q baseado na primeira capacidade válida de cada célula resultou em 71,38% para B0005, 58,25% para B0006, 75,75% para B0007 e 72,29% para B0018 ao final das séries. A análise preservou oscilações reais dos dados e distinguiu limiares relativos e absolutos. Re e Rct foram mantidos como indicadores complementares, sem definir SoH_R devido às limitações de documentação e consistência.
 
-A arquitetura candidata para a PoC combina aquisição V/I/T, CC como baseline, 1RC como modelo de previsão de tensão e EKF como ramo comparativo condicionado à validação. O SoH_Q será tratado como indicador offline, calculado após ensaio de capacidade. A especificação contempla arquitetura, requisitos, aquisição, segurança, armazenamento, comunicação, protocolo e métricas. A construção física e a validação experimental não foram executadas no PF1 e não são necessárias para caracterizar as entregas computacionais e de especificação desta etapa.
+A arquitetura recomendada para a PoC combina aquisição V/I/T, CC como baseline, 1RC como modelo candidato de previsão de tensão e EKF de dois estados como ramo comparativo condicionado à caracterização e validação física. O SoH_Q será tratado como indicador offline, calculado após ensaio de capacidade. A especificação contempla arquitetura, requisitos, aquisição, segurança, armazenamento, comunicação, protocolo e métricas. A construção física e a validação experimental não foram executadas no PF1 e não são necessárias para caracterizar as entregas computacionais e de especificação desta etapa.
 
 Em síntese, o PF1 conclui com uma abordagem tecnicamente fundamentada e avaliada computacionalmente, com decisões de arquitetura justificadas e limitações documentadas. O trabalho não demonstra ainda uma plataforma física validada, uma medição absoluta de SoC ou um estimador online de SoH. Sua contribuição está em estabelecer, com rastreabilidade aos dados e aos resultados, quais métodos são candidatos plausíveis, quais não demonstraram ganho suficiente e quais condições precisam ser atendidas para uma avaliação física rigorosa.
 
@@ -685,8 +684,8 @@ O relatório sintetiza os documentos, notebooks, scripts e resultados versionado
 
 ### 12.4 Notebooks e resultados
 
-- `03_models/soc/modelagem_bateria_calce_v2.ipynb` — notebook principal de modelagem e SoC.
-- `03_models/soc/investigacoes-soc.ipynb` — investigações de identificação, validação cruzada, covariância e histerese.
+- `03_models/soc/SoC_Consolidação.ipynb` — notebook canônico mais recente de modelagem e SoC.
+- `03_models/soc/investigacoes-soc.ipynb` — investigação complementar de identificação, covariância e histerese.
 - `03_models/soh/modelagem-soh.ipynb` — processamento e cálculo de SoH por capacidade.
 - `03_models/soh/investigacoes-soh.ipynb` — análises complementares de SoH.
 - `10_results/soc/` — parâmetros, curvas OCV e resultados das investigações de SoC.
@@ -704,7 +703,7 @@ O conteúdo técnico deste relatório foi consolidado a partir dos artefatos ver
 2. adequar capa, folha de rosto, resumo, abstract, sumário, citações e referências às normas e ao modelo exigido pela Escola/Departamento;
 3. inserir e numerar figuras e tabelas finais, garantindo unidade, legenda, fonte e referência cruzada;
 4. conferir se todos os números citados correspondem à última execução dos notebooks e aos CSVs versionados;
-5. realizar revisão técnica com orientador e parceiro;
+5. realizar uma revisão final independente de consistência e conformidade institucional;
 6. verificar a reprodutibilidade do ambiente, dependências, versões e caminhos de execução.
 
 Essas pendências são editoriais e de revisão/reprodutibilidade. Não alteram as conclusões técnicas acima, mas precisam ser resolvidas para a entrega acadêmica definitiva.
