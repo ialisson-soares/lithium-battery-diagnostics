@@ -160,16 +160,16 @@ V_t=OCV(SoC)-R_0I-V_1
 
 ## Slide 10 — Resultado de estimação: EKF sob perturbações
 
-RMSE médio aproximado nos seis conjuntos CALCE, janela (t\geq600\,s):
+RMSE médio nos seis conjuntos CALCE, janela oficial (t≥600 s e 0,1≤SoCref≤0,9):
 
 | Cenário | CC (p.p.) | EKF 1RC, (V_1(0)=0) (p.p.) |
 |---|---:|---:|
-| Nominal | 0,00 | 0,56 |
-| SoC inicial −20 p.p. | 20,00 | 0,68 |
-| Bias de corrente +50 mA | 5,72 | 5,06 |
-| Capacidade configurada −10% | 6,50 | 5,74 |
+| Nominal | 0,00 | 0,36 |
+| SoC inicial −20 p.p. | 20,00 | 0,58 |
+| Bias de corrente +50 mA | 5,38 | 5,21 |
+| Capacidade configurada −10% | 6,14 | 5,95 |
 
-- CC = 0 no nominal por construção da referência.
+- CC = 0 no nominal por construção da referência; não representa erro absoluto nulo.
 - EKF corrige grande parte do erro inicial na configuração testada.
 - Ganhos sob bias e erro de capacidade são modestos.
 - (V_1(0)=0) foi a inicialização mais robusta entre as duas testadas.

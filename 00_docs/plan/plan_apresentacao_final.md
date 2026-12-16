@@ -4,7 +4,7 @@
 **Etapa:** PF1 — PSI3591  
 **Pasta:** `00_docs/plan/`  
 **Arquivo:** `plan_apresentacao_final.md`  
-**Versão:** 1.1 — 11 de dezembro de 2026
+**Versão:** 1.2 — 11 de dezembro de 2026
 
 ---
 
@@ -15,9 +15,9 @@
 - [x] Consolidação dos resultados do notebook canônico de SoC documentada em `00_docs/auditoria_calce/06_consolidacao_notebook_soc.md`.
 - [x] Avaliação integrada D5 e relatório final PF1 atualizados para os resultados mais recentes de SoC.
 - [x] Narrativa reestruturada em 15 slides e roteiro textual atualizado em `00_docs/apresentacao_final_pf1.md`.
-- [x] Apresentação editável e PDF exportado gerados localmente.
+- [x] Apresentação editável e PDF exportado gerados localmente: `apresentacao_final_pf1_atualizada.pptx` e `apresentacao_final_pf1_atualizada.pdf` (arquivos entregues nesta conversa).
 - [x] Roteiro oral e respostas para perguntas da banca preparados em `00_docs/roteiro_defesa_pf1.md`.
-- [x] Revisão de consistência dos slides: 15 páginas, unidades e métricas conferidas; figuras de resultados verificadas.
+- [x] Revisão de consistência dos slides: 15 páginas, unidades e métricas conferidas; resultados de SoC atualizados para a versão revisada do EKF.
 - [x] Revisão de escopo: nenhum resultado computacional foi apresentado como validação física; diagnóstico permanece conceitual.
 
 **Pendências reais — não ocultar nem marcar como concluídas**
