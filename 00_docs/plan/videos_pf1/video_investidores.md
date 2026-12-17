@@ -1,73 +1,27 @@
-# Roteiro — Elevator Pitch | Investidores
-**Projeto:** Plataforma de Monitoramento e Diagnóstico de Baterias Li-ion  
-**Duração planejada:** 2 minutos e 45 segundos
+## Slide 1: Capa (0:00 a 0:12)
 
----
+Olá! Somos [nomes], e vamos apresentar nossa plataforma de monitoramento e diagnóstico de baterias de íons de lítio.
 
-## 1. Abertura: o problema — 0:00 a 0:35
+## Slide 2: Problema e solução (0:12 a 1:00)
 
-**Narração:**
+Baterias de lítio estão em veículos elétricos, sistemas de armazenamento e equipamentos industriais. Mas medir a tensão não basta para saber quanta carga está disponível, nem quanto a bateria já se degradou. Com pouca visibilidade, a manutenção acaba sendo reativa, baseada em inspeções ou em falhas já percebidas.
 
-As baterias de lítio estão cada vez mais presentes em veículos elétricos, sistemas de armazenamento de energia e equipamentos industriais.
+Nossa proposta é uma plataforma que acompanha a bateria. Ela mede tensão, corrente e temperatura, processa os dados no próprio dispositivo e estima o estado de carga e os indicadores de saúde. Com histórico e telemetria, é possível acompanhar sua evolução ao longo do tempo.
 
-Mas existe um problema: saber quanta energia uma bateria realmente tem disponível e quanto de sua capacidade original ainda permanece não é tão simples quanto medir sua tensão.
+## Slide 3: Diferenciais (1:00 a 1:45)
 
-Uma bateria pode apresentar sinais de degradação sem que isso seja facilmente percebido durante sua operação.
+Nosso diferencial é unir estimação baseada em modelo, processamento local e histórico conectado. A arquitetura foi pensada para executar o essencial no dispositivo, usando a conectividade para ampliar a gestão.
 
-Isso gera incerteza, dificulta o planejamento de manutenção e pode comprometer a disponibilidade dos equipamentos.
+E já temos uma base técnica, avaliada com dados experimentais públicos. O modelo escolhido reduziu o erro de tensão em 20,9% em relação a um modelo mais simples. Também analisamos 636 descargas de quatro células da base da NASA para acompanhar a perda de capacidade. São resultados computacionais, e a validação física é o próximo passo.
 
-## 2. A solução — 0:35 a 1:10
+## Slide 4: Mercado, investimento e retorno (1:45 a 2:25)
 
-**Narração:**
+Miramos frotas eletrificadas, sistemas de armazenamento de energia e empresas de integração e manutenção.
 
-Nossa solução é uma plataforma inteligente e conectada para monitoramento e diagnóstico de baterias de íons de lítio.
+Buscamos investimento para três etapas: consolidar o protótipo, realizar pilotos em aplicações reais e comprovar a viabilidade, levantando custos, preço e economia para o cliente.
 
-Ela coleta informações de tensão, corrente e temperatura, processa esses dados em um dispositivo embarcado e utiliza algoritmos para estimar o estado de carga e acompanhar indicadores de saúde da bateria.
+O retorno pode vir da venda do hardware, da assinatura da plataforma e de serviços como instalação, análise de dados e suporte. Com a receita recorrente, o negócio pode crescer a cada novo ativo monitorado.
 
-Essas informações podem ser armazenadas e disponibilizadas em uma plataforma de supervisão, permitindo acompanhar o comportamento da bateria ao longo do tempo.
+## Slide 5: Agradecimento (2:25 a 2:35)
 
-A ideia é transformar dados elétricos em informações úteis para operação, manutenção e tomada de decisão.
-
-## 3. Diferenciais — 1:10 a 1:45
-
-**Narração:**
-
-Nosso diferencial está na integração de três elementos: processamento embarcado, estimação baseada em modelos e conectividade.
-
-Em vez de depender exclusivamente de medições simples ou de processamento em nuvem, nossa arquitetura executa as funções essenciais localmente e utiliza a conectividade para ampliar a supervisão.
-
-A solução foi estruturada de forma modular, com possibilidade de adaptação a diferentes aplicações e configurações de baterias.
-
-Além disso, o projeto já possui uma base técnica de modelagem e avaliação computacional com dados experimentais públicos, incluindo estudos de estimação de estado de carga e acompanhamento da degradação da capacidade.
-
-## 4. Mercado e modelo de negócio — 1:45 a 2:15
-
-**Narração:**
-
-Nosso mercado inicial são empresas que utilizam baterias de lítio em frotas elétricas, sistemas de armazenamento e aplicações industriais.
-
-Esses clientes precisam acompanhar a condição de seus ativos, reduzir incertezas operacionais e melhorar o planejamento de manutenção.
-
-Nossa proposta comercial pode combinar a venda ou instalação do módulo de monitoramento com uma plataforma de supervisão, oferecendo também serviços de integração, manutenção e análise de dados.
-
-Assim, podemos desenvolver uma relação recorrente com os clientes, além da comercialização inicial do equipamento.
-
-## 5. Investimento e potencial de retorno — 2:15 a 2:40
-
-**Narração:**
-
-O investimento será direcionado à evolução do protótipo, calibração dos sensores, validação experimental, desenvolvimento da plataforma e realização de projetos-piloto com clientes.
-
-O potencial de retorno está na possibilidade de escalar a solução para diferentes frotas e sistemas de armazenamento, combinando receita de hardware, implantação e serviços recorrentes de monitoramento.
-
-Nossa estratégia é começar com aplicações específicas, validar o valor econômico para o cliente e expandir a solução conforme os resultados dos pilotos.
-
-## 6. Encerramento — 2:40 a 2:55
-
-**Narração:**
-
-Queremos transformar o monitoramento de baterias em uma ferramenta acessível, inteligente e conectada.
-
-Mais do que medir uma bateria, queremos ajudar empresas a entender sua condição e tomar decisões melhores sobre seus ativos.
-
-Obrigado.
+Mais informação, melhores decisões sobre baterias. Queremos construir essa solução com parceiros e investidores. Obrigado!
