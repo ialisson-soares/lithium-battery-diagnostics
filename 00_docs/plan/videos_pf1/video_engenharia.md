@@ -1,118 +1,48 @@
-# Roteiro — Vídeo técnico de Engenharia | PSI3592 (PF2)
+# Roteiro do vídeo técnico, Parte 1 (cerca de 8 min 40 s)
+## Slide 1: Capa (0:00 a 0:25)
 
-**Duração estimada: 9min30s**  
-**Objetivo:** apresentar o desenvolvimento do projeto, justificar as decisões de engenharia, demonstrar os resultados e reconhecer as limitações.
+Olá! Somos [nomes], da Poli-USP, orientados por [orientador]. Este é nosso projeto de monitoramento e diagnóstico de baterias Li-ion. Nesta primeira parte, focamos no desenvolvimento e na validação computacional dos estimadores.
 
----
+## Slide 2: Contexto e problema (0:25 a 1:10)
 
-## 1. Introdução e problema — 0:00 a 0:50
+Baterias Li-ion estão em veículos, sistemas de armazenamento e eletrônicos. Tensão, corrente e temperatura podem ser medidas, mas o estado de carga, ou SoC, e o estado de saúde, ou SoH, precisam ser estimados. Nosso desafio é desenvolver métodos que possam rodar em um sistema embarcado.
 
-O projeto tem como tema o monitoramento, a estimação de estado e o diagnóstico de baterias de íons de lítio em sistemas embarcados conectados.
+## Slide 3: Objetivo e soluções existentes (1:10 a 2:05)
 
-Baterias Li-ion estão presentes em veículos elétricos, sistemas de armazenamento e diversas aplicações eletrônicas. Entretanto, acompanhar apenas a tensão da bateria não é suficiente para conhecer seu estado real de operação e degradação.
+O projeto tem duas partes. Na primeira, desenvolvemos e avaliamos modelos e estimadores com dados públicos. Na segunda, no próximo semestre, implementaremos o sistema físico. Indicadores por tensão são simples, mas sensíveis à carga. Circuitos dedicados e BMS comerciais são maduros, mas nem sempre permitem modificar o algoritmo. Buscamos uma abordagem aberta e verificável.
 
-Por isso, nosso projeto busca desenvolver uma plataforma de baixo custo capaz de monitorar grandezas elétricas e térmicas, estimar o estado de carga e avaliar indicadores de saúde da bateria.
+## Slide 4: Arquitetura proposta (2:05 a 2:45)
 
-## 2. Alternativas e decisões de engenharia — 0:50 a 1:45
+Na arquitetura proposta, sensores medem a bateria, os sinais são digitalizados e o firmware estima SoC e SoH, com registro e supervisão. Essa é a base para a implementação da segunda parte.
 
-Uma das primeiras decisões foi definir como representar matematicamente o comportamento da bateria.
+## Slide 5: Modelagem (2:45 a 3:35)
 
-Consideramos modelos de diferentes complexidades. O modelo puramente resistivo, conhecido como Rint, é simples e apresenta baixo custo computacional, mas não representa adequadamente os efeitos transitórios.
+O modelo Rint, com fonte e resistência, é simples, mas representa mal os transitórios. O modelo 1RC acrescenta um ramo resistor-capacitor para a polarização. A tensão terminal é a de circuito aberto menos as quedas em R zero e no ramo RC. Um modelo 2RC só se justificaria se restassem erros sistemáticos.
 
-Por isso, também adotamos o modelo de circuito equivalente de primeira ordem, ou 1RC, que acrescenta uma dinâmica de tensão associada à polarização da bateria.
+## Slide 6: Resultados de modelagem (3:35 a 4:10)
 
-Para a estimação do estado de carga, avaliamos o método de integração da corrente, conhecido como Coulomb Counting, e o Filtro de Kalman Estendido, ou EKF.
+Com dados CALCE, a 25 graus, o RMSE médio caiu de 60,92 para 48,17 milivolts com o 1RC, uma redução de 20,9%.
 
-A escolha foi combinar a simplicidade do Coulomb Counting com a capacidade do EKF de corrigir estimativas utilizando o modelo e a tensão medida.
+## Slide 7: Estimação de SoC (4:10 a 4:55)
 
-## 3. Arquitetura da solução — 1:45 a 2:35
+O Coulomb Counting integra a corrente, mas acumula erros e depende da condição inicial. O Filtro de Kalman Estendido usa a tensão medida para corrigir a previsão do modelo. No cenário nominal, os dois concordaram em 0,36 ponto percentual, o que não representa acurácia absoluta.
 
-A arquitetura proposta segue uma sequência integrada.
+## Slide 8: Avaliação do estimador (4:55 a 5:45)
 
-Primeiro, a bateria é monitorada por sensores de tensão, corrente e temperatura. Os sinais são condicionados e adquiridos pelo sistema embarcado.
+Com erro inicial de 20 pontos no SoC, o Coulomb Counting manteve 20 pontos de erro, contra 0,58 do EKF. Já com viés de corrente, os erros foram parecidos: 5,38 e 5,21. Com erro de capacidade, 6,14 e 5,95. Por isso, calibração e capacidade de referência são críticas.
 
-O microcontrolador processa essas informações e executa os algoritmos de estimação de estado e diagnóstico.
+## Slide 9: SoH e diagnóstico (5:45 a 6:35)
 
-Os resultados podem ser registrados localmente e transmitidos para uma plataforma de supervisão, permitindo acompanhar o comportamento da bateria ao longo do tempo.
+Definimos o SoH pela capacidade atual dividida pela primeira capacidade válida. Na base NASA, auditamos 636 descargas de quatro células. Os valores de SoH mostrados vão de 58,25% a 75,75%. Preservamos as oscilações e consideramos as resistências Re e Rct como indicadores complementares.
 
-Um aspecto importante é que a conectividade amplia a capacidade de monitoramento, mas não deve ser indispensável para o funcionamento básico do sistema.
+## Slide 10: Desenvolvimento computacional (6:35 a 7:15)
 
-**[Exibir diagrama da arquitetura.]**
+O desenvolvimento seguiu quatro etapas: preparação dos dados, modelagem da bateria, implementação dos estimadores e comparação dos resultados, incluindo cenários com erros introduzidos.
 
-## 4. Modelagem e estimação de SoC — 2:35 a 4:15
+## Slide 11: Limitações e próximos passos (7:15 a 8:10)
 
-Na etapa de modelagem, comparamos os modelos Rint e 1RC utilizando dados experimentais da base CALCE.
+O ponto forte é integrar modelagem, estimação e avaliação com dados experimentais públicos. Como limitação, os resultados vêm de poucas células e condições específicas, e ainda não houve validação em hardware próprio. Na segunda parte, faremos a instrumentação, o firmware, a telemetria e os ensaios físicos.
 
-O modelo Rint apresentou RMSE médio de 60,92 milivolts, enquanto o modelo 1RC apresentou 48,17 milivolts.
+## Slide 12: Conclusão (8:10 a 8:40)
 
-Isso representa uma redução média de aproximadamente 20,9% no erro de tensão nos casos avaliados.
-
-Para estimar o estado de carga, utilizamos o Coulomb Counting como referência operacional e implementamos o EKF para combinar a dinâmica do modelo com as medições de tensão.
-
-Nos ensaios computacionais, o EKF apresentou concordância média de 0,36 ponto percentual com a referência baseada em Coulomb Counting no cenário nominal.
-
-Também avaliamos situações de erro na condição inicial, viés na medição de corrente e erro na capacidade de referência.
-
-Os resultados mostraram que o EKF foi capaz de reduzir significativamente o impacto de um erro inicial de estado de carga. Entretanto, erros persistentes de corrente e capacidade ainda afetam a estimativa.
-
-É importante destacar que esses resultados representam concordância com uma referência operacional, e não uma comprovação de acurácia absoluta contra uma referência independente.
-
-## 5. Estimação de SoH e diagnóstico — 4:15 a 5:20
-
-Além do estado de carga, o projeto considera o estado de saúde, ou SoH.
-
-Enquanto o SoC indica quanta carga está disponível naquele momento, o SoH representa a condição de envelhecimento da bateria.
-
-Adotamos a capacidade de descarga como principal indicador de saúde, calculando a relação entre a capacidade atual e uma capacidade de referência.
-
-Também analisamos parâmetros de impedância, como a resistência ôhmica e a resistência de transferência de carga, como indicadores complementares.
-
-Na base de dados da NASA, foram auditados quatro conjuntos de células, totalizando 636 operações de descarga.
-
-Os resultados evidenciaram a redução da capacidade ao longo dos ciclos, embora com oscilações que foram preservadas na análise, sem impor artificialmente uma degradação monotônica.
-
-**[Exibir gráfico de capacidade e resultados de SoH.]**
-
-## 6. Desenvolvimento e demonstração da plataforma — 5:20 a 7:20
-
-Com base nos estudos e nas decisões anteriores, avançamos para a implementação da plataforma experimental.
-
-Nesta etapa, o foco é integrar os elementos de hardware e software: aquisição de tensão, corrente e temperatura, processamento embarcado, estimação dos estados e comunicação dos dados.
-
-**[Apresentar os componentes reais utilizados: microcontrolador, sensores, circuito de aquisição e alimentação.]**
-
-O firmware realiza a leitura das grandezas monitoradas e organiza os dados para o processamento e registro.
-
-**[Demonstrar a aquisição das grandezas em tempo real.]**
-
-Em seguida, apresentamos os indicadores calculados pelo sistema, incluindo o estado de carga e os indicadores de saúde implementados.
-
-**[Demonstrar os resultados na interface ou no monitor serial.]**
-
-Por fim, mostramos o registro e a transmissão das informações, evidenciando como a arquitetura permite acompanhar o comportamento da bateria ao longo do tempo.
-
-**[Demonstrar o registro dos dados e a comunicação com a plataforma, se implementados.]**
-
-## 7. Pontos fortes, limitações e próximos passos — 7:20 a 8:35
-
-Entre os principais pontos fortes do projeto estão a integração entre instrumentação, modelagem, estimação e conectividade, além da utilização de métodos com custo computacional compatível com sistemas embarcados.
-
-Também destacamos a utilização de bases experimentais públicas para avaliar os modelos antes da implementação física.
-
-Por outro lado, existem limitações importantes. Os resultados computacionais foram obtidos em condições específicas de ensaio, e ainda é necessário ampliar a validação com diferentes células, temperaturas e condições de operação.
-
-Além disso, a confiabilidade das estimativas depende diretamente da calibração dos sensores, da qualidade das medições e da identificação adequada dos parâmetros da bateria.
-
-Como próximos passos, destacamos a ampliação dos ensaios experimentais, o aprimoramento dos algoritmos de diagnóstico e a avaliação da operação em condições mais próximas das aplicações reais.
-
-## 8. Conclusão — 8:35 a 9:30
-
-Concluímos que o projeto estabeleceu uma abordagem integrada para monitoramento e estimação de estado de baterias Li-ion.
-
-Os estudos demonstraram a importância da modelagem dinâmica, da combinação de medições com algoritmos de estimação e da utilização da capacidade como indicador de saúde.
-
-Mais do que desenvolver um algoritmo isolado, buscamos construir uma plataforma que integre aquisição, processamento, diagnóstico e conectividade.
-
-O resultado é uma base experimental para futuras aplicações de monitoramento inteligente de baterias em sistemas embarcados.
-
-Obrigado!
+Nesta primeira parte, o 1RC representou melhor a tensão, o EKF corrigiu o erro inicial e a capacidade mostrou ser um indicador útil de saúde. Com essa base, seguimos para a implementação física. Obrigado!
